@@ -1,0 +1,81 @@
+sku_id,name,category,unit,benchmark_price,commodity_index_price
+RM-001,Cold-Rolled Steel Sheet Grade-2,Cold-Rolled Steel Sheet,PCS,493.12,503.98
+RM-002,Hot-Rolled Steel Bar Grade-4,Hot-Rolled Steel Bar,MT,948.93,971.13
+RM-003,Aluminium Ingot Grade-4,Aluminium Ingot,PCS,866.83,864.8
+RM-004,Copper Wire Grade-4,Copper Wire,PCS,113.85,113.69
+RM-005,Stainless Steel Tube Grade-1,Stainless Steel Tube,MT,489.83,491.83
+RM-006,Plastic Granules ABS Grade-3,Plastic Granules ABS,PCS,542.47,529.73
+RM-007,Rubber Compound Grade-5,Rubber Compound,KG,244.91,250.02
+RM-008,Paint and Coating Grade-4,Paint and Coating,PCS,945.29,967.4
+RM-009,Fasteners Hardware Grade-5,Fasteners Hardware,KG,326.06,321.52
+RM-010,Bearings Bushings Grade-3,Bearings Bushings,PCS,591.73,586.22
+RM-011,Cold-Rolled Steel Sheet Grade-5,Cold-Rolled Steel Sheet,PCS,546.87,536.04
+RM-012,Hot-Rolled Steel Bar Grade-2,Hot-Rolled Steel Bar,PCS,217.62,223.49
+RM-013,Aluminium Ingot Grade-1,Aluminium Ingot,KG,406.62,411.04
+RM-014,Copper Wire Grade-5,Copper Wire,PCS,214.65,218.67
+RM-015,Stainless Steel Tube Grade-1,Stainless Steel Tube,LTR,280.89,274.82
+RM-016,Plastic Granules ABS Grade-5,Plastic Granules ABS,LTR,656.71,646.28
+RM-017,Rubber Compound Grade-5,Rubber Compound,MT,291.35,287.23
+RM-018,Paint and Coating Grade-5,Paint and Coating,LTR,431.26,424.87
+RM-019,Fasteners Hardware Grade-3,Fasteners Hardware,PCS,745.97,740.52
+RM-020,Bearings Bushings Grade-4,Bearings Bushings,LTR,799.96,776.17
+RM-021,Cold-Rolled Steel Sheet Grade-2,Cold-Rolled Steel Sheet,MT,559.76,544.27
+RM-022,Hot-Rolled Steel Bar Grade-5,Hot-Rolled Steel Bar,LTR,229.28,233.54
+RM-023,Aluminium Ingot Grade-3,Aluminium Ingot,KG,121.03,122.82
+RM-024,Copper Wire Grade-2,Copper Wire,KG,378.1,371.2
+RM-025,Stainless Steel Tube Grade-1,Stainless Steel Tube,MT,413.14,422.11
+RM-026,Plastic Granules ABS Grade-3,Plastic Granules ABS,PCS,624.45,642.55
+RM-027,Rubber Compound Grade-4,Rubber Compound,PCS,414.78,425.31
+RM-028,Paint and Coating Grade-3,Paint and Coating,LTR,263.75,267.78
+RM-029,Fasteners Hardware Grade-4,Fasteners Hardware,MT,128.99,126.67
+RM-030,Bearings Bushings Grade-3,Bearings Bushings,MT,208.69,206.05
+RM-031,Cold-Rolled Steel Sheet Grade-3,Cold-Rolled Steel Sheet,KG,764.42,778.3
+RM-032,Hot-Rolled Steel Bar Grade-5,Hot-Rolled Steel Bar,PCS,282.09,277.94
+RM-033,Aluminium Ingot Grade-2,Aluminium Ingot,KG,162.88,161.93
+RM-034,Copper Wire Grade-5,Copper Wire,MT,244.47,242.99
+RM-035,Stainless Steel Tube Grade-5,Stainless Steel Tube,KG,71.96,72.56
+RM-036,Plastic Granules ABS Grade-1,Plastic Granules ABS,KG,752.44,771.29
+RM-037,Rubber Compound Grade-2,Rubber Compound,KG,814.41,801.1
+RM-038,Paint and Coating Grade-5,Paint and Coating,LTR,85.99,84.99
+RM-039,Fasteners Hardware Grade-5,Fasteners Hardware,PCS,603.21,589.76
+RM-040,Bearings Bushings Grade-4,Bearings Bushings,KG,750.56,760.85
+RM-041,Cold-Rolled Steel Sheet Grade-5,Cold-Rolled Steel Sheet,KG,441.51,442.24
+RM-042,Hot-Rolled Steel Bar Grade-5,Hot-Rolled Steel Bar,KG,717.74,728.48
+RM-043,Aluminium Ingot Grade-5,Aluminium Ingot,MT,301.95,297.21
+RM-044,Copper Wire Grade-1,Copper Wire,PCS,497.62,500.08
+RM-045,Stainless Steel Tube Grade-3,Stainless Steel Tube,LTR,399.54,409.45
+RM-046,Plastic Granules ABS Grade-4,Plastic Granules ABS,LTR,264.52,267.34
+RM-047,Rubber Compound Grade-4,Rubber Compound,LTR,516.01,525.15
+RM-048,Paint and Coating Grade-1,Paint and Coating,KG,914.17,937.09
+RM-049,Fasteners Hardware Grade-4,Fasteners Hardware,MT,935.61,943.37
+RM-050,Bearings Bushings Grade-2,Bearings Bushings,KG,471.28,459.79
+RM-051,Cold-Rolled Steel Sheet Grade-5,Cold-Rolled Steel Sheet,PCS,415.26,409.88
+RM-052,Hot-Rolled Steel Bar Grade-5,Hot-Rolled Steel Bar,PCS,756.89,778.69
+RM-053,Aluminium Ingot Grade-2,Aluminium Ingot,LTR,844.01,857.69
+RM-054,Copper Wire Grade-2,Copper Wire,KG,346.54,349.83
+RM-055,Stainless Steel Tube Grade-4,Stainless Steel Tube,LTR,794.93,781.58
+RM-056,Plastic Granules ABS Grade-1,Plastic Granules ABS,MT,687.85,687.66
+RM-057,Rubber Compound Grade-3,Rubber Compound,MT,90.24,92.22
+RM-058,Paint and Coating Grade-2,Paint and Coating,LTR,68.11,69.93
+RM-059,Fasteners Hardware Grade-2,Fasteners Hardware,MT,86.3,85.05
+RM-060,Bearings Bushings Grade-4,Bearings Bushings,KG,828.61,847.79
+RM-061,Cold-Rolled Steel Sheet Grade-4,Cold-Rolled Steel Sheet,PCS,236.49,240.45
+RM-062,Hot-Rolled Steel Bar Grade-3,Hot-Rolled Steel Bar,LTR,263.59,256.11
+RM-063,Aluminium Ingot Grade-2,Aluminium Ingot,MT,912.25,919.67
+RM-064,Copper Wire Grade-4,Copper Wire,LTR,717.04,716.01
+RM-065,Stainless Steel Tube Grade-3,Stainless Steel Tube,KG,449.07,441.03
+RM-066,Plastic Granules ABS Grade-4,Plastic Granules ABS,LTR,848.13,840.48
+RM-067,Rubber Compound Grade-5,Rubber Compound,KG,566.53,582.59
+RM-068,Paint and Coating Grade-1,Paint and Coating,PCS,861.63,852.96
+RM-069,Fasteners Hardware Grade-5,Fasteners Hardware,MT,193.91,189.14
+RM-070,Bearings Bushings Grade-2,Bearings Bushings,MT,149.3,153.69
+RM-071,Cold-Rolled Steel Sheet Grade-1,Cold-Rolled Steel Sheet,KG,107.39,109.5
+RM-072,Hot-Rolled Steel Bar Grade-1,Hot-Rolled Steel Bar,KG,568.02,572.48
+RM-073,Aluminium Ingot Grade-4,Aluminium Ingot,MT,842.78,843.9
+RM-074,Copper Wire Grade-4,Copper Wire,MT,688.6,682.24
+RM-075,Stainless Steel Tube Grade-3,Stainless Steel Tube,KG,465.56,473.85
+RM-076,Plastic Granules ABS Grade-1,Plastic Granules ABS,MT,277.24,273.02
+RM-077,Rubber Compound Grade-1,Rubber Compound,PCS,806.28,815.28
+RM-078,Paint and Coating Grade-2,Paint and Coating,LTR,819.33,832.36
+RM-079,Fasteners Hardware Grade-1,Fasteners Hardware,LTR,319.98,323.6
+RM-080,Bearings Bushings Grade-2,Bearings Bushings,KG,867.91,871.5

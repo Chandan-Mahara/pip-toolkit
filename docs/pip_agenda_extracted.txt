@@ -1,0 +1,217 @@
+ALQUIMIE ADVISORS
+Profitability Acceleration Programme
+IT / CS Team
+Technical Build Agenda  |  July – November 2026
+Internal Use Only  —  Not for external distribution
+1. Your Role and the Build Architecture
+Your role is to build the technology infrastructure that makes the Profitability Acceleration Programme deliverable at scale. You are not building a startup product. You are building a consulting delivery engine — a set of reusable, documented, client-deployable tools that allow the engagement team to diagnose, present, and deploy AI-powered interventions faster and more credibly than any competitor.
+Your existing experience — the 5-agent sentiment analysis tool, the longitudinal industry studies on Paints, IT, Reliance, and L&T — gives you a significant head start. You already understand multi-agent orchestration, working with large structured datasets, and producing analytical outputs at institutional quality. What you are now doing is pivoting that architecture from listed-company research data to messy Indian SME accounting data. The patterns are similar; the data quality is much worse.
+The single most important mindset shift: you are not building for a demo. Everything you build must work on real, messy Tally data — duplicate vendor names, missing unit prices, inconsistent SKU codes, months-old entries that haven't been posted. Build for the hard case, not the clean case.
+1.1  Architecture Overview — What You Are Building
+Layer
+What it does and what you build
+Layer 1 — Data extraction
+Connectors for Tally Prime (XML/ODBC), Zoho Books (API), QuickBooks (API), and Excel/CSV (pandas). Output: 6 clean, standardised tables — ledger, inventory, AR aging, AP aging, purchase register, sales register.
+Layer 2 — Normalisation and ratio engine
+Python engine that takes the 6 tables and produces: normalised financials (4 adjustments), all 40+ ratios, RAG flagging vs industry benchmarks, and anomaly detection (>20% month-on-month change).
+Layer 3 — Visualisation
+4 dashboard templates in Power BI or Zoho Analytics: Working Capital, DMC analysis, Inventory Intelligence, Customer Value. Updated in near-real-time via API data feeds.
+Layer 4 — AI narrative generation
+Claude API integration. Input: ratio engine output + benchmark deltas. Output: plain-English diagnostic narrative. This powers the automated diagnostic report.
+Layer 5 — Agents
+AR Collections Agent (Zoho Books → WhatsApp/email reminder cascade). Smart Reorder Agent (inventory → days-remaining → draft PO → WhatsApp approval). Both use Make.com/n8n orchestration.
+Layer 6 — Client-facing products
+Diagnostic questionnaire (web form + scoring + PDF output). Digital Debt Calculator (8-field web estimator). Both are public-facing and drive inbound enquiries.
+1.2  What Success Looks Like by November 30
+Capability
+Standard required by November 30
+Data extraction
+Script takes a raw Tally XML export and produces clean 6-table output in < 15 minutes. Handles duplicate names, missing prices, and inconsistent date formats without crashing.
+Ratio engine
+Calculates all 40+ ratios correctly. FA team has validated every output against manual calculation. Engine flags anomalies and produces RAG status for all ratios.
+Dashboards
+All 4 dashboard templates deployed on a test Zoho Analytics instance. FA team has confirmed the dashboards answer the questions they actually ask during diagnostics.
+AR Collection Agent
+Agent runs on a mock Zoho Books account. Overdue invoice at 3/10/30 days triggers the correct WhatsApp/email with the correct message. No false positives in 30-day test.
+Reorder Agent
+Agent calculates days of stock remaining daily. When stock < (lead time + 14 days safety), draft PO is generated and WhatsApp approval sent. Tested on 5 stockout scenarios.
+Diagnostic questionnaire
+Web form live. Scoring logic produces correct data readiness tier (Green/Amber/Red) and priority focus areas for all 3 simulation profiles.
+Documentation
+Every component has a deployment guide that someone not on this team could follow to deploy it on a new client within 4 hours.
+2. Tech Stack and Technical Decisions
+These are the technology choices for the programme. Deviations require sign-off from the IT lead and senior consultant. Do not introduce new frameworks or tools without agreement — consistency is more valuable than marginal technical improvement.
+2.1  Core Stack
+Category
+Tool / Library
+Why this choice
+Language
+Python 3.11+
+Team familiarity. pandas, TallyPy, and LLM SDKs all have strong Python support.
+Tally integration
+TallyPy + XML export parsing
+Most reliable method for Tally Prime. ODBC connector as backup for enterprise Tally.
+Cloud accounting APIs
+Zoho Books SDK, QuickBooks API (OAuth 2.0)
+Both have well-documented REST APIs. Most SME target clients use one of these.
+Data processing
+pandas, openpyxl
+Standard. Team already proficient. No justification for alternatives.
+Dashboard / BI
+Zoho Analytics (primary), Power BI (secondary)
+Zoho integrates natively with Zoho Books. Power BI for clients already on Microsoft stack.
+Workflow automation
+Make.com (primary), n8n self-hosted (secondary)
+Make.com is faster to build and maintain. n8n for cost-sensitive deployments at scale.
+LLM / AI
+Claude API — claude-sonnet model
+Used for: diagnostic narrative, email drafting in AR agent, anomaly explanation. Not for ratio calculation.
+Agent orchestration
+CrewAI (primary — team already familiar)
+Reuse the 5-agent architecture pattern from the sentiment tool. Rename and repurpose.
+Forecasting (Phase 2)
+Meta Prophet, Nixtla StatsForecast
+Simple, well-documented, handles seasonality. No neural networks until Phase 2 client data validates the need.
+WhatsApp
+Twilio API (sandbox for testing), WATI for production
+Twilio for development. WATI is a BSP (Business Solution Provider) with simpler approval flows for Indian numbers.
+Frontend
+Streamlit (internal tools), React (client-facing web forms)
+Streamlit for speed. React for the diagnostic questionnaire and Digital Debt Calculator.
+Hosting
+Render.com or Fly.io (backend), Vercel (frontend)
+Simple deployment, pay-as-you-go. No Kubernetes until scale justifies it.
+Version control
+GitHub (private repos)
+Standard. All work committed daily. No local-only development.
+2.2  Scope Boundaries — What NOT to Build
+Junior engineers frequently over-engineer. These boundaries prevent that.
+Do NOT build a custom UI framework. Use Streamlit for internal tools. React only for the two client-facing web products.
+Do NOT build ML models for ratio calculation. All ratios are deterministic formulae. Use pandas, not scikit-learn.
+Do NOT build multi-step autonomous agents that take external actions (sending emails, raising POs) without a human approval step.
+Do NOT use LLMs for ratio calculation or numerical analysis. LLMs hallucinate numbers. Use them only for natural language generation from pre-calculated values.
+Do NOT introduce a new LLM provider without sign-off. Claude API is the approved provider.
+Do NOT store client data in any shared environment, cloud service, or development database. All client data processing happens in the client's own environment or a dedicated isolated instance.
+Do NOT attempt to build real-time ERP integrations in the first 3 months. All data ingestion is file-based (CSV/Excel/XML export). Live API connections come after the first successful client engagement.
+3. The Training Dataset — Your Most Important Resource
+Before you write a line of production code, you need a training dataset. This is a fabricated but realistic SME financial dataset that both teams will use for all simulation exercises. The quality of this dataset determines the quality of your training.
+3.1  Dataset Specification — Build This in Week 1
+Parameter
+Specification
+Company type
+₹28 Crore light engineering manufacturer (B2B, supplying auto components)
+History
+3 years of monthly transactional data (April 2023 – March 2026)
+SKUs
+220 finished goods SKUs, 80 raw material SKUs
+Vendors
+55 vendors (top 5 = 70% of spend)
+Customers
+85 customers (top 10 = 65% of revenue)
+Accounting system
+Tally Prime format (XML export structure)
+Planted data quality issues (intentional)
+(1) Vendor 'Tata Steel' appears as 'Tata Steel Ltd', 'TATA STEEL', 'T.S. Ltd' — 4 variants. (2) Unit prices missing on 14% of purchase entries. (3) One month (October 2024) has incomplete entries — bank reconciliation not done. (4) 3 customers have no GST number in master. (5) 12 SKUs have 0 as unit cost.
+Planted profit leaks (hidden — for simulation exercises)
+(1) WIP Days at 43 vs benchmark 14. (2) Two SKUs with negative contribution margin. (3) DSO at 78 days for bottom customer tier. (4) One vendor overcharging by 11% vs commodity index.
+Build the dataset before building any tool. The dataset is your test harness. Every tool you build must be validated against it before it is considered complete.
+3.2  How to Build the Dataset
+Use Python to generate the dataset programmatically. This allows you to control all parameters and regenerate it with different planted issues for different simulation exercises.
+# Suggested approach:
+# 1. Build master tables first: customer_master.csv, vendor_master.csv, sku_master.csv
+# 2. Generate 3 years of transactions (sales, purchases, payments) with realistic seasonality
+# 3. Apply the data quality issues programmatically (duplicate vendor names, missing prices)
+# 4. Export in Tally XML format for IT team testing
+# 5. Export as clean CSV for FA team exercises
+# 6. Keep the 'clean' and 'messy' versions separate
+The FA team receives the 'messy' Tally export. Your cleaning script must handle all 5 data quality issues and produce the clean version. If your cleaning script cannot handle the dataset you built, it will not handle real client data.
+4. 5-Month Technical Build Agenda: July – November 2026
+The agenda below is broken into build sprints. Each sprint has a specific deliverable that must pass the Friday demo standard before the next sprint begins. The September 30 checkpoint is a formal state-of-readiness review where specific components must be functional before external partner outreach begins.
+4.1  July — Foundations
+Sprint
+Deliverable and acceptance criteria
+Weeks 1–2: Data extraction toolkit
+Build data_extractor.py. Input: Tally XML export (messy, with all 5 planted issues). Output: 6 clean tables as CSV. Acceptance criteria: FA team lead reviews the cleaned output and marks it correct against the ground truth. Zero tolerance for incorrect deduplication (a 'Tata Steel' variant that wasn't caught = fail).
+Weeks 3–4: Ratio computation engine
+Build ratio_engine.py. Input: 6 clean CSV tables. Output: all 40+ ratios as JSON, with RAG flag and benchmark delta for each. Acceptance criteria: FA team manually calculates all ratios from the same clean tables. Any discrepancy > 0.5% is a fail. Anomaly detection flags all 4 planted leaks at the ratio level (they will not know what the leaks are — that is the test).
+4.2  August — Dashboards and Agents
+Sprint
+Deliverable and acceptance criteria
+Weeks 5–6: Dashboard templates
+Build 4 dashboard templates in Zoho Analytics (or Power BI). Connect to the clean CSV tables. Acceptance criteria: FA team uses the dashboards for 1 hour and lists all questions they cannot answer from the dashboard. Rebuild until the list is empty for the Phase 1 diagnostic questions.
+Weeks 7–8: AR Collection Agent
+Build the AR Collections Agent in Make.com. Zoho Books (mock account) → check overdue invoices daily → trigger WhatsApp/email at 3/10/30 days → log action. Acceptance criteria: inject 5 test invoices at different overdue stages. All 5 trigger the correct message at the correct time. No false positives (non-overdue invoice gets no message). Message text reviewed and approved by senior consultant.
+Weeks 9–10: Smart Reorder Agent
+Build the Smart Reorder Agent. Inventory CSV → calculate days of stock remaining → compare to lead time + 14-day safety buffer → draft PO → WhatsApp approval. Acceptance criteria: 5 test scenarios (2 genuine stockout triggers, 2 near-miss, 1 false positive scenario that should NOT trigger). All 5 behave correctly.
+4.3  September — Diagnostic Products and Readiness Checkpoint
+Sprint
+Deliverable and acceptance criteria
+Weeks 11–12: Diagnostic report generator
+Integrate Claude API. Input: ratio engine JSON output. Output: branded PDF diagnostic report with narrative analysis, 3–5 key findings, and benchmark charts. Acceptance criteria: senior consultant reviews the generated report as if they were receiving it from a competitor. Does it look institutional? Are the narratives accurate? Would they share this with a promoter?
+Week 13: Diagnostic questionnaire
+Build web form in React or Streamlit. 30 questions across 5 sections. Scoring logic outputs: data readiness tier (Green/Amber/Red) and top 3 priority focus areas. Acceptance criteria: run all 3 simulation profiles through the form. All 3 route to the correct tier.
+September 30 checkpoint (must be complete):
+(1) data_extractor.py functional on 3 Tally version exports. (2) ratio_engine.py validated by FA team. (3) All 4 dashboards live. (4) AR agent passing 5-scenario test. (5) Reorder agent passing 5-scenario test. (6) Diagnostic report generator producing a client-ready PDF. (7) Questionnaire live and scoring correctly. If any of these are not complete, it is a go-live risk that must be escalated to the senior consultant immediately.
+4.4  October – November — Hardening and Go-Live Preparation
+Sprint
+Deliverable and acceptance criteria
+October Weeks 1–2: Digital Debt Calculator
+Build the 8-field Digital Debt Calculator as a public-facing web page. Fields: revenue band, sector, DSO estimate, inventory value, SLOB %, manual reporting hours/week, GST compliance rating, AR aging status. Output: estimated annual Digital Debt in ₹. Acceptance criteria: 5 test users (non-technical) complete the form in under 3 minutes and find the output credible.
+October Weeks 3–4: Edge case hardening
+Test all tools against: (1) client with no SKU-level data (category only), (2) client with < 12 months history, (3) client on Tally 9 (older version), (4) client who uses Excel with no consistent structure. Build graceful degradation paths for each. Acceptance criteria: tools produce a useful partial output (with clear scope warnings) rather than crashing.
+November Weeks 1–2: Security and data privacy
+Review all components against DPDP Act requirements. Confirm: no client data stored in shared databases; all API keys in environment variables (not in code); no PII in logs; data deletion process documented. Acceptance criteria: security checklist signed off by senior consultant.
+November Weeks 3–4: Integrated simulation and documentation
+Run the full pipeline end-to-end on Simulation C (services agency dataset). All tools used in sequence. Both teams participate. Produce the Go-Live Kit v1: all tools packaged, all deployment guides complete, all test results documented. Acceptance criteria: someone not on this team could deploy the full toolkit on a new client in < 4 hours using the Go-Live Kit documentation.
+5. Working with the Financial Analyst Team
+The FA team is your validation partner and your primary internal client. They tell you what the tools need to answer; you build the tools; they confirm the outputs are correct. This relationship only works if both teams are rigorous about their responsibilities.
+5.1  Your Responsibilities to the FA Team
+When the FA team lead raises a data quality issue or an incorrect ratio output, acknowledge it within 24 hours and provide a fix or explanation within 48 hours
+Before releasing any new version of the ratio engine, send the FA team lead a change log explaining what changed and why — they need to re-validate affected outputs
+Never tell the FA team that a data issue 'can't be fixed' without explaining the technical reason. If you cannot clean a specific data quality issue automatically, document what manual pre-processing is required.
+When building dashboards, ask the FA team what questions they are trying to answer — do not assume you know what a financial analyst needs to see
+5.2  The IT Lead — Single Point of Contact
+Designate one person as IT Lead. All FA team requests go to the IT Lead. All IT communications to the FA team go through the IT Lead. This prevents different developers giving inconsistent answers and prevents the FA team from causing scope creep by asking individual developers for ad hoc changes.
+5.3  The Friday Demo Standard for the IT Team
+Every Friday, you demonstrate working code — not a plan, not a diagram, not a mockup. The standard:
+Show the tool running on the fabricated dataset
+Show the output is correct by comparison to the FA team's manual calculation
+Show at least one failure case the tool handles gracefully (wrong input format, missing field, etc.)
+If the demo reveals a significant error or scope issue, it is recorded as a technical risk and the senior consultant is notified before the end of Friday
+'It works on my machine' is not a passed demo. It must run on a fresh environment with the standard dataset. Build a one-command setup script from Week 2 onward.
+6. Code Standards and Documentation Requirements
+All code produced for this programme is production consulting infrastructure. It will be deployed at client sites, reviewed by senior consultants, and potentially handed to new team members. Code quality is not optional.
+6.1  Required for Every Component
+README.md in every repo: what the component does, how to install it, how to run it, what the expected output is
+Requirements.txt with pinned versions: no 'install latest' — production tools must be reproducible
+Input validation: every script must validate its inputs and produce a clear error message if data is in the wrong format
+Logging: every data transformation step must be logged (what was cleaned, what was flagged) — the senior consultant needs to explain to a client why a vendor name was deduplicated
+Test cases: every ratio formula must have a manual test case with known inputs and expected outputs
+Data privacy: no client data in commits, no client data in logs, no PII in error messages
+6.2  Repository Structure
+pip-toolkit/
+├── extractor/          # Layer 1: Tally/Zoho/QB connectors
+├── engine/             # Layer 2: Normalisation + ratio engine
+├── dashboards/         # Layer 3: Power BI / Zoho Analytics templates
+├── narrative/          # Layer 4: Claude API integration
+├── agents/             # Layer 5: AR agent, Reorder agent
+│   ├── ar_collections/
+│   └── smart_reorder/
+├── products/           # Layer 6: Questionnaire, Debt Calculator
+├── datasets/           # Fabricated simulation data (NEVER real client data)
+├── tests/              # Test cases for all ratio calculations
+└── docs/               # Deployment guides, data dictionaries, runbooks
+6.3  Bridging from Your Existing Work
+You have already built a 5-agent sentiment analysis system. Here is how your existing architecture maps to this programme:
+Your existing architecture
+How it maps to the programme build
+Ingestion Agent (reads news/reports)
+→ Layer 1 Data Extractor. Same pattern: read source data, parse structure, output clean format. New challenge: Tally XML is messier than structured text.
+Classification Agent (categorises sentiment)
+→ Layer 2 Normalisation Engine. Same pattern: apply rules to transform input into standardised categories. New challenge: rules are financial formulae, not NLP classification.
+Analysis Agent (interprets patterns)
+→ Layer 4 Narrative Generator. Same pattern: interpret output and produce readable insight. New challenge: Claude API prompt must be structured to ensure financial accuracy.
+Alerting Agent (triggers on signals)
+→ Layer 5 AR Collection Agent and Reorder Agent. Same pattern: monitor for threshold, trigger action. New challenge: action goes to WhatsApp API, not an internal notification.
+Industry baseline data (Paints, IT, L&T, Reliance)
+→ Industry benchmark database. Your existing ratio data from these companies provides the starting benchmark set for manufacturing and IT sectors. Reclassify and structure this data in August.

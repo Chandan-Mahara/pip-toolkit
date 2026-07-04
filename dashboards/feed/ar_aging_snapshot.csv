@@ -1,0 +1,124 @@
+party_name,aging_bucket,open_balance,invoice_count
+Aditya Motors Pvt Ltd,61-90,12231.95,3
+Aditya Tech Works,0-30,989394.15,2
+Aditya Tech Works,31-60,91516.08,1
+Arjun Auto Parts,31-60,11705.85,4
+Arjun Industries,0-30,1720.91,1
+Arjun Motors Pvt Ltd,0-30,250998.05,4
+Balram Auto Parts,61-90,406191.58,4
+Balram Components,0-30,1559740.83,2
+Balram Components,61-90,159113.93,2
+Bharat Industries,0-30,106025.94,1
+Bharat Industries,31-60,11231.52,2
+Bharat Industries,61-90,214972.6,3
+Chandra Auto Parts,0-30,84233.02,3
+Chandra Auto Parts,31-60,36390.82,1
+Chandra Mfg Co,61-90,15544.44,1
+Chirag Auto Parts,0-30,1492.11,1
+Chirag Auto Parts,31-60,17338.62,1
+Chirag Auto Parts,61-90,20619.29,2
+Chirag Mfg Co,0-30,59170.61,3
+Chirag Mfg Co,31-60,737737.42,1
+Chirag Tech Works,0-30,195333.0,2
+Chirag Tech Works,31-60,186938.33,2
+Deepak Automotive,31-60,585.02,2
+Deepak Components,0-30,2952.95,1
+Deepak Components,31-60,1200.53,1
+Deepak Mfg Co,0-30,64317.71,4
+Deepak Mfg Co,31-60,54117.25,1
+Elan Engineering,31-60,10879.49,2
+Elan Engineering,61-90,1001.54,1
+Elan Industries,0-30,3747.87,2
+Elan Industries,31-60,17923.44,1
+Elan Motors Pvt Ltd,0-30,790764.26,3
+Elan Motors Pvt Ltd,31-60,351842.79,2
+Farhan Components,0-30,3914.53,1
+Farhan Components,61-90,3386.34,2
+Ganesh Auto Parts,0-30,966694.09,3
+Hari Engineering,0-30,330306.5,1
+Hari Engineering,31-60,4596.41,2
+Hari Mfg Co,31-60,10525.88,1
+Hari Mfg Co,61-90,51764.56,3
+Ishaan Auto Parts,0-30,589711.87,4
+Ishaan Auto Parts,31-60,55311.66,3
+Ishaan Components,0-30,157639.45,3
+Ishaan Industries,31-60,9304.16,1
+Ishaan Tech Works,0-30,913971.09,2
+Ishaan Tech Works,31-60,2111.24,3
+Ishaan Tech Works,61-90,43181.49,1
+Jagdish Auto Parts,0-30,152917.69,4
+Jagdish Auto Parts,31-60,18381.32,2
+Jagdish Components,0-30,3635.91,1
+Jagdish Components,31-60,166924.03,1
+Kiran Automotive,0-30,183653.65,3
+Kiran Automotive,61-90,4903.93,3
+Kiran Mfg Co,0-30,87021.8,2
+Kiran Mfg Co,31-60,19869.66,2
+Lalit Auto Parts,0-30,639.44,1
+Lalit Auto Parts,31-60,44455.63,4
+Lalit Industries,31-60,75804.92,1
+Manoj Engineering,0-30,654141.95,2
+Manoj Engineering,31-60,576467.76,2
+Manoj Mfg Co,0-30,8041.11,1
+Manoj Motors Pvt Ltd,31-60,47143.98,3
+Naresh Auto Parts,0-30,1078751.37,4
+Naresh Auto Parts,61-90,52285.8,1
+Naresh Automotive,61-90,13985.05,1
+Naresh Components,0-30,65212.79,2
+Naresh Engineering,0-30,39553.73,4
+Naresh Industries,0-30,3082428.76,4
+Omkar Automotive,0-30,655.16,2
+Omkar Components,0-30,89034.37,4
+Omkar Components,31-60,173521.79,4
+Omkar Tech Works,0-30,60246.24,4
+Omkar Tech Works,31-60,594935.55,2
+Prabhu Auto Parts,0-30,1316576.98,1
+Prabhu Components,0-30,618623.81,3
+Prabhu Components,31-60,77013.66,2
+Raghav Auto Parts,31-60,5309.82,2
+Raghav Automotive,0-30,714117.73,2
+Raghav Automotive,31-60,4184.51,3
+Raghav Components,0-30,230667.86,4
+Raghav Mfg Co,0-30,148620.21,2
+Raghav Mfg Co,31-60,166759.1,3
+Raghav Tech Works,61-90,15670.88,1
+Suresh Components,0-30,74171.35,1
+Suresh Components,31-60,915954.9,3
+Suresh Industries,0-30,957.85,2
+Tarun Components,0-30,21788.2,4
+Tarun Motors Pvt Ltd,0-30,447089.3,3
+Tarun Tech Works,0-30,1093195.71,4
+Umesh Auto Parts,0-30,150767.5,2
+Umesh Auto Parts,31-60,4444.14,3
+Umesh Auto Parts,61-90,1791.88,1
+Umesh Components,0-30,612.44,1
+Umesh Components,31-60,10086.16,2
+Umesh Engineering,0-30,447049.22,4
+Umesh Engineering,31-60,156982.2,1
+Umesh Industries,0-30,3995.42,1
+Umesh Industries,31-60,88933.13,1
+Vijay Automotive,0-30,356634.32,4
+Vijay Automotive,31-60,92780.44,1
+Vijay Industries,0-30,6292.52,4
+Vijay Industries,31-60,2655.99,3
+Vijay Mfg Co,0-30,1204821.24,2
+Wasim Automotive,0-30,1212672.03,1
+Wasim Motors Pvt Ltd,0-30,174653.4,1
+Wasim Motors Pvt Ltd,31-60,1400.22,1
+Xavier Auto Parts,0-30,37756.61,1
+Xavier Auto Parts,31-60,2771683.46,2
+Xavier Components,0-30,21065.0,3
+Xavier Industries,31-60,203908.77,1
+Xavier Mfg Co,0-30,4671899.12,1
+Xavier Mfg Co,31-60,127971.73,1
+Yash Auto Parts,0-30,6762.21,3
+Yash Auto Parts,61-90,8199.63,1
+Yash Components,0-30,1452844.46,1
+Yash Engineering,0-30,237778.61,2
+Yash Engineering,31-60,6016.03,2
+Yash Industries,0-30,3062700.42,2
+Yash Mfg Co,0-30,27470.39,4
+Yash Mfg Co,31-60,47755.4,3
+Yash Mfg Co,61-90,115899.53,2
+Zafar Mfg Co,0-30,97955.84,2
+Zafar Mfg Co,61-90,73631.91,3

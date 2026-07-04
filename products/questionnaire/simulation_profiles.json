@@ -1,0 +1,41 @@
+{
+  "note": "Fabricated test personas (NOT real client data). Each maps every section's 6 questions to a chosen option index (0=best .. 3=worst), in question order. Used by tests and the demo to prove tier routing.",
+  "profiles": [
+    {
+      "name": "Sunrise Precision Pvt Ltd",
+      "descriptor": "Well-run shop: fast collections, priced products, clean books.",
+      "expected_tier": "Green",
+      "answers_by_section": {
+        "working_capital": [0, 0, 1, 1, 0, 1],
+        "profitability":  [0, 0, 0, 1, 0, 0],
+        "procurement":    [0, 0, 1, 0, 0, 0],
+        "inventory":      [0, 0, 0, 0, 1, 0],
+        "compliance":     [0, 0, 1, 0, 0, 0]
+      }
+    },
+    {
+      "name": "Midline Components Pvt Ltd",
+      "descriptor": "Mixed discipline: some overdue AR, patchy pricing and procurement control.",
+      "expected_tier": "Amber",
+      "answers_by_section": {
+        "working_capital": [2, 1, 2, 1, 2, 1],
+        "profitability":  [2, 1, 2, 1, 2, 1],
+        "procurement":    [2, 1, 2, 1, 2, 1],
+        "inventory":      [2, 1, 2, 1, 2, 1],
+        "compliance":     [2, 1, 2, 1, 2, 1]
+      }
+    },
+    {
+      "name": "Stressed Engineering Works (Prakash-like)",
+      "descriptor": "Mirrors the fabricated engine dataset's planted leaks: high WIP/scrap, slow Tier-C DSO, emergency buys, blocked ITC.",
+      "expected_tier": "Red",
+      "answers_by_section": {
+        "working_capital": [3, 2, 3, 3, 2, 3],
+        "profitability":  [3, 2, 3, 3, 2, 3],
+        "procurement":    [3, 2, 3, 3, 2, 3],
+        "inventory":      [3, 2, 3, 3, 2, 3],
+        "compliance":     [3, 2, 3, 3, 2, 3]
+      }
+    }
+  ]
+}

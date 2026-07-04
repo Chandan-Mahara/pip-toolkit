@@ -1,0 +1,70 @@
+# ── Real client data — NEVER commit ───────────────────────────────────────────
+datasets/real_*/
+datasets/*.real.*
+datasets/_ground_truth.md
+*.client.csv
+*.client.xml
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Environment / secrets ──────────────────────────────────────────────────────
+.env
+.env.*
+secrets.json
+*.pem
+*.key
+
+# ── Editor ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Test / coverage artefacts ──────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Jupyter ────────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Generated outputs (keep datasets/fabricated/ tracked, exclude real data) ──
+datasets/output_real/
+
+# ── ClickRight / client Excel workbooks — NEVER commit ───────────────────────
+*.xlsx
+clickright_output/
+
+# ── Per-run orchestrator outputs (index.db + per-run folders) ─────────────────
+runs/
+
+# ── Regenerable engine / ingest outputs (may contain client-derived data) ─────
+general_output/
+extractor_output/
+engine_output/
+narrative/output/
+
+# ── Generated diagnostic reports (contain findings on the data) ───────────────
+*.pdf
+
+# ── Auto-inferred mappings (carry a client file's structure) — hand-written OK ─
+mappings/auto_*.yaml

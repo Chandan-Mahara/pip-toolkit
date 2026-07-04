@@ -1,0 +1,50 @@
+# Alquimie Advisors — PIP Toolkit
+# Python 3.12 or 3.13.   Install:  pip install -r requirements.txt
+#
+# Versions are chosen for Python 3.13 wheel availability — the old exact 2.x pins
+# (pandas 2.2.2 / numpy 1.26.4) have no 3.13 wheels and tried to build from source,
+# which fails without a C/C++ toolchain. The code is verified on pandas 3.x / numpy 2.x.
+# For an exact reproducible lock, run after a clean install:
+#     pip freeze > requirements.lock.txt
+
+# ── Core data ──────────────────────────────────────────────────────────────────
+pandas>=2.2.3
+numpy>=2.1
+openpyxl>=3.1.5
+pyyaml>=6.0.2          # mapping specs for the general Excel ingestion layer
+lxml>=5.3
+
+# ── Reporting (Layer 4: diagnostic PDF + charts) ────────────────────────────────
+matplotlib>=3.9.2
+jinja2>=3.1.4
+
+# ── LLM / AI (optional at runtime — deterministic fallback if no key/library) ────
+# Claude is the only CLAUDE.md-approved provider. OpenAI is supported by the
+# provider-agnostic wrapper (narrative/llm_provider.py), but DEFAULTING to it is a
+# documented deviation requiring IT Lead + senior consultant sign-off.
+anthropic>=0.39
+openai>=1.54
+
+# ── Layer 6: Client-facing products ─────────────────────────────────────────────
+# Diagnostic Questionnaire + Digital Debt Calculator.
+#   - Public React products load React/Babel from CDN → NO new Python packages, and
+#     the deterministic scoring/formula + their pytest suites need only the stdlib.
+#   - The OPTIONAL internal Streamlit fallbacks need `streamlit` (see the commented
+#     optional block below) — install it only if you run those internal apps.
+# No new *required* dependencies for Layer 6.
+
+# ── Testing ────────────────────────────────────────────────────────────────────
+pytest>=8.3
+pytest-cov>=5.0
+
+# ── Dev utilities ──────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+
+# ── Optional / not yet used — install separately, only when those sprints start ──
+# These are heavy and/or not 3.13-clean and are NOT required to run the current
+# toolkit. The orchestrator uses a custom state machine (not CrewAI); the dashboards
+# are the HTML validation harness (not Streamlit). Install in a dedicated environment
+# if/when you build the CrewAI multi-agent layer or Python-based dashboards.
+#   crewai
+#   streamlit
+#   plotly

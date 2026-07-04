@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Zero-build demo for the Diagnostic Questionnaire (Layer 6, Product 1).
+  React + Babel are loaded from CDN so there is no npm/build step. The component and
+  the questionnaire content are the SAME files the real React app uses.
+
+  Run (one command, from this folder):
+      python -m http.server 8601
+  then open http://localhost:8601/index.html
+
+  Must be served over http:// (not opened as a file://) so the browser can fetch
+  DiagnosticQuestionnaire.jsx and questions.json. No data is stored or transmitted —
+  React state only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIP Profitability Diagnostic</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style> body { margin: 24px; background: #fff; } </style>
+</head>
+<body>
+  <div id="root">Loading…</div>
+
+  <script>
+    // Fetch the component source + swappable content, compile the JSX in-browser,
+    // then mount. Doing it explicitly (rather than relying on <script type="text/babel"
+    // src=...>) keeps the demo reliable across Babel-standalone versions.
+    function showError(msg) {
+      document.getElementById("root").innerHTML =
+        '<p style="color:#B3261E;font-family:system-ui">' + msg +
+        " — serve this folder over http (python -m http.server) rather than opening the file directly.</p>";
+    }
+    Promise.all([
+      fetch("DiagnosticQuestionnaire.jsx").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " for .jsx"); return r.text(); }),
+      fetch("questions.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " for questions.json"); return r.json(); }),
+    ])
+      .then(([code, data]) => {
+        var compiled = Babel.transform(code, { presets: [["react", { runtime: "classic" }]] }).code;
+        var mod = { exports: {} };
+        var factory = new Function(
+          "React", "ReactDOM", "module", "window",
+          compiled + "\n; return (typeof DiagnosticQuestionnaire !== 'undefined') ? DiagnosticQuestionnaire : module.exports.DiagnosticQuestionnaire;"
+        );
+        var Comp = factory(React, ReactDOM, mod, window);
+        ReactDOM.createRoot(document.getElementById("root")).render(
+          React.createElement(Comp, { data: data })
+        );
+      })
+      .catch((err) => showError("Could not load the questionnaire (" + err.message + ")"));
+  </script>
+</body>
+</html>

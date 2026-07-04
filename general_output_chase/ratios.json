@@ -1,0 +1,471 @@
+{
+  "metadata": {
+    "engine_version": "1.0.0",
+    "generated_at": "2026-07-03",
+    "extractor_dir": "general_output_chase",
+    "clean_dir": "general_output_chase\\_no_supplementary",
+    "period_years": 1.0,
+    "period_months": 4,
+    "period_years_source": "distinct fiscal_year values in sales_register",
+    "cost_of_capital": 0.12,
+    "wip_benchmark_note": "Ground truth = 14 days; deck case study = 15. Using 14."
+  },
+  "scope_report": {
+    "tool": "ratio_engine",
+    "generated_at": "2026-07-03T06:15:38",
+    "max_severity": "DEGRADED",
+    "is_partial": true,
+    "warning_count": 1,
+    "warnings": [
+      {
+        "code": "HISTORY_SHORT",
+        "severity": "DEGRADED",
+        "message": "Only 4 month(s) of history (< 12). Point-in-time and ratio-of-totals metrics (DSO, DPO, margins, aging) remain valid; annualised/run-rate ratios are flagged as unreliable.",
+        "affected": [
+          "T2_08",
+          "T2_09"
+        ]
+      }
+    ]
+  },
+  "true_economic_view": {
+    "tev_1_gross_profit": {
+      "value": 9725070.0,
+      "margin_pct": 89.46,
+      "note": "Gross Profit (Revenue net of GST \u2212 Purchases net of GST). EBITDA not computable from the 6 tables \u2014 requires operating expense data (payroll, rent, utilities) not present in the current extraction.",
+      "data_gap": "TEV EBITDA adjustment requires opex data"
+    },
+    "tev_2_owner_salary": {
+      "value": null,
+      "note": "GAP: No payroll data available. Requires manual input."
+    },
+    "tev_3_inventory_revaluation": {
+      "value": 0.0,
+      "standard_total": 0.0,
+      "replacement_total": 0.0,
+      "note": "Inventory revalued at latest purchase prices"
+    },
+    "tev_4_exceptionals": {
+      "value": null,
+      "note": "GAP: No P&L line-item data. Requires Tally P&L export."
+    }
+  },
+  "ratios": [
+    {
+      "id": "T1_01",
+      "name": "Annual Revenue",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": 10870650.0,
+      "unit": "INR",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T1_02",
+      "name": "Gross Material Margin % (excludes assembly/labour/overhead)",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": 89.46,
+      "unit": "%",
+      "note": "(Revenue \u2212 Material Purchases) / Revenue, net of GST. Material purchases only \u2014 does NOT include assembly, labour, or overhead costs. Not a full gross margin.",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T1_03",
+      "name": "COGS-to-Revenue Ratio",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": 10.54,
+      "unit": "%",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T1_04",
+      "name": "Purchase-to-Sales Ratio",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": 0.1054,
+      "unit": "ratio",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T1_05",
+      "name": "Revenue by Fiscal Year",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": {
+        "FY2023-24": 10870650.0
+      },
+      "unit": "INR",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T1_06",
+      "name": "Revenue Growth YoY (latest)",
+      "category": "Tier 1 \u2014 Financial Health",
+      "value": null,
+      "unit": "%",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_01",
+      "name": "DSO \u2014 Overall",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 78830.8,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_02",
+      "name": "DSO \u2014 Tier A",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 0,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_03",
+      "name": "DSO \u2014 Tier B",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 0,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_04",
+      "name": "DSO \u2014 Tier C",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 0,
+      "unit": "days",
+      "rag": {
+        "flag": "GREEN",
+        "benchmark": 45,
+        "delta": -45,
+        "source": "ground_truth PL-3"
+      }
+    },
+    {
+      "id": "T2_05",
+      "name": "DPO \u2014 Overall",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 48.5,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_06",
+      "name": "WIP Days",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": null,
+      "unit": "days",
+      "rag": {
+        "flag": "NO_DATA",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_07",
+      "name": "Cash Conversion Cycle",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": null,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_08",
+      "name": "Inventory Turnover (proxy)",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 0,
+      "unit": "times/yr",
+      "note": "Annual purchases / inventory standard cost (COGS proxy)",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      },
+      "data_confidence": "INSUFFICIENT_DATA",
+      "data_confidence_reason": "only 4 month(s) of history"
+    },
+    {
+      "id": "T2_09",
+      "name": "Days of Inventory (proxy)",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": 0,
+      "unit": "days",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      },
+      "data_confidence": "INSUFFICIENT_DATA",
+      "data_confidence_reason": "only 4 month(s) of history"
+    },
+    {
+      "id": "T2_10",
+      "name": "AR Aging Buckets (Open)",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": {},
+      "unit": "% of open AR",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T2_11",
+      "name": "AP Aging Buckets (Open)",
+      "category": "Tier 2 \u2014 Operational Efficiency",
+      "value": {},
+      "unit": "% of open AP",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T3_01",
+      "name": "Top-10 Customer Concentration",
+      "category": "Tier 3 \u2014 Strategic Value",
+      "value": 100.0,
+      "unit": "%",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T3_02",
+      "name": "Top-5 Vendor Concentration",
+      "category": "Tier 3 \u2014 Strategic Value",
+      "value": 100.0,
+      "unit": "%",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T3_03",
+      "name": "Revenue by Customer Tier (annual)",
+      "category": "Tier 3 \u2014 Strategic Value",
+      "value": {},
+      "unit": "INR",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "T3_04",
+      "name": "ROIC Proxy",
+      "category": "Tier 3 \u2014 Strategic Value",
+      "value": null,
+      "unit": "%",
+      "note": "Gross Profit / Working Capital (AR + Inventory \u2212 AP)",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    }
+  ],
+  "leak_detection": [
+    {
+      "id": "PL5",
+      "name": "Blocked GST Input Tax Credit",
+      "category": "Leak Detection",
+      "value": 0.0,
+      "metric": "Annual blocked ITC (INR)",
+      "annual_impact_inr": 0.0,
+      "vendor_count": null,
+      "rag": {
+        "flag": "GREEN",
+        "benchmark": 200000,
+        "delta": -200000.0,
+        "source": "ground_truth PL-5: flag if > 2L/yr"
+      },
+      "detected": false
+    }
+  ],
+  "data_quality": [
+    {
+      "id": "DQ_01",
+      "name": "DQ-1 Deduped Rows",
+      "category": "Data Quality",
+      "value": 0,
+      "unit": "rows",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "DQ_02",
+      "name": "DQ-2 Missing Rate %",
+      "category": "Data Quality",
+      "value": 0.0,
+      "unit": "%",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "DQ_03",
+      "name": "DQ-3 Incomplete Month Rows",
+      "category": "Data Quality",
+      "value": 0,
+      "unit": "rows",
+      "detail": {
+        "sales": 0,
+        "purchases": 0
+      },
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "DQ_04",
+      "name": "DQ-4 Blank GSTIN Alerts",
+      "category": "Data Quality",
+      "value": 0,
+      "unit": "rows",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    },
+    {
+      "id": "DQ_05",
+      "name": "DQ-5 Zero-Cost SKUs",
+      "category": "Data Quality",
+      "value": 20,
+      "unit": "SKUs",
+      "rag": {
+        "flag": "RED",
+        "benchmark": 0,
+        "delta": 20,
+        "source": "ground_truth DQ-5"
+      }
+    },
+    {
+      "id": "DQ_06",
+      "name": "Incomplete Bank Rec Months",
+      "category": "Data Quality",
+      "value": 0,
+      "unit": "months",
+      "rag": {
+        "flag": "PENDING_BENCHMARK",
+        "benchmark": null,
+        "delta": null,
+        "source": null
+      }
+    }
+  ],
+  "anomaly_detection": [
+    {
+      "metric": "Revenue",
+      "period": "2024-01",
+      "mom_change_pct": 63.8,
+      "flag": "RED",
+      "note": ">20% MoM change in Revenue"
+    },
+    {
+      "metric": "Revenue",
+      "period": "2024-02",
+      "mom_change_pct": 65.0,
+      "flag": "RED",
+      "note": ">20% MoM change in Revenue"
+    },
+    {
+      "metric": "Revenue",
+      "period": "2024-03",
+      "mom_change_pct": -92.5,
+      "flag": "RED",
+      "note": ">20% MoM change in Revenue"
+    }
+  ],
+  "summary": {
+    "total_ratios": 21,
+    "total_leaks_checked": 1,
+    "leaks_detected": 0,
+    "total_anomalies": 3,
+    "total_dq_metrics": 6,
+    "red_flags": 1,
+    "pending_benchmarks": 24
+  }
+}

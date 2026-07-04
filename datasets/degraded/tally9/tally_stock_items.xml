@@ -1,0 +1,1777 @@
+<?xml version="1.0" ?>
+<!-- Exported from Tally 9 Release 9 -->
+
+<ENVELOPE>
+  <HEADER>
+    <TALLYREQUEST>Export Data</TALLYREQUEST>
+  </HEADER>
+  <BODY>
+    <EXPORTDATA>
+      <REQUESTDESC>
+        <REPORTNAME>Stock Items</REPORTNAME>
+      </REQUESTDESC>
+      <REQUESTDATA>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-001" ACTION="Create">
+            <NAME>Bracket Assembly Type-A</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>175.64</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-002" ACTION="Create">
+            <NAME>Sensor Mount Type-B</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>331.17</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-003" ACTION="Create">
+            <NAME>Engine Cover Type-C</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>442.96</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-004" ACTION="Create">
+            <NAME>Transmission Housing Type-D</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>342.26</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-005" ACTION="Create">
+            <NAME>Wiring Harness Support Type-E</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>287.17</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-006" ACTION="Create">
+            <NAME>Gasket Set Type-F</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>812.98</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-007" ACTION="Create">
+            <NAME>Valve Body Type-G</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>600.34</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-008" ACTION="Create">
+            <NAME>Actuator Arm Type-H</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>253.34</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-009" ACTION="Create">
+            <NAME>Connector Block Type-I</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>665.93</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-010" ACTION="Create">
+            <NAME>Mounting Plate Type-J</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>147.39</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-011" ACTION="Create">
+            <NAME>Filter Housing Type-K</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>680.61</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-012" ACTION="Create">
+            <NAME>Pump Casing Type-L</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>245.08</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-013" ACTION="Create">
+            <NAME>Bracket Assembly Type-M</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>603.28</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-014" ACTION="Create">
+            <NAME>Sensor Mount Type-N</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>671.87</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-015" ACTION="Create">
+            <NAME>Engine Cover Type-O</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>117.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-016" ACTION="Create">
+            <NAME>Transmission Housing Type-P</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>170.39</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-017" ACTION="Create">
+            <NAME>Wiring Harness Support Type-Q</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>244.33</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-018" ACTION="Create">
+            <NAME>Gasket Set Type-R</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>635.88</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-019" ACTION="Create">
+            <NAME>Valve Body Type-S</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>198.64</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-020" ACTION="Create">
+            <NAME>Actuator Arm Type-T</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>807.87</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-021" ACTION="Create">
+            <NAME>Connector Block Type-U</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>412.88</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-022" ACTION="Create">
+            <NAME>Mounting Plate Type-V</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>397.96</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-023" ACTION="Create">
+            <NAME>Filter Housing Type-W</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>154.62</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-024" ACTION="Create">
+            <NAME>Pump Casing Type-X</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>656.61</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-025" ACTION="Create">
+            <NAME>Bracket Assembly Type-Y</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>170.53</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-026" ACTION="Create">
+            <NAME>Sensor Mount Type-Z</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>145.33</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-027" ACTION="Create">
+            <NAME>Engine Cover Type-A</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>465.1</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-028" ACTION="Create">
+            <NAME>Transmission Housing Type-B</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>412.81</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-029" ACTION="Create">
+            <NAME>Wiring Harness Support Type-C</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>661.26</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-030" ACTION="Create">
+            <NAME>Gasket Set Type-D</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>171.79</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-031" ACTION="Create">
+            <NAME>Valve Body Type-E</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>84.63</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-032" ACTION="Create">
+            <NAME>Actuator Arm Type-F</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>537.31</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-033" ACTION="Create">
+            <NAME>Connector Block Type-G</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>219.66</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-034" ACTION="Create">
+            <NAME>Mounting Plate Type-H</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>461.39</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-035" ACTION="Create">
+            <NAME>Filter Housing Type-I</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>215.93</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-036" ACTION="Create">
+            <NAME>Pump Casing Type-J</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>129.43</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-037" ACTION="Create">
+            <NAME>Bracket Assembly Type-K</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>354.82</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-038" ACTION="Create">
+            <NAME>Sensor Mount Type-L</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>563.85</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-039" ACTION="Create">
+            <NAME>Engine Cover Type-M</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>493.37</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-040" ACTION="Create">
+            <NAME>Transmission Housing Type-N</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>271.06</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-041" ACTION="Create">
+            <NAME>Wiring Harness Support Type-O</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>557.76</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-042" ACTION="Create">
+            <NAME>Gasket Set Type-P</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>763.03</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-043" ACTION="Create">
+            <NAME>Valve Body Type-Q</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>429.69</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-044" ACTION="Create">
+            <NAME>Actuator Arm Type-R</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>709.12</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-045" ACTION="Create">
+            <NAME>Connector Block Type-S</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>347.13</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-046" ACTION="Create">
+            <NAME>Mounting Plate Type-T</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>447.04</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-047" ACTION="Create">
+            <NAME>Filter Housing Type-U</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>475.47</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-048" ACTION="Create">
+            <NAME>Pump Casing Type-V</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>302.88</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-049" ACTION="Create">
+            <NAME>Bracket Assembly Type-W</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>549.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-050" ACTION="Create">
+            <NAME>Sensor Mount Type-X</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>58.36</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-051" ACTION="Create">
+            <NAME>Engine Cover Type-Y</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>633.76</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-052" ACTION="Create">
+            <NAME>Transmission Housing Type-Z</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>450.43</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-053" ACTION="Create">
+            <NAME>Wiring Harness Support Type-A</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>141.69</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-054" ACTION="Create">
+            <NAME>Gasket Set Type-B</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>635.32</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-055" ACTION="Create">
+            <NAME>Valve Body Type-C</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>615.24</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-056" ACTION="Create">
+            <NAME>Actuator Arm Type-D</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>231.12</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-057" ACTION="Create">
+            <NAME>Connector Block Type-E</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>730.68</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-058" ACTION="Create">
+            <NAME>Mounting Plate Type-F</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>67.64</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-059" ACTION="Create">
+            <NAME>Filter Housing Type-G</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>496.51</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-060" ACTION="Create">
+            <NAME>Pump Casing Type-H</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>620.16</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-061" ACTION="Create">
+            <NAME>Bracket Assembly Type-I</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>398.66</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-062" ACTION="Create">
+            <NAME>Sensor Mount Type-J</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>257.73</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-063" ACTION="Create">
+            <NAME>Engine Cover Type-K</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>743.69</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-064" ACTION="Create">
+            <NAME>Transmission Housing Type-L</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>625.62</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-065" ACTION="Create">
+            <NAME>Wiring Harness Support Type-M</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>350.26</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-066" ACTION="Create">
+            <NAME>Gasket Set Type-N</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>238.67</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-067" ACTION="Create">
+            <NAME>Valve Body Type-O</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>324.85</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-068" ACTION="Create">
+            <NAME>Actuator Arm Type-P</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>552.3</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-069" ACTION="Create">
+            <NAME>Connector Block Type-Q</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>320.76</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-070" ACTION="Create">
+            <NAME>Mounting Plate Type-R</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>150.56</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-071" ACTION="Create">
+            <NAME>Filter Housing Type-S</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>354.14</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-072" ACTION="Create">
+            <NAME>Pump Casing Type-T</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>156.88</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-073" ACTION="Create">
+            <NAME>Bracket Assembly Type-U</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>756.25</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-074" ACTION="Create">
+            <NAME>Sensor Mount Type-V</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>153.89</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-075" ACTION="Create">
+            <NAME>Engine Cover Type-W</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>665.9</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-076" ACTION="Create">
+            <NAME>Transmission Housing Type-X</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>570.87</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-077" ACTION="Create">
+            <NAME>Wiring Harness Support Type-Y</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>447.02</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-078" ACTION="Create">
+            <NAME>Gasket Set Type-Z</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>607.12</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-079" ACTION="Create">
+            <NAME>Valve Body Type-A</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>378.21</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-080" ACTION="Create">
+            <NAME>Actuator Arm Type-B</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>693.77</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-081" ACTION="Create">
+            <NAME>Connector Block Type-C</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>312.62</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-082" ACTION="Create">
+            <NAME>Mounting Plate Type-D</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>333.23</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-083" ACTION="Create">
+            <NAME>Filter Housing Type-E</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>596.42</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-084" ACTION="Create">
+            <NAME>Pump Casing Type-F</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>620.6</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-085" ACTION="Create">
+            <NAME>Bracket Assembly Type-G</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>642.49</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-086" ACTION="Create">
+            <NAME>Sensor Mount Type-H</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>106.72</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-087" ACTION="Create">
+            <NAME>Engine Cover Type-I</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>79.21</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-088" ACTION="Create">
+            <NAME>Transmission Housing Type-J</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>360.81</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-089" ACTION="Create">
+            <NAME>Wiring Harness Support Type-K</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>168.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-090" ACTION="Create">
+            <NAME>Gasket Set Type-L</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>174.12</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-091" ACTION="Create">
+            <NAME>Valve Body Type-M</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>442.08</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-092" ACTION="Create">
+            <NAME>Actuator Arm Type-N</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>337.11</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-093" ACTION="Create">
+            <NAME>Connector Block Type-O</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>595.76</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-094" ACTION="Create">
+            <NAME>Mounting Plate Type-P</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>348.3</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-095" ACTION="Create">
+            <NAME>Filter Housing Type-Q</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>199.71</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-096" ACTION="Create">
+            <NAME>Pump Casing Type-R</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>95.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-097" ACTION="Create">
+            <NAME>Bracket Assembly Type-S</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>648.19</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-098" ACTION="Create">
+            <NAME>Sensor Mount Type-T</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>151.19</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-099" ACTION="Create">
+            <NAME>Engine Cover Type-U</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>377.99</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-100" ACTION="Create">
+            <NAME>Transmission Housing Type-V</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>582.06</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-101" ACTION="Create">
+            <NAME>Wiring Harness Support Type-W</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>495.34</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-102" ACTION="Create">
+            <NAME>Gasket Set Type-X</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>471.45</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-103" ACTION="Create">
+            <NAME>Valve Body Type-Y</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>445.32</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-104" ACTION="Create">
+            <NAME>Actuator Arm Type-Z</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>454.86</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-105" ACTION="Create">
+            <NAME>Connector Block Type-A</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>381.47</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-106" ACTION="Create">
+            <NAME>Mounting Plate Type-B</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>416.05</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-107" ACTION="Create">
+            <NAME>Filter Housing Type-C</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>397.82</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-108" ACTION="Create">
+            <NAME>Pump Casing Type-D</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>428.41</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-109" ACTION="Create">
+            <NAME>Bracket Assembly Type-E</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>223.62</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-110" ACTION="Create">
+            <NAME>Sensor Mount Type-F</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>187.8</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-111" ACTION="Create">
+            <NAME>Engine Cover Type-G</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>407.06</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-112" ACTION="Create">
+            <NAME>Transmission Housing Type-H</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>197.49</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-113" ACTION="Create">
+            <NAME>Wiring Harness Support Type-I</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>457.82</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-114" ACTION="Create">
+            <NAME>Gasket Set Type-J</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>182.71</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-115" ACTION="Create">
+            <NAME>Valve Body Type-K</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>155.11</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-116" ACTION="Create">
+            <NAME>Actuator Arm Type-L</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>260.41</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-117" ACTION="Create">
+            <NAME>Connector Block Type-M</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>233.56</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-118" ACTION="Create">
+            <NAME>Mounting Plate Type-N</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>715.96</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-119" ACTION="Create">
+            <NAME>Filter Housing Type-O</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>114.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-120" ACTION="Create">
+            <NAME>Pump Casing Type-P</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>152.76</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-121" ACTION="Create">
+            <NAME>Bracket Assembly Type-Q</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>667.95</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-122" ACTION="Create">
+            <NAME>Sensor Mount Type-R</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>76.93</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-123" ACTION="Create">
+            <NAME>Engine Cover Type-S</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>756.97</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-124" ACTION="Create">
+            <NAME>Transmission Housing Type-T</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>191.24</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-125" ACTION="Create">
+            <NAME>Wiring Harness Support Type-U</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>440.2</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-126" ACTION="Create">
+            <NAME>Gasket Set Type-V</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>320.21</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-127" ACTION="Create">
+            <NAME>Valve Body Type-W</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>237.88</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-128" ACTION="Create">
+            <NAME>Actuator Arm Type-X</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>660.38</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-129" ACTION="Create">
+            <NAME>Connector Block Type-Y</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>335.54</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-130" ACTION="Create">
+            <NAME>Mounting Plate Type-Z</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>771.29</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-131" ACTION="Create">
+            <NAME>Filter Housing Type-A</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>279.19</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-132" ACTION="Create">
+            <NAME>Pump Casing Type-B</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>391.99</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-133" ACTION="Create">
+            <NAME>Bracket Assembly Type-C</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>258.72</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-134" ACTION="Create">
+            <NAME>Sensor Mount Type-D</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>109.01</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-135" ACTION="Create">
+            <NAME>Engine Cover Type-E</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>299.92</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-136" ACTION="Create">
+            <NAME>Transmission Housing Type-F</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>564.9</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-137" ACTION="Create">
+            <NAME>Wiring Harness Support Type-G</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>732.9</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-138" ACTION="Create">
+            <NAME>Gasket Set Type-H</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>96.13</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-139" ACTION="Create">
+            <NAME>Valve Body Type-I</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>667.52</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-140" ACTION="Create">
+            <NAME>Actuator Arm Type-J</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>81.37</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-141" ACTION="Create">
+            <NAME>Connector Block Type-K</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>76.2</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-142" ACTION="Create">
+            <NAME>Mounting Plate Type-L</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>368.63</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-143" ACTION="Create">
+            <NAME>Filter Housing Type-M</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>602.12</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-144" ACTION="Create">
+            <NAME>Pump Casing Type-N</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>307.5</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-145" ACTION="Create">
+            <NAME>Bracket Assembly Type-O</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>174.49</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-146" ACTION="Create">
+            <NAME>Sensor Mount Type-P</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>504.66</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-147" ACTION="Create">
+            <NAME>Engine Cover Type-Q</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>601.64</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-148" ACTION="Create">
+            <NAME>Transmission Housing Type-R</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>608.07</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-149" ACTION="Create">
+            <NAME>Wiring Harness Support Type-S</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>619.7</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-150" ACTION="Create">
+            <NAME>Gasket Set Type-T</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>751.93</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-151" ACTION="Create">
+            <NAME>Valve Body Type-U</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>286.97</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-152" ACTION="Create">
+            <NAME>Actuator Arm Type-V</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>645.29</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-153" ACTION="Create">
+            <NAME>Connector Block Type-W</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>273.4</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-154" ACTION="Create">
+            <NAME>Mounting Plate Type-X</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>420.31</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-155" ACTION="Create">
+            <NAME>Filter Housing Type-Y</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>169.31</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-156" ACTION="Create">
+            <NAME>Pump Casing Type-Z</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>110.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-157" ACTION="Create">
+            <NAME>Bracket Assembly Type-A</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>364.11</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-158" ACTION="Create">
+            <NAME>Sensor Mount Type-B</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>164.83</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-159" ACTION="Create">
+            <NAME>Engine Cover Type-C</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>722.9</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-160" ACTION="Create">
+            <NAME>Transmission Housing Type-D</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>662.82</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-161" ACTION="Create">
+            <NAME>Wiring Harness Support Type-E</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>678.09</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-162" ACTION="Create">
+            <NAME>Gasket Set Type-F</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>308.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-163" ACTION="Create">
+            <NAME>Valve Body Type-G</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>794.64</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-164" ACTION="Create">
+            <NAME>Actuator Arm Type-H</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>542.79</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-165" ACTION="Create">
+            <NAME>Connector Block Type-I</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>94.78</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-166" ACTION="Create">
+            <NAME>Mounting Plate Type-J</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>122.08</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-167" ACTION="Create">
+            <NAME>Filter Housing Type-K</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>169.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-168" ACTION="Create">
+            <NAME>Pump Casing Type-L</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>431.57</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-169" ACTION="Create">
+            <NAME>Bracket Assembly Type-M</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>103.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-170" ACTION="Create">
+            <NAME>Sensor Mount Type-N</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>182.78</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-171" ACTION="Create">
+            <NAME>Engine Cover Type-O</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>130.68</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-172" ACTION="Create">
+            <NAME>Transmission Housing Type-P</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>740.33</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-173" ACTION="Create">
+            <NAME>Wiring Harness Support Type-Q</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>665.18</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-174" ACTION="Create">
+            <NAME>Gasket Set Type-R</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>459.14</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-175" ACTION="Create">
+            <NAME>Valve Body Type-S</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>769.36</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-176" ACTION="Create">
+            <NAME>Actuator Arm Type-T</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>351.51</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-177" ACTION="Create">
+            <NAME>Connector Block Type-U</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>270.37</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-178" ACTION="Create">
+            <NAME>Mounting Plate Type-V</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>620.02</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-179" ACTION="Create">
+            <NAME>Filter Housing Type-W</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>397.07</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-180" ACTION="Create">
+            <NAME>Pump Casing Type-X</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>212.2</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-181" ACTION="Create">
+            <NAME>Bracket Assembly Type-Y</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>484.9</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-182" ACTION="Create">
+            <NAME>Sensor Mount Type-Z</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>179.48</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-183" ACTION="Create">
+            <NAME>Engine Cover Type-A</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>87.34</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-184" ACTION="Create">
+            <NAME>Transmission Housing Type-B</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>706.79</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-185" ACTION="Create">
+            <NAME>Wiring Harness Support Type-C</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>209.83</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-186" ACTION="Create">
+            <NAME>Gasket Set Type-D</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>722.1</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-187" ACTION="Create">
+            <NAME>Valve Body Type-E</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>104.05</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-188" ACTION="Create">
+            <NAME>Actuator Arm Type-F</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>713.1</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-189" ACTION="Create">
+            <NAME>Connector Block Type-G</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>381.55</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-190" ACTION="Create">
+            <NAME>Mounting Plate Type-H</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>526.85</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-191" ACTION="Create">
+            <NAME>Filter Housing Type-I</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>213.83</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-192" ACTION="Create">
+            <NAME>Pump Casing Type-J</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>610.29</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-193" ACTION="Create">
+            <NAME>Bracket Assembly Type-K</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>400.89</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-194" ACTION="Create">
+            <NAME>Sensor Mount Type-L</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>402.91</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-195" ACTION="Create">
+            <NAME>Engine Cover Type-M</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>355.06</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-196" ACTION="Create">
+            <NAME>Transmission Housing Type-N</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>438.85</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-197" ACTION="Create">
+            <NAME>Wiring Harness Support Type-O</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>96.45</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-198" ACTION="Create">
+            <NAME>Gasket Set Type-P</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>635.08</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-199" ACTION="Create">
+            <NAME>Valve Body Type-Q</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>673.32</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-200" ACTION="Create">
+            <NAME>Actuator Arm Type-R</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>378.79</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-201" ACTION="Create">
+            <NAME>Connector Block Type-S</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-202" ACTION="Create">
+            <NAME>Mounting Plate Type-T</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-203" ACTION="Create">
+            <NAME>Filter Housing Type-U</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-204" ACTION="Create">
+            <NAME>Pump Casing Type-V</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-205" ACTION="Create">
+            <NAME>Bracket Assembly Type-W</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-206" ACTION="Create">
+            <NAME>Sensor Mount Type-X</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-207" ACTION="Create">
+            <NAME>Engine Cover Type-Y</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-208" ACTION="Create">
+            <NAME>Transmission Housing Type-Z</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-209" ACTION="Create">
+            <NAME>Wiring Harness Support Type-A</NAME>
+            <CATEGORY>Wiring Harness Support</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-210" ACTION="Create">
+            <NAME>Gasket Set Type-B</NAME>
+            <CATEGORY>Gasket Set</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-211" ACTION="Create">
+            <NAME>Valve Body Type-C</NAME>
+            <CATEGORY>Valve Body</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-212" ACTION="Create">
+            <NAME>Actuator Arm Type-D</NAME>
+            <CATEGORY>Actuator Arm</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>0.0</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-213" ACTION="Create">
+            <NAME>Connector Block Type-E</NAME>
+            <CATEGORY>Connector Block</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>478.63</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-214" ACTION="Create">
+            <NAME>Mounting Plate Type-F</NAME>
+            <CATEGORY>Mounting Plate</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>661.95</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-215" ACTION="Create">
+            <NAME>Filter Housing Type-G</NAME>
+            <CATEGORY>Filter Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>383.41</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-216" ACTION="Create">
+            <NAME>Pump Casing Type-H</NAME>
+            <CATEGORY>Pump Casing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>274.67</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-217" ACTION="Create">
+            <NAME>Bracket Assembly Type-I</NAME>
+            <CATEGORY>Bracket Assembly</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>312.04</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-218" ACTION="Create">
+            <NAME>Sensor Mount Type-J</NAME>
+            <CATEGORY>Sensor Mount</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>240.28</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-219" ACTION="Create">
+            <NAME>Engine Cover Type-K</NAME>
+            <CATEGORY>Engine Cover</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>332.06</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <STOCKITEM NAME="FG-220" ACTION="Create">
+            <NAME>Transmission Housing Type-L</NAME>
+            <CATEGORY>Transmission Housing</CATEGORY>
+            <BASEUNITS>PCS</BASEUNITS>
+            <STANDARDCOST>242.45</STANDARDCOST>
+          </STOCKITEM>
+        </TALLYMESSAGE>
+      </REQUESTDATA>
+    </EXPORTDATA>
+  </BODY>
+</ENVELOPE>

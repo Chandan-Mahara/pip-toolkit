@@ -1,0 +1,1275 @@
+<?xml version="1.0" ?>
+<ENVELOPE>
+  <HEADER>
+    <TALLYREQUEST>Export Data</TALLYREQUEST>
+  </HEADER>
+  <BODY>
+    <EXPORTDATA>
+      <REQUESTDESC>
+        <REPORTNAME>Ledger Masters</REPORTNAME>
+      </REQUESTDESC>
+      <REQUESTDATA>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Wasim Automotive" ACTION="Create">
+            <NAME>Wasim Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCPP4DZHDS9Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Vijay Mfg Co" ACTION="Create">
+            <NAME>Vijay Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABCSE4QSNG72Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Yash Components" ACTION="Create">
+            <NAME>Yash Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCPQIDT5C43Z3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Elan Mfg Co" ACTION="Create">
+            <NAME>Elan Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCZMC8Q6Y21Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Naresh Industries" ACTION="Create">
+            <NAME>Naresh Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCBTF0Y70N8Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Arjun Motors Pvt Ltd" ACTION="Create">
+            <NAME>Arjun Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCCQ2GQEYRLZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Tarun Tech Works" ACTION="Create">
+            <NAME>Tarun Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>23AABCPF3WZDL13Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Madhya Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Yash Industries" ACTION="Create">
+            <NAME>Yash Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>06AABC6KIYWF3H2Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Xavier Mfg Co" ACTION="Create">
+            <NAME>Xavier Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABCXQZJ2UQSUZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ganesh Auto Parts" ACTION="Create">
+            <NAME>Ganesh Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCPYXQ4UC1UZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Prabhu Auto Parts" ACTION="Create">
+            <NAME>Prabhu Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>23AABCU2KVBMP9HZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Madhya Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chirag Mfg Co" ACTION="Create">
+            <NAME>Chirag Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCBI3C4K7KPZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Prabhu Components" ACTION="Create">
+            <NAME>Prabhu Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABC29XOOP3LGZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chandra Auto Parts" ACTION="Create">
+            <NAME>Chandra Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC10ZQZF6S7Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Umesh Industries" ACTION="Create">
+            <NAME>Umesh Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>03AABCQFNIKYWVNZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Jagdish Auto Parts" ACTION="Create">
+            <NAME>Jagdish Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCM8N6RZQJ1Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Wasim Motors Pvt Ltd" ACTION="Create">
+            <NAME>Wasim Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>36AABCZ2Q0JCDQ6Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Umesh Engineering" ACTION="Create">
+            <NAME>Umesh Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>03AABCZL3UTGQ4AZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Vijay Automotive" ACTION="Create">
+            <NAME>Vijay Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>03AABCPLWFVDXWDZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Xavier Auto Parts" ACTION="Create">
+            <NAME>Xavier Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCGRGLXFYDGZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Elan Motors Pvt Ltd" ACTION="Create">
+            <NAME>Elan Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABC79UQMWVKAZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Lalit Industries" ACTION="Create">
+            <NAME>Lalit Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCQ2CCJRYRPZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Components" ACTION="Create">
+            <NAME>Raghav Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>07AABCR3J8LTS4PZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Delhi</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Kiran Mfg Co" ACTION="Create">
+            <NAME>Kiran Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCA6TFKTLDXZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Hari Engineering" ACTION="Create">
+            <NAME>Hari Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCX0071LDW6Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Deepak Components" ACTION="Create">
+            <NAME>Deepak Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>29AABCTNL3Q38LHZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ishaan Components" ACTION="Create">
+            <NAME>Ishaan Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCS6J97GFTBZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chirag Tech Works" ACTION="Create">
+            <NAME>Chirag Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCF6D046I6EZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ishaan Auto Parts" ACTION="Create">
+            <NAME>Ishaan Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>03AABC1MXON5D00Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Aditya Tech Works" ACTION="Create">
+            <NAME>Aditya Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>36AABC8IBEC36F0Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Automotive" ACTION="Create">
+            <NAME>Raghav Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABC5BHKL91L8Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Manoj Engineering" ACTION="Create">
+            <NAME>Manoj Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>08AABC7AGIKEAY8Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Rajasthan</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Omkar Tech Works" ACTION="Create">
+            <NAME>Omkar Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>36AABCY1UPH52AZZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Yash Engineering" ACTION="Create">
+            <NAME>Yash Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>09AABCPEU7CO9KEZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Tarun Motors Pvt Ltd" ACTION="Create">
+            <NAME>Tarun Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>08AABC8SK87RAVTZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Rajasthan</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Yash Auto Parts" ACTION="Create">
+            <NAME>Yash Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC0F0PA8FVGZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Xavier Industries" ACTION="Create">
+            <NAME>Xavier Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>09AABCQW24AXDK3Z3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Jagdish Components" ACTION="Create">
+            <NAME>Jagdish Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABC1V751VKOEZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Lalit Auto Parts" ACTION="Create">
+            <NAME>Lalit Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCX85JQTIJIZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Yash Mfg Co" ACTION="Create">
+            <NAME>Yash Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>09AABC8D5CRVMFGZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ishaan Tech Works" ACTION="Create">
+            <NAME>Ishaan Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCF67VFFKUFZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Umesh Auto Parts" ACTION="Create">
+            <NAME>Umesh Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCHG3BPVSY2Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Omkar Automotive" ACTION="Create">
+            <NAME>Omkar Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>06AABC524TBRG6IZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Suresh Components" ACTION="Create">
+            <NAME>Suresh Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>29AABC8OKBAN7S6Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bharat Industries" ACTION="Create">
+            <NAME>Bharat Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC7YD4426I9Z3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Mfg Co" ACTION="Create">
+            <NAME>Raghav Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>06AABCWXW20E3TLZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Zafar Mfg Co" ACTION="Create">
+            <NAME>Zafar Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCQ2NYXIJCFZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Elan Industries" ACTION="Create">
+            <NAME>Elan Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>03AABCVIMNSN0LPZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ishaan Mfg Co" ACTION="Create">
+            <NAME>Ishaan Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>07AABC8Y64R1LQTZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Delhi</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Naresh Automotive" ACTION="Create">
+            <NAME>Naresh Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>06AABCH2TT1WCKGZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Farhan Components" ACTION="Create">
+            <NAME>Farhan Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCZS47E8WWDZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Auto Parts" ACTION="Create">
+            <NAME>Raghav Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>09AABCS70E88G2OZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Wasim Tech Works" ACTION="Create">
+            <NAME>Wasim Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABC278DJZVBDZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Elan Engineering" ACTION="Create">
+            <NAME>Elan Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCEUAURQYS0Z7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Xavier Components" ACTION="Create">
+            <NAME>Xavier Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCRIVF74E2EZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Vijay Industries" ACTION="Create">
+            <NAME>Vijay Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC71HY0M063Z7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Hari Mfg Co" ACTION="Create">
+            <NAME>Hari Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCNTLLF8FD7Z5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Deepak Automotive" ACTION="Create">
+            <NAME>Deepak Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCGT87M2WRFZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chirag Auto Parts" ACTION="Create">
+            <NAME>Chirag Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCZ48PEJ45WZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Naresh Components" ACTION="Create">
+            <NAME>Naresh Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCBYTADQ03PZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Manoj Motors Pvt Ltd" ACTION="Create">
+            <NAME>Manoj Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCPAKS702TDZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bharat Tech Works" ACTION="Create">
+            <NAME>Bharat Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCYK24BDX9AZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Tarun Components" ACTION="Create">
+            <NAME>Tarun Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABCDY65BIIQFZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Xavier Engineering" ACTION="Create">
+            <NAME>Xavier Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABCA6KX6BAAFZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Tech Works" ACTION="Create">
+            <NAME>Raghav Tech Works</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>06AABC28IK4ICY2Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Deepak Mfg Co" ACTION="Create">
+            <NAME>Deepak Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC4Z34QBQHEZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Omkar Components" ACTION="Create">
+            <NAME>Omkar Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>33AABC0TWD4QF30Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Aditya Motors Pvt Ltd" ACTION="Create">
+            <NAME>Aditya Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>07AABCDZS90WSBCZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Delhi</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bharat Engineering" ACTION="Create">
+            <NAME>Bharat Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABC5QZOGND1GZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Raghav Industries" ACTION="Create">
+            <NAME>Raghav Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCT2JW5UQFIZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ishaan Industries" ACTION="Create">
+            <NAME>Ishaan Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>08AABCUTZJXP7FFZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Rajasthan</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Arjun Industries" ACTION="Create">
+            <NAME>Arjun Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>08AABCEE9E8KDKWZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Rajasthan</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Suresh Industries" ACTION="Create">
+            <NAME>Suresh Industries</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>19AABCW8OFO4H8VZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Arjun Auto Parts" ACTION="Create">
+            <NAME>Arjun Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCKPRRFIDUMZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Umesh Components" ACTION="Create">
+            <NAME>Umesh Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>23AABCXVXWLI2MTZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Madhya Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Omkar Motors Pvt Ltd" ACTION="Create">
+            <NAME>Omkar Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABC8S30U5E74Z5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Naresh Auto Parts" ACTION="Create">
+            <NAME>Naresh Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>09AABCECC543CCKZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Naresh Engineering" ACTION="Create">
+            <NAME>Naresh Engineering</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABC0LC06AP3ZZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Kiran Automotive" ACTION="Create">
+            <NAME>Kiran Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCFIVYESNS8Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Manoj Mfg Co" ACTION="Create">
+            <NAME>Manoj Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCPL1YFZ1N7Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Aditya Automotive" ACTION="Create">
+            <NAME>Aditya Automotive</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABCH1SQFZFP4Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Balram Components" ACTION="Create">
+            <NAME>Balram Components</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCH429XFSQ4Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chandra Mfg Co" ACTION="Create">
+            <NAME>Chandra Mfg Co</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>24AABC1BPRQ7FLGZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Balram Auto Parts" ACTION="Create">
+            <NAME>Balram Auto Parts</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCWIGKGR9V0Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Chandra Motors Pvt Ltd" ACTION="Create">
+            <NAME>Chandra Motors Pvt Ltd</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <GSTIN>27AABCI444WUXOYZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Tata Steel" ACTION="Create">
+            <NAME>Tata Steel</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABCWC0N0T5M7Z7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Rajasthan Alloys Pvt Ltd" ACTION="Create">
+            <NAME>Rajasthan Alloys Pvt Ltd</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>03AABCT1Y4NSP6KZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Jindal Steel" ACTION="Create">
+            <NAME>Jindal Steel</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>06AABCNMUR4TSDAZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="SAIL" ACTION="Create">
+            <NAME>SAIL</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCWWOGAMLGJZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bhushan Power" ACTION="Create">
+            <NAME>Bhushan Power</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCYQPLFVUAOZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Essar Steel" ACTION="Create">
+            <NAME>Essar Steel</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>09AABCSWZ92W5R9Z7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="JSW Coils" ACTION="Create">
+            <NAME>JSW Coils</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCSZK8W2Q5CZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Hindalco Metals" ACTION="Create">
+            <NAME>Hindalco Metals</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>09AABC3PXT8XP8DZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Vedanta Copper" ACTION="Create">
+            <NAME>Vedanta Copper</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>36AABC3080WMAEKZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Kirloskar Bearings" ACTION="Create">
+            <NAME>Kirloskar Bearings</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABC8R594QL9IZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Sundram Fasteners" ACTION="Create">
+            <NAME>Sundram Fasteners</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABCXDHTT2J7QZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Minda Industries" ACTION="Create">
+            <NAME>Minda Industries</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCBN8BND7Y1Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bharat Forge" ACTION="Create">
+            <NAME>Bharat Forge</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABCA500O2NB6Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Lumax Auto" ACTION="Create">
+            <NAME>Lumax Auto</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCI4PA8SJYTZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Motherson Sumi" ACTION="Create">
+            <NAME>Motherson Sumi</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>24AABCZ6VYJIO4SZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Endurance Tech" ACTION="Create">
+            <NAME>Endurance Tech</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>06AABC6KZVQOEJTZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Sona BLW" ACTION="Create">
+            <NAME>Sona BLW</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>07AABCYDYMQZP3TZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Delhi</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Suprajit Engg" ACTION="Create">
+            <NAME>Suprajit Engg</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>36AABC1OTEEUG94Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Wabco India" ACTION="Create">
+            <NAME>Wabco India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>23AABCCOR6HRMEDZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Madhya Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Craftsman Auto" ACTION="Create">
+            <NAME>Craftsman Auto</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCMHTAKQ8W5Z3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Hi-Tech Gears" ACTION="Create">
+            <NAME>Hi-Tech Gears</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>24AABC5881ST9KMZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Pricol" ACTION="Create">
+            <NAME>Pricol</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>29AABCUL66LT90HZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Bosch India" ACTION="Create">
+            <NAME>Bosch India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>33AABCAK4IKLGFMZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Varroc Engg" ACTION="Create">
+            <NAME>Varroc Engg</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>36AABCCUJ2V2WP4Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Telangana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Shriram Pistons" ACTION="Create">
+            <NAME>Shriram Pistons</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCVYJ3Y6J2QZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Nrb Bearings" ACTION="Create">
+            <NAME>Nrb Bearings</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>23AABCLDPXL82S7Z4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Madhya Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Elgi Ultra" ACTION="Create">
+            <NAME>Elgi Ultra</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABC780DKBBIUZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Perfect Circle" ACTION="Create">
+            <NAME>Perfect Circle</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>03AABCJS2LBB4EWZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Federal Mogul" ACTION="Create">
+            <NAME>Federal Mogul</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABC6ZQH9KROIZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="GKN Driveline" ACTION="Create">
+            <NAME>GKN Driveline</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCKEO5FADSJZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="ZF Commercial" ACTION="Create">
+            <NAME>ZF Commercial</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>24AABCOPT2Q4TJIZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Continental Auto" ACTION="Create">
+            <NAME>Continental Auto</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>29AABC6R5YMI0LIZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Denso India" ACTION="Create">
+            <NAME>Denso India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCRQ5ZGFVBLZ2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Aisin India" ACTION="Create">
+            <NAME>Aisin India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCDA7G3BFDZZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="JTEKT India" ACTION="Create">
+            <NAME>JTEKT India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>29AABCDUIVY4RAKZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Toyota Boshoku" ACTION="Create">
+            <NAME>Toyota Boshoku</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCQF6194KJIZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Toyoda Gosei" ACTION="Create">
+            <NAME>Toyoda Gosei</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>03AABC8V69CN03FZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Punjab</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Akebono Brakes" ACTION="Create">
+            <NAME>Akebono Brakes</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABCEVKHSOWL3Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="NSK India" ACTION="Create">
+            <NAME>NSK India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABC0MNAZFX04Z6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Timken India" ACTION="Create">
+            <NAME>Timken India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>09AABC3LE6FVIE1Z2</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="SKF India" ACTION="Create">
+            <NAME>SKF India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>33AABCCG2SE9JA7Z1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="FAG Bearings" ACTION="Create">
+            <NAME>FAG Bearings</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCUVNEU6D5OZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Finolex Cables" ACTION="Create">
+            <NAME>Finolex Cables</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCGJZBQVEKMZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Havells India" ACTION="Create">
+            <NAME>Havells India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>06AABCGABVFI454Z3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Polycab India" ACTION="Create">
+            <NAME>Polycab India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCGTSO1YT01Z5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Henkel India" ACTION="Create">
+            <NAME>Henkel India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>19AABCZ9FP7S7ABZ7</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>West Bengal</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="3M Bonding" ACTION="Create">
+            <NAME>3M Bonding</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>08AABCPO7D16XOFZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Rajasthan</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Pidilite Industries" ACTION="Create">
+            <NAME>Pidilite Industries</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>33AABCM8JGYH749Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Tamil Nadu</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Berger Paints Industrial" ACTION="Create">
+            <NAME>Berger Paints Industrial</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>29AABCMQ50X5XNOZ5</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Karnataka</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Asian Paints Industrial" ACTION="Create">
+            <NAME>Asian Paints Industrial</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>09AABCX0T28UPD2Z8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Uttar Pradesh</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Ceat Tyres" ACTION="Create">
+            <NAME>Ceat Tyres</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>06AABC52SDAHP0QZ1</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Haryana</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="JK Tyre" ACTION="Create">
+            <NAME>JK Tyre</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABC9N2Z75WOWZ3</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Apollo Industries" ACTION="Create">
+            <NAME>Apollo Industries</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>27AABCUUNOAVU7SZ4</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Maharashtra</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Exide Battery" ACTION="Create">
+            <NAME>Exide Battery</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>07AABCMNNO1ELFLZ6</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Delhi</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Amaron India" ACTION="Create">
+            <NAME>Amaron India</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <GSTIN>24AABCA80IHDR1VZ8</GSTIN>
+            <COUNTRYNAME>India</COUNTRYNAME>
+            <STATENAME>Gujarat</STATENAME>
+          </LEDGER>
+        </TALLYMESSAGE>
+      </REQUESTDATA>
+    </EXPORTDATA>
+  </BODY>
+</ENVELOPE>

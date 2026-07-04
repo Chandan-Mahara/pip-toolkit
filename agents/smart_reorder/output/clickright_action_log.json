@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-06-25T13:33:42.930960",
+  "source": "clickright_sample_dataset.xlsx",
+  "approved": false,
+  "summary": {
+    "total_skus": 5,
+    "reorder_triggered": 5,
+    "no_action": 0,
+    "data_insufficient": 0
+  },
+  "actions": [
+    {
+      "sku_id": "RM-PLS-001",
+      "sku_name": "Plastic Mouse Case",
+      "action": "staged",
+      "reason": "days_remaining=0.5 < threshold=28",
+      "stock_on_hand": 69,
+      "days_remaining": 0.5,
+      "threshold": 28,
+      "draft_po": {
+        "sku_id": "RM-PLS-001",
+        "sku_name": "Plastic Mouse Case",
+        "vendor_id": "V001",
+        "vendor_name": "PlastiCorp India",
+        "suggested_qty": 5000,
+        "unit_price": 25.0,
+        "estimated_value": 125000.0,
+        "lead_time_days": 14,
+        "status": "staged_pending_approval"
+      }
+    },
+    {
+      "sku_id": "RM-ROL-001",
+      "sku_name": "Roller + Scroll Wheel",
+      "action": "staged",
+      "reason": "days_remaining=0.5 < threshold=24",
+      "stock_on_hand": 69,
+      "days_remaining": 0.5,
+      "threshold": 24,
+      "draft_po": {
+        "sku_id": "RM-ROL-001",
+        "sku_name": "Roller + Scroll Wheel",
+        "vendor_id": "V002",
+        "vendor_name": "RollTech Components",
+        "suggested_qty": 3202,
+        "unit_price": 15.0,
+        "estimated_value": 48030.0,
+        "lead_time_days": 10,
+        "status": "staged_pending_approval"
+      }
+    },
+    {
+      "sku_id": "RM-CIR-001",
+      "sku_name": "Electronic Circuit Board",
+      "action": "staged",
+      "reason": "days_remaining=0.5 < threshold=35",
+      "stock_on_hand": 69,
+      "days_remaining": 0.5,
+      "threshold": 35,
+      "draft_po": {
+        "sku_id": "RM-CIR-001",
+        "sku_name": "Electronic Circuit Board",
+        "vendor_id": "V003",
+        "vendor_name": "CircuitOne Electronics",
+        "suggested_qty": 4702,
+        "unit_price": 45.0,
+        "estimated_value": 211590.0,
+        "lead_time_days": 21,
+        "status": "staged_pending_approval"
+      }
+    },
+    {
+      "sku_id": "RM-LED-001",
+      "sku_name": "Power LED",
+      "action": "staged",
+      "reason": "days_remaining=0.5 < threshold=22",
+      "stock_on_hand": 69,
+      "days_remaining": 0.5,
+      "threshold": 22,
+      "draft_po": {
+        "sku_id": "RM-LED-001",
+        "sku_name": "Power LED",
+        "vendor_id": "V004",
+        "vendor_name": "BrightLED Solutions",
+        "suggested_qty": 5000,
+        "unit_price": 8.0,
+        "estimated_value": 40000.0,
+        "lead_time_days": 8,
+        "status": "staged_pending_approval"
+      }
+    },
+    {
+      "sku_id": "RM-BAT-001",
+      "sku_name": "AA Alkaline Battery",
+      "action": "staged",
+      "reason": "days_remaining=0.5 < threshold=26",
+      "stock_on_hand": 69,
+      "days_remaining": 0.5,
+      "threshold": 26,
+      "draft_po": {
+        "sku_id": "RM-BAT-001",
+        "sku_name": "AA Alkaline Battery",
+        "vendor_id": "V005",
+        "vendor_name": "PowerCell Batteries",
+        "suggested_qty": 4000,
+        "unit_price": 17.0,
+        "estimated_value": 68000.0,
+        "lead_time_days": 12,
+        "status": "staged_pending_approval"
+      }
+    }
+  ]
+}

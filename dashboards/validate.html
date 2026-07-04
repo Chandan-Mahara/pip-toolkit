@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIP Dashboard Validation Harness</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+  :root { --bg: #f8f9fa; --card: #fff; --border: #dee2e6; --red: #dc3545;
+          --amber: #ffc107; --green: #28a745; --blue: #0d6efd; --gray: #6c757d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg);
+         color: #212529; line-height: 1.5; padding: 1rem; }
+  .banner { background: var(--amber); color: #000; padding: 0.75rem 1rem;
+            border-radius: 6px; margin-bottom: 1.5rem; font-weight: 600; text-align: center; }
+  .banner small { font-weight: 400; display: block; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem;
+       border-bottom: 2px solid var(--border); }
+  h3 { font-size: 1rem; margin: 1rem 0 0.5rem; color: var(--gray); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+          padding: 1rem; }
+  .card.full { grid-column: 1 / -1; }
+  .card h4 { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .card .q-tag { display: inline-block; background: #e9ecef; border-radius: 3px;
+                 padding: 0 6px; font-size: 0.75rem; color: var(--gray); margin-right: 4px; }
+  .kpi { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .kpi-box { background: #f1f3f5; border-radius: 6px; padding: 0.75rem 1rem;
+             min-width: 140px; text-align: center; }
+  .kpi-box .value { font-size: 1.5rem; font-weight: 700; }
+  .kpi-box .label { font-size: 0.75rem; color: var(--gray); }
+  .kpi-box.red .value { color: var(--red); }
+  .kpi-box.green .value { color: var(--green); }
+  .kpi-box.amber .value { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f3f5; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.red { background: #fff5f5; }
+  canvas { max-height: 300px; }
+  .tab-bar { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
+  .tab-bar button { padding: 0.6rem 1.2rem; border: none; background: none; cursor: pointer;
+                    font-size: 0.95rem; color: var(--gray); border-bottom: 2px solid transparent;
+                    margin-bottom: -2px; }
+  .tab-bar button.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  #loading { text-align: center; padding: 3rem; font-size: 1.1rem; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  VALIDATION HARNESS — Not a production dashboard
+  <small>Proves every Phase-A diagnostic question is answerable from the feed CSVs.
+  Production dashboards will be in Zoho Analytics / Power BI connected to the same feed.</small>
+</div>
+
+<h1>PIP Dashboard Validation</h1>
+<p>Prakash Engineering Components Pvt Ltd &middot; Apr 2023 – Mar 2026 &middot; 13 feed tables</p>
+
+<div class="tab-bar">
+  <button class="active" onclick="showTab('wc')">Working Capital</button>
+  <button onclick="showTab('dmc')">DMC Analysis</button>
+  <button onclick="showTab('inv')">Inventory Intelligence</button>
+  <button onclick="showTab('cv')">Customer Value</button>
+</div>
+
+<div id="loading">Loading feed data...</div>
+
+<!-- ═══ Working Capital ═══ -->
+<div id="tab-wc" class="tab-content active">
+  <h2>Working Capital Dashboard</h2>
+  <div class="grid">
+    <div class="card full">
+      <h4>CCC / DSO / DPO Trend</h4>
+      <span class="q-tag">WC-01</span><span class="q-tag">WC-02</span><span class="q-tag">WC-03</span>
+      <canvas id="chart-ccc"></canvas>
+    </div>
+    <div class="card">
+      <h4>WIP Days vs Benchmark (14d)</h4>
+      <span class="q-tag">WC-08</span>
+      <canvas id="chart-wip"></canvas>
+    </div>
+    <div class="card">
+      <h4>DSO by Tier (Monthly)</h4>
+      <span class="q-tag">WC-06</span><span class="q-tag">WC-07</span>
+      <canvas id="chart-dso-tier"></canvas>
+    </div>
+    <div class="card">
+      <h4>AR Aging Buckets</h4>
+      <span class="q-tag">WC-04</span>
+      <canvas id="chart-ar-aging"></canvas>
+    </div>
+    <div class="card">
+      <h4>AP Aging Buckets</h4>
+      <span class="q-tag">WC-05</span>
+      <canvas id="chart-ap-aging"></canvas>
+    </div>
+    <div class="card full" id="wc-top-ar">
+      <h4>Top Open Receivables</h4>
+      <span class="q-tag">WC-10</span>
+      <!-- table injected by JS -->
+    </div>
+    <div class="card full" id="wc-leakage">
+      <h4>Working Capital Leakage (PL-1 + PL-3)</h4>
+      <span class="q-tag">WC-12</span>
+      <div class="kpi" id="wc-kpi"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DMC Analysis ═══ -->
+<div id="tab-dmc" class="tab-content">
+  <h2>DMC Analysis Dashboard</h2>
+  <div class="grid">
+    <div class="card full">
+      <h4>Material Cost % of Revenue (Monthly)</h4>
+      <span class="q-tag">DMC-01</span>
+      <canvas id="chart-matcost"></canvas>
+    </div>
+    <div class="card">
+      <h4>Vendor Price Deviation vs Index</h4>
+      <span class="q-tag">DMC-03</span><span class="q-tag">DMC-04</span>
+      <canvas id="chart-vendor-dev"></canvas>
+    </div>
+    <div class="card">
+      <h4>Emergency Procurement Trend</h4>
+      <span class="q-tag">DMC-05</span><span class="q-tag">DMC-10</span>
+      <canvas id="chart-emergency"></canvas>
+    </div>
+    <div class="card">
+      <h4>Top-5 Vendor Concentration</h4>
+      <span class="q-tag">DMC-07</span>
+      <canvas id="chart-vendor-conc"></canvas>
+    </div>
+    <div class="card" id="dmc-itc">
+      <h4>ITC Blocked by Vendor</h4>
+      <span class="q-tag">DMC-06</span>
+      <!-- table injected -->
+    </div>
+    <div class="card full" id="dmc-leakage">
+      <h4>DMC Leakage (PL-4 + PL-5 + PL-6)</h4>
+      <span class="q-tag">DMC-12</span>
+      <div class="kpi" id="dmc-kpi"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Inventory Intelligence ═══ -->
+<div id="tab-inv" class="tab-content">
+  <h2>Inventory Intelligence Dashboard</h2>
+  <div class="grid">
+    <div class="card">
+      <h4>WIP Days vs Benchmark</h4>
+      <span class="q-tag">INV-02</span>
+      <canvas id="chart-inv-wip"></canvas>
+    </div>
+    <div class="card">
+      <h4>Scrap Rate vs Standard</h4>
+      <span class="q-tag">INV-03</span><span class="q-tag">INV-09</span>
+      <canvas id="chart-scrap"></canvas>
+    </div>
+    <div class="card full" id="inv-negcm">
+      <h4>Negative CM SKUs</h4>
+      <span class="q-tag">INV-05</span>
+      <!-- table injected -->
+    </div>
+    <div class="card full" id="inv-zerocost">
+      <h4>Zero-Cost SKUs (DQ-5)</h4>
+      <span class="q-tag">INV-04</span><span class="q-tag">INV-12</span>
+      <!-- table injected -->
+    </div>
+    <div class="card">
+      <h4>Stock Value by Category</h4>
+      <span class="q-tag">INV-06</span>
+      <canvas id="chart-stock-cat"></canvas>
+    </div>
+    <div class="card">
+      <h4>WIP Closing Value vs Benchmark</h4>
+      <span class="q-tag">INV-07</span>
+      <canvas id="chart-wip-val"></canvas>
+    </div>
+    <div class="card full" id="inv-leakage">
+      <h4>Inventory Leakage (PL-1 + PL-2 + PL-7)</h4>
+      <span class="q-tag">INV-10</span>
+      <div class="kpi" id="inv-kpi"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Customer Value ═══ -->
+<div id="tab-cv" class="tab-content">
+  <h2>Customer Value Dashboard</h2>
+  <div class="grid">
+    <div class="card full">
+      <h4>Top-10 Customer Concentration (Pareto)</h4>
+      <span class="q-tag">CV-01</span>
+      <canvas id="chart-pareto"></canvas>
+    </div>
+    <div class="card">
+      <h4>Revenue by Tier (Monthly)</h4>
+      <span class="q-tag">CV-02</span><span class="q-tag">CV-05</span>
+      <canvas id="chart-tier-rev"></canvas>
+    </div>
+    <div class="card">
+      <h4>DSO by Tier</h4>
+      <span class="q-tag">CV-03</span>
+      <canvas id="chart-cv-dso"></canvas>
+    </div>
+    <div class="card" id="cv-tier-kpi">
+      <h4>Tier Composition</h4>
+      <span class="q-tag">CV-08</span>
+      <div class="kpi" id="cv-tier-kpis"></div>
+    </div>
+    <div class="card" id="cv-dq4">
+      <h4>DQ-4 Blank GSTIN Customers</h4>
+      <span class="q-tag">CV-06</span>
+      <!-- table injected -->
+    </div>
+    <div class="card full" id="cv-leakage">
+      <h4>Customer Leakage (PL-3)</h4>
+      <span class="q-tag">CV-10</span>
+      <div class="kpi" id="cv-kpi"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FEED = 'feed/';
+const feeds = {};
+
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelector(`.tab-bar button[onclick="showTab('${id}')"]`).classList.add('active');
+}
+
+function loadCSV(name) {
+  return new Promise((resolve, reject) => {
+    Papa.parse(FEED + name + '.csv', {
+      download: true, header: true, dynamicTyping: true, skipEmptyLines: true,
+      complete: r => { feeds[name] = r.data; resolve(r.data); },
+      error: e => { console.warn('Failed to load ' + name, e); resolve([]); }
+    });
+  });
+}
+
+function fmt(n) { if (n == null || isNaN(n)) return '—'; return Number(n).toLocaleString('en-IN'); }
+function fmtCr(n) { return (n / 1e7).toFixed(2) + ' Cr'; }
+function fmtLakh(n) { return (n / 1e5).toFixed(1) + ' L'; }
+
+function makeTable(containerId, headers, rows, opts = {}) {
+  const el = document.getElementById(containerId);
+  let html = '<table><thead><tr>' + headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    const cls = opts.redIf && opts.redIf(r) ? ' class="red"' : '';
+    html += '<tr' + cls + '>' + r.map((c, i) => {
+      const numCls = typeof c === 'number' ? ' class="num"' : '';
+      return '<td' + numCls + '>' + (c ?? '—') + '</td>';
+    }).join('') + '</tr>';
+  });
+  html += '</tbody></table>';
+  el.insertAdjacentHTML('beforeend', html);
+}
+
+function makeKPI(containerId, items) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(i =>
+    `<div class="kpi-box ${i.cls || ''}"><div class="value">${i.value}</div><div class="label">${i.label}</div></div>`
+  ).join('');
+}
+
+const COLORS = { blue: '#0d6efd', red: '#dc3545', amber: '#ffc107', green: '#28a745',
+                 cyan: '#0dcaf0', purple: '#6f42c1', gray: '#adb5bd', teal: '#20c997' };
+
+async function init() {
+  const csvs = [
+    'wc_monthly', 'dso_by_tier', 'ar_aging_snapshot', 'ap_aging_snapshot',
+    'monthly_rev_purchases', 'vendor_performance', 'emergency_monthly',
+    'sku_profitability', 'scrap_wip_monthly', 'customer_summary',
+    'tier_monthly', 'leak_summary', 'itc_blocked_detail'
+  ];
+  await Promise.all(csvs.map(loadCSV));
+  document.getElementById('loading').style.display = 'none';
+
+  renderWC();
+  renderDMC();
+  renderINV();
+  renderCV();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Working Capital
+// ═══════════════════════════════════════════════════════════════
+
+function renderWC() {
+  const wc = feeds.wc_monthly;
+  const months = wc.map(r => r.month);
+
+  // CCC trend
+  new Chart('chart-ccc', { type: 'line', data: {
+    labels: months,
+    datasets: [
+      { label: 'CCC', data: wc.map(r => r.ccc_days), borderColor: COLORS.blue, tension: 0.3 },
+      { label: 'DSO', data: wc.map(r => r.dso_days), borderColor: COLORS.red, tension: 0.3 },
+      { label: 'DPO', data: wc.map(r => r.dpo_days), borderColor: COLORS.green, tension: 0.3 },
+    ]
+  }, options: { responsive: true, plugins: { legend: { position: 'top' } },
+    scales: { y: { title: { display: true, text: 'Days' } } } }});
+
+  // WIP
+  new Chart('chart-wip', { type: 'line', data: {
+    labels: months,
+    datasets: [
+      { label: 'WIP Days', data: wc.map(r => r.wip_days), borderColor: COLORS.red,
+        backgroundColor: 'rgba(220,53,69,0.15)', fill: true, tension: 0.3 },
+      { label: 'Benchmark (14d)', data: wc.map(() => 14), borderColor: COLORS.green,
+        borderDash: [5, 5], pointRadius: 0 },
+    ]
+  }, options: { responsive: true, scales: { y: { min: 0 } } }});
+
+  // DSO by tier
+  const dsoT = feeds.dso_by_tier;
+  const dsoMonths = [...new Set(dsoT.map(r => r.month))].sort();
+  const tierColors = { A: COLORS.green, B: COLORS.amber, C: COLORS.red };
+  new Chart('chart-dso-tier', { type: 'line', data: {
+    labels: dsoMonths,
+    datasets: ['A', 'B', 'C'].map(t => ({
+      label: 'Tier ' + t,
+      data: dsoMonths.map(m => { const row = dsoT.find(r => r.month === m && r.tier === t); return row ? row.dso_days : null; }),
+      borderColor: tierColors[t], tension: 0.3
+    })).concat([{
+      label: 'Benchmark (45d)', data: dsoMonths.map(() => 45),
+      borderColor: COLORS.gray, borderDash: [5, 5], pointRadius: 0
+    }])
+  }, options: { responsive: true, scales: { y: { title: { display: true, text: 'Days' } } } }});
+
+  // AR aging
+  const ar = feeds.ar_aging_snapshot;
+  const bucketOrder = ['0-30', '31-60', '61-90', '90+'];
+  const arBuckets = {};
+  ar.forEach(r => { arBuckets[r.aging_bucket] = (arBuckets[r.aging_bucket] || 0) + r.open_balance; });
+  new Chart('chart-ar-aging', { type: 'bar', data: {
+    labels: bucketOrder.filter(b => b in arBuckets),
+    datasets: [{ label: 'Open AR (INR)', data: bucketOrder.filter(b => b in arBuckets).map(b => arBuckets[b]),
+      backgroundColor: [COLORS.green, COLORS.amber, COLORS.red, '#8b0000'] }]
+  }, options: { responsive: true, indexAxis: 'y' }});
+
+  // AP aging
+  const ap = feeds.ap_aging_snapshot;
+  const apBuckets = {};
+  ap.forEach(r => { apBuckets[r.aging_bucket] = (apBuckets[r.aging_bucket] || 0) + r.open_balance; });
+  new Chart('chart-ap-aging', { type: 'bar', data: {
+    labels: Object.keys(apBuckets).sort(),
+    datasets: [{ label: 'Open AP (INR)', data: Object.keys(apBuckets).sort().map(b => apBuckets[b]),
+      backgroundColor: [COLORS.green, COLORS.amber] }]
+  }, options: { responsive: true, indexAxis: 'y' }});
+
+  // Top AR table
+  const arByCustomer = {};
+  ar.forEach(r => {
+    if (!arByCustomer[r.party_name]) arByCustomer[r.party_name] = { total: 0, count: 0 };
+    arByCustomer[r.party_name].total += r.open_balance;
+    arByCustomer[r.party_name].count += r.invoice_count;
+  });
+  const topAR = Object.entries(arByCustomer)
+    .map(([name, v]) => [name, fmt(Math.round(v.total)), v.count])
+    .sort((a, b) => parseFloat(b[1].replace(/,/g, '')) - parseFloat(a[1].replace(/,/g, '')))
+    .slice(0, 15);
+  makeTable('wc-top-ar', ['Customer', 'Open Balance (INR)', 'Invoices'], topAR);
+
+  // WC leakage KPIs
+  const leaks = feeds.leak_summary;
+  const pl1 = leaks.find(r => r.leak_id === 'PL1') || {};
+  const pl3 = leaks.find(r => r.leak_id === 'PL3') || {};
+  makeKPI('wc-kpi', [
+    { value: fmtLakh(pl1.annual_impact_inr || 0), label: 'PL-1 WIP Financing', cls: 'red' },
+    { value: fmtLakh(pl3.annual_impact_inr || 0), label: 'PL-3 Tier-C DSO', cls: 'red' },
+    { value: fmtLakh((pl1.annual_impact_inr || 0) + (pl3.annual_impact_inr || 0)), label: 'Total WC Leakage', cls: 'red' },
+  ]);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DMC Analysis
+// ═══════════════════════════════════════════════════════════════
+
+function renderDMC() {
+  const mr = feeds.monthly_rev_purchases;
+  const months = mr.map(r => r.month);
+
+  // Material cost %
+  new Chart('chart-matcost', { type: 'line', data: {
+    labels: months,
+    datasets: [{ label: 'Material Cost %', data: mr.map(r => r.material_cost_pct),
+      borderColor: COLORS.blue, tension: 0.3 }]
+  }, options: { responsive: true, scales: { y: { title: { display: true, text: '%' } } } }});
+
+  // Vendor deviation
+  const vp = feeds.vendor_performance.filter(r => r.avg_price_dev_pct != null)
+    .sort((a, b) => b.avg_price_dev_pct - a.avg_price_dev_pct).slice(0, 15);
+  new Chart('chart-vendor-dev', { type: 'bar', data: {
+    labels: vp.map(r => (r.name || r.vendor_id).substring(0, 20)),
+    datasets: [{ label: 'Avg Price Deviation %', data: vp.map(r => r.avg_price_dev_pct),
+      backgroundColor: vp.map(r => r.avg_price_dev_pct > 5 ? COLORS.red : COLORS.green) }]
+  }, options: { responsive: true, indexAxis: 'y',
+    plugins: { annotation: {} } }});
+
+  // Emergency trend
+  const em = feeds.emergency_monthly;
+  new Chart('chart-emergency', { type: 'line', data: {
+    labels: em.map(r => r.month),
+    datasets: [
+      { label: 'Emergency %', data: em.map(r => r.emergency_pct), borderColor: COLORS.red, tension: 0.3 },
+      { label: 'Benchmark (8%)', data: em.map(() => 8), borderColor: COLORS.gray, borderDash: [5, 5], pointRadius: 0 },
+    ]
+  }, options: { responsive: true, scales: { y: { min: 0, title: { display: true, text: '%' } } } }});
+
+  // Vendor concentration
+  const vpSorted = [...feeds.vendor_performance].sort((a, b) => b.total_spend - a.total_spend);
+  const totalSpend = vpSorted.reduce((s, r) => s + r.total_spend, 0);
+  const top5Spend = vpSorted.slice(0, 5).reduce((s, r) => s + r.total_spend, 0);
+  const othersSpend = totalSpend - top5Spend;
+  new Chart('chart-vendor-conc', { type: 'doughnut', data: {
+    labels: vpSorted.slice(0, 5).map(r => (r.name || r.vendor_id).substring(0, 15)).concat(['Others']),
+    datasets: [{ data: vpSorted.slice(0, 5).map(r => r.total_spend).concat([othersSpend]),
+      backgroundColor: [COLORS.red, COLORS.blue, COLORS.amber, COLORS.teal, COLORS.purple, COLORS.gray] }]
+  }, options: { responsive: true }});
+
+  // ITC blocked table
+  const itc = feeds.itc_blocked_detail;
+  makeTable('dmc-itc',
+    ['Vendor', 'Blocked Base (INR)', 'Annual ITC (INR)', 'Non-Filer?'],
+    itc.map(r => [(r.name || r.party_name), fmt(Math.round(r.blocked_base_amount)),
+      fmt(Math.round(r.annual_itc_blocked)), r.is_gst_non_filer ? 'YES' : 'No']),
+    { redIf: r => r[3] === 'YES' }
+  );
+
+  // DMC leakage
+  const leaks = feeds.leak_summary;
+  const pl4 = leaks.find(r => r.leak_id === 'PL4') || {};
+  const pl5 = leaks.find(r => r.leak_id === 'PL5') || {};
+  const pl6 = leaks.find(r => r.leak_id === 'PL6') || {};
+  makeKPI('dmc-kpi', [
+    { value: fmtLakh(pl4.annual_impact_inr || 0), label: 'PL-4 Overcharge', cls: 'red' },
+    { value: fmtLakh(pl5.value || 0), label: 'PL-5 Blocked ITC', cls: 'red' },
+    { value: fmtLakh(pl6.annual_impact_inr || 0), label: 'PL-6 Emergency', cls: 'red' },
+  ]);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Inventory Intelligence
+// ═══════════════════════════════════════════════════════════════
+
+function renderINV() {
+  const sw = feeds.scrap_wip_monthly;
+
+  // WIP days
+  new Chart('chart-inv-wip', { type: 'line', data: {
+    labels: sw.map(r => r.period),
+    datasets: [
+      { label: 'WIP Days', data: sw.map(r => r.wip_days), borderColor: COLORS.red,
+        backgroundColor: 'rgba(220,53,69,0.15)', fill: true, tension: 0.3 },
+      { label: 'Benchmark (14d)', data: sw.map(() => 14), borderColor: COLORS.green,
+        borderDash: [5, 5], pointRadius: 0 },
+    ]
+  }, options: { responsive: true, scales: { y: { min: 0 } } }});
+
+  // Scrap rate
+  new Chart('chart-scrap', { type: 'line', data: {
+    labels: sw.map(r => r.period),
+    datasets: [
+      { label: 'Actual Scrap %', data: sw.map(r => r.actual_scrap_pct), borderColor: COLORS.red, tension: 0.3 },
+      { label: 'Standard (2.0%)', data: sw.map(r => r.standard_scrap_pct), borderColor: COLORS.green,
+        borderDash: [5, 5], pointRadius: 0 },
+      { label: 'Alert (2.5%)', data: sw.map(() => 2.5), borderColor: COLORS.amber,
+        borderDash: [3, 3], pointRadius: 0 },
+    ]
+  }, options: { responsive: true, scales: { y: { min: 0, title: { display: true, text: '%' } } } }});
+
+  // Negative CM table
+  const skus = feeds.sku_profitability;
+  const negCM = skus.filter(r => r.has_negative_cm === true || r.has_negative_cm === 'true' || r.has_negative_cm === 'True');
+  makeTable('inv-negcm',
+    ['SKU', 'Name', 'List Price', 'Std Cost', 'CM', 'CM %', 'Qty Sold'],
+    negCM.map(r => [r.sku_id, (r.name || '').substring(0, 30), fmt(r.list_price), fmt(r.std_cost),
+      r.contribution_margin, r.cm_pct + '%', fmt(r.total_qty_sold)]),
+    { redIf: () => true }
+  );
+
+  // Zero-cost table
+  const zeroCost = skus.filter(r => r.has_zero_unit_cost === true || r.has_zero_unit_cost === 'true' || r.has_zero_unit_cost === 'True');
+  makeTable('inv-zerocost',
+    ['SKU', 'Name', 'Category', 'Std Cost', 'List Price', 'Qty Sold'],
+    zeroCost.slice(0, 15).map(r => [r.sku_id, (r.name || '').substring(0, 30), r.category, r.std_cost, fmt(r.list_price), fmt(r.total_qty_sold)]),
+    { redIf: () => true }
+  );
+
+  // Stock by category
+  const catVal = {};
+  skus.forEach(r => { if (r.inventory_value) catVal[r.category] = (catVal[r.category] || 0) + r.inventory_value; });
+  const cats = Object.entries(catVal).sort((a, b) => b[1] - a[1]);
+  new Chart('chart-stock-cat', { type: 'doughnut', data: {
+    labels: cats.map(c => c[0]),
+    datasets: [{ data: cats.map(c => c[1]),
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.amber, COLORS.purple, COLORS.red, COLORS.cyan, COLORS.green, COLORS.gray] }]
+  }, options: { responsive: true }});
+
+  // WIP value
+  new Chart('chart-wip-val', { type: 'line', data: {
+    labels: sw.map(r => r.period),
+    datasets: [
+      { label: 'WIP Value', data: sw.map(r => r.wip_closing_value), borderColor: COLORS.red, tension: 0.3 },
+      { label: 'Benchmark Value', data: sw.map(r => r.benchmark_wip_value), borderColor: COLORS.green,
+        borderDash: [5, 5], tension: 0.3 },
+    ]
+  }, options: { responsive: true }});
+
+  // Leakage
+  const leaks = feeds.leak_summary;
+  const pl1 = leaks.find(r => r.leak_id === 'PL1') || {};
+  const pl2 = leaks.find(r => r.leak_id === 'PL2') || {};
+  const pl7 = leaks.find(r => r.leak_id === 'PL7') || {};
+  makeKPI('inv-kpi', [
+    { value: fmtLakh(pl1.annual_impact_inr || 0), label: 'PL-1 WIP', cls: 'red' },
+    { value: (pl2.value || 0) + ' SKUs', label: 'PL-2 Neg CM', cls: 'red' },
+    { value: fmtLakh(pl7.annual_impact_inr || 0), label: 'PL-7 Scrap', cls: 'amber' },
+  ]);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Customer Value
+// ═══════════════════════════════════════════════════════════════
+
+function renderCV() {
+  const cs = feeds.customer_summary;
+
+  // Pareto
+  const top10 = cs.slice(0, 10);
+  const othersRev = cs.slice(10).reduce((s, r) => s + r.total_revenue, 0);
+  const labels = top10.map(r => r.party_name.substring(0, 15)).concat(['Others']);
+  const values = top10.map(r => r.total_revenue).concat([othersRev]);
+  const totalRev = values.reduce((s, v) => s + v, 0);
+  let cum = 0;
+  const cumPct = values.map(v => { cum += v; return (cum / totalRev * 100); });
+  new Chart('chart-pareto', { type: 'bar', data: {
+    labels,
+    datasets: [
+      { type: 'bar', label: 'Revenue (INR)', data: values, backgroundColor: COLORS.blue, yAxisID: 'y' },
+      { type: 'line', label: 'Cumulative %', data: cumPct, borderColor: COLORS.red, yAxisID: 'y1', pointRadius: 3 },
+    ]
+  }, options: { responsive: true, scales: {
+    y: { position: 'left', title: { display: true, text: 'Revenue (INR)' } },
+    y1: { position: 'right', min: 0, max: 100, title: { display: true, text: 'Cumulative %' },
+      grid: { drawOnChartArea: false } }
+  }}});
+
+  // Tier revenue monthly
+  const tm = feeds.tier_monthly;
+  const tmMonths = [...new Set(tm.map(r => r.month))].sort();
+  new Chart('chart-tier-rev', { type: 'line', data: {
+    labels: tmMonths,
+    datasets: ['A', 'B', 'C'].map(t => ({
+      label: 'Tier ' + t,
+      data: tmMonths.map(m => { const row = tm.find(r => r.month === m && r.tier === t); return row ? row.revenue : 0; }),
+      borderColor: { A: COLORS.green, B: COLORS.amber, C: COLORS.red }[t],
+      fill: true, backgroundColor: { A: 'rgba(40,167,69,0.1)', B: 'rgba(255,193,7,0.1)', C: 'rgba(220,53,69,0.1)' }[t],
+      tension: 0.3
+    }))
+  }, options: { responsive: true, scales: { y: { stacked: true } } }});
+
+  // DSO by tier (reuse from WC feed)
+  const dsoT = feeds.dso_by_tier;
+  const dsoMonths = [...new Set(dsoT.map(r => r.month))].sort();
+  new Chart('chart-cv-dso', { type: 'line', data: {
+    labels: dsoMonths,
+    datasets: ['A', 'B', 'C'].map(t => ({
+      label: 'Tier ' + t,
+      data: dsoMonths.map(m => { const row = dsoT.find(r => r.month === m && r.tier === t); return row ? row.dso_days : null; }),
+      borderColor: { A: COLORS.green, B: COLORS.amber, C: COLORS.red }[t], tension: 0.3
+    })).concat([{
+      label: 'Benchmark (45d)', data: dsoMonths.map(() => 45),
+      borderColor: COLORS.gray, borderDash: [5, 5], pointRadius: 0
+    }])
+  }, options: { responsive: true }});
+
+  // Tier KPIs
+  const tierGroups = {};
+  cs.forEach(r => {
+    if (!r.tier) return;
+    if (!tierGroups[r.tier]) tierGroups[r.tier] = { count: 0, rev: 0 };
+    tierGroups[r.tier].count++;
+    tierGroups[r.tier].rev += r.annual_revenue || 0;
+  });
+  const tierKPIs = [];
+  ['A', 'B', 'C'].forEach(t => {
+    const g = tierGroups[t] || { count: 0, rev: 0 };
+    tierKPIs.push({ value: g.count, label: 'Tier ' + t + ' Customers', cls: '' });
+    tierKPIs.push({ value: fmtCr(g.rev), label: 'Tier ' + t + ' Revenue', cls: '' });
+  });
+  makeKPI('cv-tier-kpis', tierKPIs);
+
+  // DQ-4 table
+  const dq4 = cs.filter(r => r.dq4_blank_gstin_count > 0);
+  makeTable('cv-dq4',
+    ['Customer', 'Tier', 'Blank GSTIN Invoices', 'Annual Revenue'],
+    dq4.map(r => [r.party_name.substring(0, 25), r.tier || '—', r.dq4_blank_gstin_count, fmt(Math.round(r.annual_revenue))]),
+    { redIf: r => true }
+  );
+
+  // CV leakage
+  const leaks = feeds.leak_summary;
+  const pl3 = leaks.find(r => r.leak_id === 'PL3') || {};
+  makeKPI('cv-kpi', [
+    { value: pl3.value + 'd', label: 'Tier-C DSO', cls: 'red' },
+    { value: '45d', label: 'Benchmark', cls: 'green' },
+    { value: fmtLakh(pl3.annual_impact_inr || 0), label: 'Annual Leakage', cls: 'red' },
+  ]);
+}
+
+init();
+</script>
+</body>
+</html>

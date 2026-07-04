@@ -1,0 +1,813 @@
+{
+  "generated_at": "2026-06-25T13:24:04.458364",
+  "approved": false,
+  "summary": {
+    "total_skus": 80,
+    "reorder_triggered": 0,
+    "no_action": 0,
+    "already_pending": 0,
+    "data_insufficient": 80
+  },
+  "actions": [
+    {
+      "sku_id": "RM-001",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-002",
+      "sku_name": "Hot-Rolled Steel Bar Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-003",
+      "sku_name": "Aluminium Ingot Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-004",
+      "sku_name": "Copper Wire Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-005",
+      "sku_name": "Stainless Steel Tube Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-006",
+      "sku_name": "Plastic Granules ABS Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-007",
+      "sku_name": "Rubber Compound Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-008",
+      "sku_name": "Paint and Coating Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-009",
+      "sku_name": "Fasteners Hardware Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-010",
+      "sku_name": "Bearings Bushings Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-011",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-012",
+      "sku_name": "Hot-Rolled Steel Bar Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-013",
+      "sku_name": "Aluminium Ingot Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-014",
+      "sku_name": "Copper Wire Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-015",
+      "sku_name": "Stainless Steel Tube Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-016",
+      "sku_name": "Plastic Granules ABS Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-017",
+      "sku_name": "Rubber Compound Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-018",
+      "sku_name": "Paint and Coating Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-019",
+      "sku_name": "Fasteners Hardware Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-020",
+      "sku_name": "Bearings Bushings Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-021",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-022",
+      "sku_name": "Hot-Rolled Steel Bar Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-023",
+      "sku_name": "Aluminium Ingot Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-024",
+      "sku_name": "Copper Wire Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-025",
+      "sku_name": "Stainless Steel Tube Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-026",
+      "sku_name": "Plastic Granules ABS Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-027",
+      "sku_name": "Rubber Compound Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-028",
+      "sku_name": "Paint and Coating Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-029",
+      "sku_name": "Fasteners Hardware Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-030",
+      "sku_name": "Bearings Bushings Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-031",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-032",
+      "sku_name": "Hot-Rolled Steel Bar Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-033",
+      "sku_name": "Aluminium Ingot Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-034",
+      "sku_name": "Copper Wire Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-035",
+      "sku_name": "Stainless Steel Tube Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-036",
+      "sku_name": "Plastic Granules ABS Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-037",
+      "sku_name": "Rubber Compound Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-038",
+      "sku_name": "Paint and Coating Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-039",
+      "sku_name": "Fasteners Hardware Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-040",
+      "sku_name": "Bearings Bushings Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-041",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-042",
+      "sku_name": "Hot-Rolled Steel Bar Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-043",
+      "sku_name": "Aluminium Ingot Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-044",
+      "sku_name": "Copper Wire Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-045",
+      "sku_name": "Stainless Steel Tube Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-046",
+      "sku_name": "Plastic Granules ABS Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-047",
+      "sku_name": "Rubber Compound Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-048",
+      "sku_name": "Paint and Coating Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-049",
+      "sku_name": "Fasteners Hardware Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-050",
+      "sku_name": "Bearings Bushings Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-051",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-052",
+      "sku_name": "Hot-Rolled Steel Bar Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-053",
+      "sku_name": "Aluminium Ingot Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-054",
+      "sku_name": "Copper Wire Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-055",
+      "sku_name": "Stainless Steel Tube Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-056",
+      "sku_name": "Plastic Granules ABS Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-057",
+      "sku_name": "Rubber Compound Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-058",
+      "sku_name": "Paint and Coating Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-059",
+      "sku_name": "Fasteners Hardware Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-060",
+      "sku_name": "Bearings Bushings Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-061",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-062",
+      "sku_name": "Hot-Rolled Steel Bar Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-063",
+      "sku_name": "Aluminium Ingot Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-064",
+      "sku_name": "Copper Wire Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-065",
+      "sku_name": "Stainless Steel Tube Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-066",
+      "sku_name": "Plastic Granules ABS Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-067",
+      "sku_name": "Rubber Compound Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-068",
+      "sku_name": "Paint and Coating Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-069",
+      "sku_name": "Fasteners Hardware Grade-5",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-070",
+      "sku_name": "Bearings Bushings Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-071",
+      "sku_name": "Cold-Rolled Steel Sheet Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-072",
+      "sku_name": "Hot-Rolled Steel Bar Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-073",
+      "sku_name": "Aluminium Ingot Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-074",
+      "sku_name": "Copper Wire Grade-4",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-075",
+      "sku_name": "Stainless Steel Tube Grade-3",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-076",
+      "sku_name": "Plastic Granules ABS Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-077",
+      "sku_name": "Rubber Compound Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-078",
+      "sku_name": "Paint and Coating Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-079",
+      "sku_name": "Fasteners Hardware Grade-1",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    },
+    {
+      "sku_id": "RM-080",
+      "sku_name": "Bearings Bushings Grade-2",
+      "action": "data_insufficient",
+      "reason": "missing: lead_time",
+      "stock_on_hand": 0,
+      "days_remaining": null,
+      "threshold": null,
+      "draft_po": null
+    }
+  ]
+}

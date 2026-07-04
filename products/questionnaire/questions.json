@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "PIP Profitability Diagnostic Questionnaire",
+    "version": "0.1-draft",
+    "status": "[NEEDS FA SIGN-OFF]",
+    "content_source_pending": "AI_for_Small_Business_Manual.docx (not yet available)",
+    "drafted_from": "Profitability_Acceleration_Program.pptx logic + docs/ratio_catalogue.md leak taxonomy",
+    "note": "Every question, option, weight and threshold below is a DRAFT and must be reviewed and signed off by the FA team before client use. Swap this file when the source manual arrives; the scoring code reads it generically."
+  },
+  "scoring": {
+    "comment": "risk_pct = 100 * sum(option.points * weight) / sum(max_points * weight). Higher = more leakage risk.",
+    "tiers": [
+      {"tier": "Green", "min_pct": 0,  "max_pct": 30, "label": "Healthy — low leakage risk"},
+      {"tier": "Amber", "min_pct": 30, "max_pct": 60, "label": "Watch — moderate leakage risk"},
+      {"tier": "Red",   "min_pct": 60, "max_pct": 100, "label": "Action — high leakage risk"}
+    ],
+    "tier_thresholds_note": "[NEEDS FA SIGN-OFF] Green <=30%, Amber >30–60%, Red >60%. Boundaries are inclusive of the lower bound and exclusive of the upper, except Red which includes 100."
+  },
+  "sections": [
+    {
+      "id": "working_capital",
+      "title": "Working Capital & Receivables",
+      "maps_to": "ratio_catalogue 2.1; leaks PL-3 (DSO), working-capital delay",
+      "questions": [
+        {"id": "WC1", "text": "On average, how long do customers take to pay?", "weight": 1,
+         "options": [{"label": "Under 30 days", "points": 0}, {"label": "30–45 days", "points": 1}, {"label": "45–60 days", "points": 2}, {"label": "Over 60 days", "points": 3}]},
+        {"id": "WC2", "text": "What share of receivables is overdue beyond 90 days?", "weight": 1,
+         "options": [{"label": "Under 5%", "points": 0}, {"label": "5–10%", "points": 1}, {"label": "10–20%", "points": 2}, {"label": "Over 20%", "points": 3}]},
+        {"id": "WC3", "text": "Are written credit terms agreed per customer?", "weight": 1,
+         "options": [{"label": "Always", "points": 0}, {"label": "Mostly", "points": 1}, {"label": "Sometimes", "points": 2}, {"label": "Never", "points": 3}]},
+        {"id": "WC4", "text": "How are overdue invoices followed up?", "weight": 1,
+         "options": [{"label": "Automated / systematic", "points": 0}, {"label": "Regular manual", "points": 1}, {"label": "Ad hoc", "points": 2}, {"label": "Rarely / never", "points": 3}]},
+        {"id": "WC5", "text": "Revenue concentration in your slowest-paying customer tier?", "weight": 1,
+         "options": [{"label": "Under 10%", "points": 0}, {"label": "10–25%", "points": 1}, {"label": "25–40%", "points": 2}, {"label": "Over 40%", "points": 3}]},
+        {"id": "WC6", "text": "Cash buffer available to cover operating costs?", "weight": 1,
+         "options": [{"label": "Over 3 months", "points": 0}, {"label": "1–3 months", "points": 1}, {"label": "Under 1 month", "points": 2}, {"label": "None / rely on overdraft", "points": 3}]}
+      ]
+    },
+    {
+      "id": "profitability",
+      "title": "Profitability & Margins",
+      "maps_to": "ratio_catalogue 2.2; leaks PL-2 (negative CM), discount-policy",
+      "questions": [
+        {"id": "PM1", "text": "Do you know the gross margin of each product line?", "weight": 1,
+         "options": [{"label": "All lines", "points": 0}, {"label": "Most", "points": 1}, {"label": "Some", "points": 2}, {"label": "No", "points": 3}]},
+        {"id": "PM2", "text": "Any products sold below their true cost (negative margin)?", "weight": 1,
+         "options": [{"label": "None known", "points": 0}, {"label": "A few suspected", "points": 1}, {"label": "Several", "points": 2}, {"label": "Many / unknown", "points": 3}]},
+        {"id": "PM3", "text": "How are discounts controlled vs approved policy?", "weight": 1,
+         "options": [{"label": "System-enforced", "points": 0}, {"label": "Manager approval", "points": 1}, {"label": "Salesperson discretion", "points": 2}, {"label": "No policy", "points": 3}]},
+        {"id": "PM4", "text": "How often are prices revised against input-cost changes?", "weight": 1,
+         "options": [{"label": "Quarterly or more", "points": 0}, {"label": "Annually", "points": 1}, {"label": "Rarely", "points": 2}, {"label": "Never", "points": 3}]},
+        {"id": "PM5", "text": "Visibility of true product cost including overhead?", "weight": 1,
+         "options": [{"label": "Full costing", "points": 0}, {"label": "Partial", "points": 1}, {"label": "Raw material only", "points": 2}, {"label": "None", "points": 3}]},
+        {"id": "PM6", "text": "Share of revenue from low- or negative-margin SKUs?", "weight": 1,
+         "options": [{"label": "Under 5%", "points": 0}, {"label": "5–15%", "points": 1}, {"label": "15–30%", "points": 2}, {"label": "Over 30%", "points": 3}]}
+      ]
+    },
+    {
+      "id": "procurement",
+      "title": "Procurement & Vendors",
+      "maps_to": "ratio_catalogue 2.3; leaks PL-4 (overcharge), PL-6 (emergency buys)",
+      "questions": [
+        {"id": "PV1", "text": "Do you benchmark vendor prices against a market/commodity index?", "weight": 1,
+         "options": [{"label": "Regularly", "points": 0}, {"label": "Occasionally", "points": 1}, {"label": "Rarely", "points": 2}, {"label": "Never", "points": 3}]},
+        {"id": "PV2", "text": "Share of purchases that are emergency / unplanned?", "weight": 1,
+         "options": [{"label": "Under 5%", "points": 0}, {"label": "5–10%", "points": 1}, {"label": "10–15%", "points": 2}, {"label": "Over 15%", "points": 3}]},
+        {"id": "PV3", "text": "Spend concentration with your single largest vendor?", "weight": 1,
+         "options": [{"label": "Under 20%", "points": 0}, {"label": "20–40%", "points": 1}, {"label": "40–60%", "points": 2}, {"label": "Over 60%", "points": 3}]},
+        {"id": "PV4", "text": "Coverage of purchases under contracts / rate agreements?", "weight": 1,
+         "options": [{"label": "Most spend", "points": 0}, {"label": "About half", "points": 1}, {"label": "Some", "points": 2}, {"label": "None", "points": 3}]},
+        {"id": "PV5", "text": "Purchase-order discipline (approval before buying)?", "weight": 1,
+         "options": [{"label": "Always", "points": 0}, {"label": "Mostly", "points": 1}, {"label": "Sometimes", "points": 2}, {"label": "Never", "points": 3}]},
+        {"id": "PV6", "text": "Do you track price variance vs a standard rate?", "weight": 1,
+         "options": [{"label": "Systematically", "points": 0}, {"label": "Manually", "points": 1}, {"label": "Ad hoc", "points": 2}, {"label": "Not tracked", "points": 3}]}
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory & Production",
+      "maps_to": "ratio_catalogue 2.4; leaks PL-1 (WIP), PL-7 (scrap), SLOB",
+      "questions": [
+        {"id": "IP1", "text": "How many inventory turns do you achieve per year?", "weight": 1,
+         "options": [{"label": "More than 8", "points": 0}, {"label": "4–8", "points": 1}, {"label": "2–4", "points": 2}, {"label": "Under 2", "points": 3}]},
+        {"id": "IP2", "text": "Share of stock that is slow-moving or obsolete (SLOB)?", "weight": 1,
+         "options": [{"label": "Under 5%", "points": 0}, {"label": "5–15%", "points": 1}, {"label": "15–30%", "points": 2}, {"label": "Over 30%", "points": 3}]},
+        {"id": "IP3", "text": "Work-in-progress relative to a normal production cycle?", "weight": 1,
+         "options": [{"label": "Tight", "points": 0}, {"label": "Slightly high", "points": 1}, {"label": "High", "points": 2}, {"label": "Very high", "points": 3}]},
+        {"id": "IP4", "text": "Typical scrap / material wastage rate?", "weight": 1,
+         "options": [{"label": "Under 2%", "points": 0}, {"label": "2–3%", "points": 1}, {"label": "3–5%", "points": 2}, {"label": "Over 5%", "points": 3}]},
+        {"id": "IP5", "text": "Accuracy of physical stock vs book records?", "weight": 1,
+         "options": [{"label": "Over 98%", "points": 0}, {"label": "95–98%", "points": 1}, {"label": "90–95%", "points": 2}, {"label": "Under 90%", "points": 3}]},
+        {"id": "IP6", "text": "How are reorder decisions made?", "weight": 1,
+         "options": [{"label": "Automated / data-driven", "points": 0}, {"label": "Rule-based", "points": 1}, {"label": "Manual / gut feel", "points": 2}, {"label": "No process", "points": 3}]}
+      ]
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance & Process",
+      "maps_to": "ratio_catalogue 2.5; leaks PL-5 (blocked ITC), manual-reporting, data-quality",
+      "questions": [
+        {"id": "CP1", "text": "How is GST input-tax-credit reconciled?", "weight": 1,
+         "options": [{"label": "Monthly, systematic", "points": 0}, {"label": "Quarterly", "points": 1}, {"label": "At return-filing time", "points": 2}, {"label": "Rarely", "points": 3}]},
+        {"id": "CP2", "text": "Do you check vendors' GST filing status before claiming credit?", "weight": 1,
+         "options": [{"label": "Always", "points": 0}, {"label": "Sometimes", "points": 1}, {"label": "Rarely", "points": 2}, {"label": "Never", "points": 3}]},
+        {"id": "CP3", "text": "Manual hours per week spent producing reports?", "weight": 1,
+         "options": [{"label": "Under 5", "points": 0}, {"label": "5–10", "points": 1}, {"label": "10–20", "points": 2}, {"label": "Over 20", "points": 3}]},
+        {"id": "CP4", "text": "Quality of master data (duplicate vendors / customers)?", "weight": 1,
+         "options": [{"label": "Clean / deduplicated", "points": 0}, {"label": "Mostly clean", "points": 1}, {"label": "Some duplicates", "points": 2}, {"label": "Messy", "points": 3}]},
+        {"id": "CP5", "text": "How quickly are the monthly books closed?", "weight": 1,
+         "options": [{"label": "Under 7 days", "points": 0}, {"label": "7–15 days", "points": 1}, {"label": "15–30 days", "points": 2}, {"label": "Over 30 days / irregular", "points": 3}]},
+        {"id": "CP6", "text": "Readiness for an audit or due-diligence review?", "weight": 1,
+         "options": [{"label": "Ready any time", "points": 0}, {"label": "Minor prep needed", "points": 1}, {"label": "Significant prep", "points": 2}, {"label": "Not ready", "points": 3}]}
+      ]
+    }
+  ]
+}

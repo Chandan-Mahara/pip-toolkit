@@ -1,0 +1,75 @@
+{
+  "case_id": "PRAKASH-01",
+  "entries": [
+    {
+      "timestamp": "2026-06-28T22:04:35.185040",
+      "phase": "plan",
+      "action": "selected_path=full_diagnostic",
+      "rationale": "Raw Tally XML present \u2192 extract, then run engine.",
+      "detail": {
+        "source": "deterministic"
+      }
+    },
+    {
+      "timestamp": "2026-06-28T22:04:37.254636",
+      "phase": "execute",
+      "action": "tool=run_extraction:ok",
+      "rationale": "extracted 6 tables to extractor_output",
+      "detail": {
+        "tables": [
+          "ledger",
+          "inventory",
+          "sales_register",
+          "purchase_register",
+          "ar_aging",
+          "ap_aging"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-06-28T22:04:37.545289",
+      "phase": "execute",
+      "action": "tool=run_engine:ok",
+      "rationale": "engine produced 7 leak checks \u2192 engine_output\\ratios.json",
+      "detail": {
+        "ratios_path": "engine_output\\ratios.json"
+      }
+    },
+    {
+      "timestamp": "2026-06-28T22:04:37.546207",
+      "phase": "critique",
+      "action": "verdict=ok",
+      "rationale": "All reconciliation checks passed; results within plausible bounds.",
+      "detail": {
+        "reconciliation": [],
+        "plausibility": []
+      }
+    },
+    {
+      "timestamp": "2026-06-28T22:04:37.547843",
+      "phase": "synthesize",
+      "action": "exec_source=template",
+      "rationale": "Narrative drafted; all numbers rendered from engine JSON, LLM prose number-guarded.",
+      "detail": {
+        "guard_rejected": false
+      }
+    },
+    {
+      "timestamp": "2026-06-28T22:04:37.548034",
+      "phase": "human_gate",
+      "action": "cleared",
+      "rationale": "Critique passed; report drafting is permitted (analysis-only action, no external side effects).",
+      "detail": {}
+    },
+    {
+      "timestamp": "2026-06-28T22:04:38.422202",
+      "phase": "act",
+      "action": "generate_report:ok",
+      "rationale": "report drafted \u2192 narrative\\output\\prakash_diag.pdf",
+      "detail": {
+        "report_path": "narrative\\output\\prakash_diag.pdf",
+        "narrative_source": "template"
+      }
+    }
+  ]
+}

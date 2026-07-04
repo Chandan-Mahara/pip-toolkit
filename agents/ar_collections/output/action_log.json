@@ -1,0 +1,3499 @@
+[
+  {
+    "voucher_number": "SAL004803",
+    "party_name": "Yash Auto Parts",
+    "days_outstanding": 66,
+    "credit_days": 60,
+    "days_overdue": 6,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Yash Auto Parts,\n\nOur records indicate that invoice SAL004803 for INR 8,199.63 was due on 25-Mar-2026 and remains unpaid (6 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004803",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Yash Auto Parts, invoice SAL004803 (INR 8,199.63) is 6 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004806",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 68,
+    "credit_days": 60,
+    "days_overdue": 8,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Yash Mfg Co,\n\nOur records indicate that invoice SAL004806 for INR 24,798.34 was due on 23-Mar-2026 and remains unpaid (8 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004806",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Yash Mfg Co, invoice SAL004806 (INR 24,798.34) is 8 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004807",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 77,
+    "credit_days": 60,
+    "days_overdue": 17,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Yash Mfg Co,\n\nThis is our second notice regarding the overdue payment on invoice SAL004807 for INR 91,101.19 (due 14-Mar-2026, now 17 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004807 \u2014 17 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Yash Mfg Co, this is an urgent follow-up on invoice SAL004807 (INR 91,101.19), now 17 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004808",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 79,
+    "credit_days": 60,
+    "days_overdue": 19,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Ishaan Tech Works,\n\nThis is our second notice regarding the overdue payment on invoice SAL004808 for INR 43,181.49 (due 12-Mar-2026, now 19 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004808 \u2014 19 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Ishaan Tech Works, this is an urgent follow-up on invoice SAL004808 (INR 43,181.49), now 19 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004810",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 66,
+    "credit_days": 60,
+    "days_overdue": 6,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Umesh Auto Parts,\n\nOur records indicate that invoice SAL004810 for INR 1,791.88 was due on 25-Mar-2026 and remains unpaid (6 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004810",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Umesh Auto Parts, invoice SAL004810 (INR 1,791.88) is 6 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004816",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 68,
+    "credit_days": 60,
+    "days_overdue": 8,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Bharat Industries,\n\nOur records indicate that invoice SAL004816 for INR 75,920.83 was due on 23-Mar-2026 and remains unpaid (8 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004816",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Bharat Industries, invoice SAL004816 (INR 75,920.83) is 8 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004817",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 86,
+    "credit_days": 60,
+    "days_overdue": 26,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Bharat Industries,\n\nThis is our second notice regarding the overdue payment on invoice SAL004817 for INR 90,047.69 (due 05-Mar-2026, now 26 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004817 \u2014 26 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Bharat Industries, this is an urgent follow-up on invoice SAL004817 (INR 90,047.69), now 26 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004818",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 63,
+    "credit_days": 60,
+    "days_overdue": 3,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Bharat Industries,\n\nOur records indicate that invoice SAL004818 for INR 49,004.08 was due on 28-Mar-2026 and remains unpaid (3 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004818",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Bharat Industries, invoice SAL004818 (INR 49,004.08) is 3 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004819",
+    "party_name": "Zafar Mfg Co",
+    "days_outstanding": 63,
+    "credit_days": 60,
+    "days_overdue": 3,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Zafar Mfg Co,\n\nOur records indicate that invoice SAL004819 for INR 49,801.43 was due on 28-Mar-2026 and remains unpaid (3 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004819",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Zafar Mfg Co, invoice SAL004819 (INR 49,801.43) is 3 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004820",
+    "party_name": "Zafar Mfg Co",
+    "days_outstanding": 68,
+    "credit_days": 60,
+    "days_overdue": 8,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Zafar Mfg Co,\n\nOur records indicate that invoice SAL004820 for INR 5,339.64 was due on 23-Mar-2026 and remains unpaid (8 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004820",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Zafar Mfg Co, invoice SAL004820 (INR 5,339.64) is 8 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004821",
+    "party_name": "Zafar Mfg Co",
+    "days_outstanding": 67,
+    "credit_days": 60,
+    "days_overdue": 7,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Zafar Mfg Co,\n\nOur records indicate that invoice SAL004821 for INR 18,490.84 was due on 24-Mar-2026 and remains unpaid (7 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004821",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Zafar Mfg Co, invoice SAL004821 (INR 18,490.84) is 7 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004824",
+    "party_name": "Naresh Automotive",
+    "days_outstanding": 69,
+    "credit_days": 60,
+    "days_overdue": 9,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Naresh Automotive,\n\nOur records indicate that invoice SAL004824 for INR 13,985.05 was due on 22-Mar-2026 and remains unpaid (9 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004824",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Naresh Automotive, invoice SAL004824 (INR 13,985.05) is 9 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004827",
+    "party_name": "Farhan Components",
+    "days_outstanding": 77,
+    "credit_days": 60,
+    "days_overdue": 17,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Farhan Components,\n\nThis is our second notice regarding the overdue payment on invoice SAL004827 for INR 2,105.59 (due 14-Mar-2026, now 17 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004827 \u2014 17 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Farhan Components, this is an urgent follow-up on invoice SAL004827 (INR 2,105.59), now 17 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004828",
+    "party_name": "Farhan Components",
+    "days_outstanding": 79,
+    "credit_days": 60,
+    "days_overdue": 19,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Farhan Components,\n\nThis is our second notice regarding the overdue payment on invoice SAL004828 for INR 1,280.75 (due 12-Mar-2026, now 19 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004828 \u2014 19 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Farhan Components, this is an urgent follow-up on invoice SAL004828 (INR 1,280.75), now 19 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004829",
+    "party_name": "Elan Engineering",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004831",
+    "party_name": "Hari Mfg Co",
+    "days_outstanding": 72,
+    "credit_days": 60,
+    "days_overdue": 12,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Hari Mfg Co,\n\nThis is our second notice regarding the overdue payment on invoice SAL004831 for INR 6,458.49 (due 19-Mar-2026, now 12 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004831 \u2014 12 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Hari Mfg Co, this is an urgent follow-up on invoice SAL004831 (INR 6,458.49), now 12 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004832",
+    "party_name": "Hari Mfg Co",
+    "days_outstanding": 65,
+    "credit_days": 60,
+    "days_overdue": 5,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Hari Mfg Co,\n\nOur records indicate that invoice SAL004832 for INR 13,649.12 was due on 26-Mar-2026 and remains unpaid (5 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004832",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Hari Mfg Co, invoice SAL004832 (INR 13,649.12) is 5 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004834",
+    "party_name": "Hari Mfg Co",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004835",
+    "party_name": "Chirag Auto Parts",
+    "days_outstanding": 63,
+    "credit_days": 60,
+    "days_overdue": 3,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Chirag Auto Parts,\n\nOur records indicate that invoice SAL004835 for INR 1,663.98 was due on 28-Mar-2026 and remains unpaid (3 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004835",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Chirag Auto Parts, invoice SAL004835 (INR 1,663.98) is 3 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004836",
+    "party_name": "Chirag Auto Parts",
+    "days_outstanding": 86,
+    "credit_days": 60,
+    "days_overdue": 26,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Chirag Auto Parts,\n\nThis is our second notice regarding the overdue payment on invoice SAL004836 for INR 18,955.31 (due 05-Mar-2026, now 26 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004836 \u2014 26 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Chirag Auto Parts, this is an urgent follow-up on invoice SAL004836 (INR 18,955.31), now 26 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004837",
+    "party_name": "Raghav Tech Works",
+    "days_outstanding": 80,
+    "credit_days": 60,
+    "days_overdue": 20,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Raghav Tech Works,\n\nThis is our second notice regarding the overdue payment on invoice SAL004837 for INR 15,670.88 (due 11-Mar-2026, now 20 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004837 \u2014 20 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Raghav Tech Works, this is an urgent follow-up on invoice SAL004837 (INR 15,670.88), now 20 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004839",
+    "party_name": "Aditya Motors Pvt Ltd",
+    "days_outstanding": 72,
+    "credit_days": 60,
+    "days_overdue": 12,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Aditya Motors Pvt Ltd,\n\nThis is our second notice regarding the overdue payment on invoice SAL004839 for INR 4,398.52 (due 19-Mar-2026, now 12 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004839 \u2014 12 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Aditya Motors Pvt Ltd, this is an urgent follow-up on invoice SAL004839 (INR 4,398.52), now 12 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004840",
+    "party_name": "Aditya Motors Pvt Ltd",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004842",
+    "party_name": "Aditya Motors Pvt Ltd",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004848",
+    "party_name": "Naresh Auto Parts",
+    "days_outstanding": 66,
+    "credit_days": 60,
+    "days_overdue": 6,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Naresh Auto Parts,\n\nOur records indicate that invoice SAL004848 for INR 52,285.80 was due on 25-Mar-2026 and remains unpaid (6 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004848",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Naresh Auto Parts, invoice SAL004848 (INR 52,285.80) is 6 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004849",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 75,
+    "credit_days": 60,
+    "days_overdue": 15,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Kiran Automotive,\n\nThis is our second notice regarding the overdue payment on invoice SAL004849 for INR 546.75 (due 16-Mar-2026, now 15 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004849 \u2014 15 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Kiran Automotive, this is an urgent follow-up on invoice SAL004849 (INR 546.75), now 15 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004850",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 68,
+    "credit_days": 60,
+    "days_overdue": 8,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Kiran Automotive,\n\nOur records indicate that invoice SAL004850 for INR 552.95 was due on 23-Mar-2026 and remains unpaid (8 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004850",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Kiran Automotive, invoice SAL004850 (INR 552.95) is 8 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004851",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 72,
+    "credit_days": 60,
+    "days_overdue": 12,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Kiran Automotive,\n\nThis is our second notice regarding the overdue payment on invoice SAL004851 for INR 3,804.23 (due 19-Mar-2026, now 12 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004851 \u2014 12 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Kiran Automotive, this is an urgent follow-up on invoice SAL004851 (INR 3,804.23), now 12 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004853",
+    "party_name": "Balram Components",
+    "days_outstanding": 77,
+    "credit_days": 60,
+    "days_overdue": 17,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Balram Components,\n\nThis is our second notice regarding the overdue payment on invoice SAL004853 for INR 59,274.89 (due 14-Mar-2026, now 17 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004853 \u2014 17 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Balram Components, this is an urgent follow-up on invoice SAL004853 (INR 59,274.89), now 17 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004854",
+    "party_name": "Balram Components",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004856",
+    "party_name": "Chandra Mfg Co",
+    "days_outstanding": 62,
+    "credit_days": 60,
+    "days_overdue": 2,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004857",
+    "party_name": "Balram Auto Parts",
+    "days_outstanding": 70,
+    "credit_days": 60,
+    "days_overdue": 10,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Balram Auto Parts,\n\nThis is our second notice regarding the overdue payment on invoice SAL004857 for INR 3,879.60 (due 21-Mar-2026, now 10 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004857 \u2014 10 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Balram Auto Parts, this is an urgent follow-up on invoice SAL004857 (INR 3,879.60), now 10 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004858",
+    "party_name": "Balram Auto Parts",
+    "days_outstanding": 78,
+    "credit_days": 60,
+    "days_overdue": 18,
+    "action": "staged",
+    "reason": "stage 10 triggered (firm tone, repeat-late payer)",
+    "stage": 10,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Balram Auto Parts,\n\nThis is our second notice regarding the overdue payment on invoice SAL004858 for INR 110,250.23 (due 13-Mar-2026, now 18 days past terms).\n\nGiven the recurring delays on your account, we must request immediate attention to this matter. Continued non-payment may result in a review of your credit terms.\n\nPlease confirm payment arrangements within 3 business days.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Urgent: Invoice SAL004858 \u2014 18 Days Overdue",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Balram Auto Parts, this is an urgent follow-up on invoice SAL004858 (INR 110,250.23), now 18 days overdue. Given previous delays on your account, please confirm payment arrangements within 3 business days to avoid a review of credit terms.",
+        "tone": "firm",
+        "stage": 10,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004859",
+    "party_name": "Balram Auto Parts",
+    "days_outstanding": 64,
+    "credit_days": 60,
+    "days_overdue": 4,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Balram Auto Parts,\n\nOur records indicate that invoice SAL004859 for INR 164,417.91 was due on 27-Mar-2026 and remains unpaid (4 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004859",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Balram Auto Parts, invoice SAL004859 (INR 164,417.91) is 4 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004860",
+    "party_name": "Balram Auto Parts",
+    "days_outstanding": 64,
+    "credit_days": 60,
+    "days_overdue": 4,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Balram Auto Parts,\n\nOur records indicate that invoice SAL004860 for INR 127,643.84 was due on 27-Mar-2026 and remains unpaid (4 days past the agreed 60-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004860",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Balram Auto Parts, invoice SAL004860 (INR 127,643.84) is 4 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004886",
+    "party_name": "Xavier Mfg Co",
+    "days_outstanding": 31,
+    "credit_days": 30,
+    "days_overdue": 1,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004893",
+    "party_name": "Chirag Mfg Co",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004895",
+    "party_name": "Prabhu Components",
+    "days_outstanding": 49,
+    "credit_days": 45,
+    "days_overdue": 4,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Prabhu Components,\n\nOur records indicate that invoice SAL004895 for INR 13,982.82 was due on 27-Mar-2026 and remains unpaid (4 days past the agreed 45-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004895",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Prabhu Components, invoice SAL004895 (INR 13,982.82) is 4 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004896",
+    "party_name": "Prabhu Components",
+    "days_outstanding": 44,
+    "credit_days": 45,
+    "days_overdue": -1,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004899",
+    "party_name": "Chandra Auto Parts",
+    "days_outstanding": 50,
+    "credit_days": 45,
+    "days_overdue": 5,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Chandra Auto Parts,\n\nOur records indicate that invoice SAL004899 for INR 36,390.82 was due on 26-Mar-2026 and remains unpaid (5 days past the agreed 45-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004899",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Chandra Auto Parts, invoice SAL004899 (INR 36,390.82) is 5 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004901",
+    "party_name": "Umesh Industries",
+    "days_outstanding": 32,
+    "credit_days": 45,
+    "days_overdue": -13,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004902",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004903",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004908",
+    "party_name": "Wasim Motors Pvt Ltd",
+    "days_outstanding": 35,
+    "credit_days": 45,
+    "days_overdue": -10,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004909",
+    "party_name": "Umesh Engineering",
+    "days_outstanding": 52,
+    "credit_days": 45,
+    "days_overdue": 7,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Umesh Engineering,\n\nOur records indicate that invoice SAL004909 for INR 156,982.20 was due on 24-Mar-2026 and remains unpaid (7 days past the agreed 45-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004909",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Umesh Engineering, invoice SAL004909 (INR 156,982.20) is 7 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004910",
+    "party_name": "Vijay Automotive",
+    "days_outstanding": 33,
+    "credit_days": 45,
+    "days_overdue": -12,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004911",
+    "party_name": "Xavier Auto Parts",
+    "days_outstanding": 33,
+    "credit_days": 45,
+    "days_overdue": -12,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004912",
+    "party_name": "Xavier Auto Parts",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004913",
+    "party_name": "Elan Motors Pvt Ltd",
+    "days_outstanding": 38,
+    "credit_days": 45,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004915",
+    "party_name": "Elan Motors Pvt Ltd",
+    "days_outstanding": 43,
+    "credit_days": 45,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004918",
+    "party_name": "Lalit Industries",
+    "days_outstanding": 34,
+    "credit_days": 45,
+    "days_overdue": -11,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004923",
+    "party_name": "Kiran Mfg Co",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004924",
+    "party_name": "Kiran Mfg Co",
+    "days_outstanding": 34,
+    "credit_days": 45,
+    "days_overdue": -11,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004926",
+    "party_name": "Hari Engineering",
+    "days_outstanding": 43,
+    "credit_days": 45,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004927",
+    "party_name": "Hari Engineering",
+    "days_outstanding": 43,
+    "credit_days": 45,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004930",
+    "party_name": "Deepak Components",
+    "days_outstanding": 39,
+    "credit_days": 45,
+    "days_overdue": -6,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004932",
+    "party_name": "Chirag Tech Works",
+    "days_outstanding": 37,
+    "credit_days": 45,
+    "days_overdue": -8,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004934",
+    "party_name": "Chirag Tech Works",
+    "days_outstanding": 44,
+    "credit_days": 45,
+    "days_overdue": -1,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004935",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 46,
+    "credit_days": 45,
+    "days_overdue": 1,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004936",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 32,
+    "credit_days": 45,
+    "days_overdue": -13,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004937",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 38,
+    "credit_days": 45,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004940",
+    "party_name": "Aditya Tech Works",
+    "days_outstanding": 31,
+    "credit_days": 45,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004942",
+    "party_name": "Raghav Automotive",
+    "days_outstanding": 46,
+    "credit_days": 45,
+    "days_overdue": 1,
+    "action": "no_action",
+    "reason": "overdue < 3 days",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004943",
+    "party_name": "Raghav Automotive",
+    "days_outstanding": 50,
+    "credit_days": 45,
+    "days_overdue": 5,
+    "action": "staged",
+    "reason": "stage 3 triggered (gentle tone, good payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Raghav Automotive,\n\nThis is a friendly reminder that invoice SAL004943 for INR 341.06 was due on 26-Mar-2026 and is now 5 days past the agreed 45-day credit period.\n\nIf the payment has already been made, please disregard this message and share the payment reference for our records.\n\nPlease let us know if you have any queries regarding this invoice.\n\nWarm regards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Payment Reminder \u2014 Invoice SAL004943",
+        "tone": "gentle",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Hi Raghav Automotive, this is a gentle reminder that invoice SAL004943 (INR 341.06) is 5 days past the 45-day credit period. If already paid, kindly share the payment reference. Thank you!",
+        "tone": "gentle",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004944",
+    "party_name": "Raghav Automotive",
+    "days_outstanding": 49,
+    "credit_days": 45,
+    "days_overdue": 4,
+    "action": "staged",
+    "reason": "stage 3 triggered (gentle tone, good payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Raghav Automotive,\n\nThis is a friendly reminder that invoice SAL004944 for INR 1,051.71 was due on 27-Mar-2026 and is now 4 days past the agreed 45-day credit period.\n\nIf the payment has already been made, please disregard this message and share the payment reference for our records.\n\nPlease let us know if you have any queries regarding this invoice.\n\nWarm regards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Payment Reminder \u2014 Invoice SAL004944",
+        "tone": "gentle",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Hi Raghav Automotive, this is a gentle reminder that invoice SAL004944 (INR 1,051.71) is 4 days past the 45-day credit period. If already paid, kindly share the payment reference. Thank you!",
+        "tone": "gentle",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004945",
+    "party_name": "Manoj Engineering",
+    "days_outstanding": 51,
+    "credit_days": 45,
+    "days_overdue": 6,
+    "action": "staged",
+    "reason": "stage 3 triggered (firm tone, repeat-late payer)",
+    "stage": 3,
+    "messages": [
+      {
+        "channel": "email",
+        "body": "Dear Manoj Engineering,\n\nOur records indicate that invoice SAL004945 for INR 496,666.25 was due on 25-Mar-2026 and remains unpaid (6 days past the agreed 45-day terms).\n\nWe note that previous invoices have also experienced delays. Kindly arrange payment at the earliest to avoid any impact on your account terms.\n\nIf the payment has been processed, please share the transaction reference so we can update our records.\n\nRegards,\nAccounts Receivable Team\nPrakash Engineering Components Pvt Ltd",
+        "subject": "Overdue Payment Notice \u2014 Invoice SAL004945",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      },
+      {
+        "channel": "whatsapp",
+        "body": "Dear Manoj Engineering, invoice SAL004945 (INR 496,666.25) is 6 days overdue. We notice a pattern of delayed payments on your account. Kindly arrange payment promptly or share the payment reference if already settled.",
+        "tone": "firm",
+        "stage": 3,
+        "status": "staged_pending_approval"
+      }
+    ]
+  },
+  {
+    "voucher_number": "SAL004947",
+    "party_name": "Manoj Engineering",
+    "days_outstanding": 43,
+    "credit_days": 45,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004949",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 32,
+    "credit_days": 45,
+    "days_overdue": -13,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004950",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 35,
+    "credit_days": 45,
+    "days_overdue": -10,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004952",
+    "party_name": "Yash Engineering",
+    "days_outstanding": 40,
+    "credit_days": 45,
+    "days_overdue": -5,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004954",
+    "party_name": "Yash Engineering",
+    "days_outstanding": 38,
+    "credit_days": 45,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004956",
+    "party_name": "Xavier Industries",
+    "days_outstanding": 53,
+    "credit_days": 60,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004957",
+    "party_name": "Jagdish Components",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004958",
+    "party_name": "Lalit Auto Parts",
+    "days_outstanding": 48,
+    "credit_days": 60,
+    "days_overdue": -12,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004959",
+    "party_name": "Lalit Auto Parts",
+    "days_outstanding": 37,
+    "credit_days": 60,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004960",
+    "party_name": "Lalit Auto Parts",
+    "days_outstanding": 31,
+    "credit_days": 60,
+    "days_overdue": -29,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004961",
+    "party_name": "Lalit Auto Parts",
+    "days_outstanding": 44,
+    "credit_days": 60,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004962",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 35,
+    "credit_days": 60,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004963",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 37,
+    "credit_days": 60,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004964",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 36,
+    "credit_days": 60,
+    "days_overdue": -24,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004965",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 55,
+    "credit_days": 60,
+    "days_overdue": -5,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004966",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 48,
+    "credit_days": 60,
+    "days_overdue": -12,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004967",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 33,
+    "credit_days": 60,
+    "days_overdue": -27,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004968",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 57,
+    "credit_days": 60,
+    "days_overdue": -3,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004969",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 58,
+    "credit_days": 60,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004970",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 41,
+    "credit_days": 60,
+    "days_overdue": -19,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004971",
+    "party_name": "Suresh Components",
+    "days_outstanding": 52,
+    "credit_days": 60,
+    "days_overdue": -8,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004972",
+    "party_name": "Suresh Components",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004973",
+    "party_name": "Suresh Components",
+    "days_outstanding": 33,
+    "credit_days": 60,
+    "days_overdue": -27,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004974",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 39,
+    "credit_days": 60,
+    "days_overdue": -21,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004975",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004976",
+    "party_name": "Raghav Mfg Co",
+    "days_outstanding": 53,
+    "credit_days": 60,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004977",
+    "party_name": "Raghav Mfg Co",
+    "days_outstanding": 35,
+    "credit_days": 60,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004978",
+    "party_name": "Raghav Mfg Co",
+    "days_outstanding": 32,
+    "credit_days": 60,
+    "days_overdue": -28,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004979",
+    "party_name": "Elan Industries",
+    "days_outstanding": 34,
+    "credit_days": 60,
+    "days_overdue": -26,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004980",
+    "party_name": "Raghav Auto Parts",
+    "days_outstanding": 52,
+    "credit_days": 60,
+    "days_overdue": -8,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004981",
+    "party_name": "Raghav Auto Parts",
+    "days_outstanding": 58,
+    "credit_days": 60,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004982",
+    "party_name": "Elan Engineering",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004983",
+    "party_name": "Elan Engineering",
+    "days_outstanding": 37,
+    "credit_days": 60,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004984",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 44,
+    "credit_days": 60,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004985",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004986",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 58,
+    "credit_days": 60,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004987",
+    "party_name": "Hari Mfg Co",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004988",
+    "party_name": "Deepak Automotive",
+    "days_outstanding": 42,
+    "credit_days": 60,
+    "days_overdue": -18,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004989",
+    "party_name": "Deepak Automotive",
+    "days_outstanding": 43,
+    "credit_days": 60,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004990",
+    "party_name": "Chirag Auto Parts",
+    "days_outstanding": 45,
+    "credit_days": 60,
+    "days_overdue": -15,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004991",
+    "party_name": "Manoj Motors Pvt Ltd",
+    "days_outstanding": 53,
+    "credit_days": 60,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004992",
+    "party_name": "Manoj Motors Pvt Ltd",
+    "days_outstanding": 46,
+    "credit_days": 60,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004993",
+    "party_name": "Manoj Motors Pvt Ltd",
+    "days_outstanding": 38,
+    "credit_days": 60,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004994",
+    "party_name": "Deepak Mfg Co",
+    "days_outstanding": 44,
+    "credit_days": 60,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004995",
+    "party_name": "Omkar Components",
+    "days_outstanding": 54,
+    "credit_days": 60,
+    "days_overdue": -6,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004996",
+    "party_name": "Omkar Components",
+    "days_outstanding": 51,
+    "credit_days": 60,
+    "days_overdue": -9,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004997",
+    "party_name": "Omkar Components",
+    "days_outstanding": 51,
+    "credit_days": 60,
+    "days_overdue": -9,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004998",
+    "party_name": "Omkar Components",
+    "days_outstanding": 39,
+    "credit_days": 60,
+    "days_overdue": -21,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL004999",
+    "party_name": "Ishaan Industries",
+    "days_outstanding": 49,
+    "credit_days": 60,
+    "days_overdue": -11,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005000",
+    "party_name": "Arjun Auto Parts",
+    "days_outstanding": 37,
+    "credit_days": 60,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005001",
+    "party_name": "Arjun Auto Parts",
+    "days_outstanding": 31,
+    "credit_days": 60,
+    "days_overdue": -29,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005002",
+    "party_name": "Arjun Auto Parts",
+    "days_outstanding": 56,
+    "credit_days": 60,
+    "days_overdue": -4,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005003",
+    "party_name": "Arjun Auto Parts",
+    "days_outstanding": 57,
+    "credit_days": 60,
+    "days_overdue": -3,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005004",
+    "party_name": "Umesh Components",
+    "days_outstanding": 34,
+    "credit_days": 60,
+    "days_overdue": -26,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005005",
+    "party_name": "Umesh Components",
+    "days_outstanding": 37,
+    "credit_days": 60,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005007",
+    "party_name": "Wasim Automotive",
+    "days_outstanding": 27,
+    "credit_days": 30,
+    "days_overdue": -3,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005008",
+    "party_name": "Vijay Mfg Co",
+    "days_outstanding": 19,
+    "credit_days": 30,
+    "days_overdue": -11,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005009",
+    "party_name": "Vijay Mfg Co",
+    "days_outstanding": 17,
+    "credit_days": 30,
+    "days_overdue": -13,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005011",
+    "party_name": "Yash Components",
+    "days_outstanding": 13,
+    "credit_days": 30,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005013",
+    "party_name": "Naresh Industries",
+    "days_outstanding": 16,
+    "credit_days": 30,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005014",
+    "party_name": "Naresh Industries",
+    "days_outstanding": 4,
+    "credit_days": 30,
+    "days_overdue": -26,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005015",
+    "party_name": "Naresh Industries",
+    "days_outstanding": 4,
+    "credit_days": 30,
+    "days_overdue": -26,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005016",
+    "party_name": "Naresh Industries",
+    "days_outstanding": 13,
+    "credit_days": 30,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005017",
+    "party_name": "Arjun Motors Pvt Ltd",
+    "days_outstanding": 28,
+    "credit_days": 30,
+    "days_overdue": -2,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005018",
+    "party_name": "Arjun Motors Pvt Ltd",
+    "days_outstanding": 27,
+    "credit_days": 30,
+    "days_overdue": -3,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005019",
+    "party_name": "Arjun Motors Pvt Ltd",
+    "days_outstanding": 25,
+    "credit_days": 30,
+    "days_overdue": -5,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005020",
+    "party_name": "Arjun Motors Pvt Ltd",
+    "days_outstanding": 6,
+    "credit_days": 30,
+    "days_overdue": -24,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005021",
+    "party_name": "Tarun Tech Works",
+    "days_outstanding": 20,
+    "credit_days": 30,
+    "days_overdue": -10,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005022",
+    "party_name": "Tarun Tech Works",
+    "days_outstanding": 22,
+    "credit_days": 30,
+    "days_overdue": -8,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005023",
+    "party_name": "Tarun Tech Works",
+    "days_outstanding": 26,
+    "credit_days": 30,
+    "days_overdue": -4,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005024",
+    "party_name": "Tarun Tech Works",
+    "days_outstanding": 15,
+    "credit_days": 30,
+    "days_overdue": -15,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005026",
+    "party_name": "Yash Industries",
+    "days_outstanding": 8,
+    "credit_days": 30,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005027",
+    "party_name": "Yash Industries",
+    "days_outstanding": 23,
+    "credit_days": 30,
+    "days_overdue": -7,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005028",
+    "party_name": "Xavier Mfg Co",
+    "days_outstanding": 15,
+    "credit_days": 30,
+    "days_overdue": -15,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005029",
+    "party_name": "Ganesh Auto Parts",
+    "days_outstanding": 5,
+    "credit_days": 30,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005030",
+    "party_name": "Ganesh Auto Parts",
+    "days_outstanding": 16,
+    "credit_days": 30,
+    "days_overdue": -14,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005031",
+    "party_name": "Ganesh Auto Parts",
+    "days_outstanding": 5,
+    "credit_days": 30,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005032",
+    "party_name": "Prabhu Auto Parts",
+    "days_outstanding": 15,
+    "credit_days": 45,
+    "days_overdue": -30,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005033",
+    "party_name": "Chirag Mfg Co",
+    "days_outstanding": 16,
+    "credit_days": 45,
+    "days_overdue": -29,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005034",
+    "party_name": "Chirag Mfg Co",
+    "days_outstanding": 18,
+    "credit_days": 45,
+    "days_overdue": -27,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005035",
+    "party_name": "Chirag Mfg Co",
+    "days_outstanding": 9,
+    "credit_days": 45,
+    "days_overdue": -36,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005036",
+    "party_name": "Prabhu Components",
+    "days_outstanding": 4,
+    "credit_days": 45,
+    "days_overdue": -41,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005037",
+    "party_name": "Prabhu Components",
+    "days_outstanding": 4,
+    "credit_days": 45,
+    "days_overdue": -41,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005038",
+    "party_name": "Prabhu Components",
+    "days_outstanding": 27,
+    "credit_days": 45,
+    "days_overdue": -18,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005039",
+    "party_name": "Chandra Auto Parts",
+    "days_outstanding": 15,
+    "credit_days": 45,
+    "days_overdue": -30,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005040",
+    "party_name": "Chandra Auto Parts",
+    "days_outstanding": 27,
+    "credit_days": 45,
+    "days_overdue": -18,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005041",
+    "party_name": "Chandra Auto Parts",
+    "days_outstanding": 23,
+    "credit_days": 45,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005042",
+    "party_name": "Umesh Industries",
+    "days_outstanding": 7,
+    "credit_days": 45,
+    "days_overdue": -38,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005043",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 12,
+    "credit_days": 45,
+    "days_overdue": -33,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005044",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 30,
+    "credit_days": 45,
+    "days_overdue": -15,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005045",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 3,
+    "credit_days": 45,
+    "days_overdue": -42,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005046",
+    "party_name": "Jagdish Auto Parts",
+    "days_outstanding": 7,
+    "credit_days": 45,
+    "days_overdue": -38,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005047",
+    "party_name": "Wasim Motors Pvt Ltd",
+    "days_outstanding": 13,
+    "credit_days": 45,
+    "days_overdue": -32,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005048",
+    "party_name": "Umesh Engineering",
+    "days_outstanding": 10,
+    "credit_days": 45,
+    "days_overdue": -35,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005049",
+    "party_name": "Umesh Engineering",
+    "days_outstanding": 28,
+    "credit_days": 45,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005050",
+    "party_name": "Umesh Engineering",
+    "days_outstanding": 29,
+    "credit_days": 45,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005051",
+    "party_name": "Umesh Engineering",
+    "days_outstanding": 25,
+    "credit_days": 45,
+    "days_overdue": -20,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005052",
+    "party_name": "Vijay Automotive",
+    "days_outstanding": 29,
+    "credit_days": 45,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005053",
+    "party_name": "Vijay Automotive",
+    "days_outstanding": 13,
+    "credit_days": 45,
+    "days_overdue": -32,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005054",
+    "party_name": "Vijay Automotive",
+    "days_outstanding": 23,
+    "credit_days": 45,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005055",
+    "party_name": "Vijay Automotive",
+    "days_outstanding": 26,
+    "credit_days": 45,
+    "days_overdue": -19,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005056",
+    "party_name": "Xavier Auto Parts",
+    "days_outstanding": 7,
+    "credit_days": 45,
+    "days_overdue": -38,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005057",
+    "party_name": "Elan Motors Pvt Ltd",
+    "days_outstanding": 28,
+    "credit_days": 45,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005058",
+    "party_name": "Elan Motors Pvt Ltd",
+    "days_outstanding": 28,
+    "credit_days": 45,
+    "days_overdue": -17,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005059",
+    "party_name": "Elan Motors Pvt Ltd",
+    "days_outstanding": 14,
+    "credit_days": 45,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005060",
+    "party_name": "Raghav Components",
+    "days_outstanding": 4,
+    "credit_days": 45,
+    "days_overdue": -41,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005061",
+    "party_name": "Raghav Components",
+    "days_outstanding": 23,
+    "credit_days": 45,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005062",
+    "party_name": "Raghav Components",
+    "days_outstanding": 26,
+    "credit_days": 45,
+    "days_overdue": -19,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005063",
+    "party_name": "Raghav Components",
+    "days_outstanding": 17,
+    "credit_days": 45,
+    "days_overdue": -28,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005064",
+    "party_name": "Kiran Mfg Co",
+    "days_outstanding": 27,
+    "credit_days": 45,
+    "days_overdue": -18,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005065",
+    "party_name": "Kiran Mfg Co",
+    "days_outstanding": 8,
+    "credit_days": 45,
+    "days_overdue": -37,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005066",
+    "party_name": "Hari Engineering",
+    "days_outstanding": 23,
+    "credit_days": 45,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005067",
+    "party_name": "Deepak Components",
+    "days_outstanding": 20,
+    "credit_days": 45,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005068",
+    "party_name": "Ishaan Components",
+    "days_outstanding": 14,
+    "credit_days": 45,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005069",
+    "party_name": "Ishaan Components",
+    "days_outstanding": 16,
+    "credit_days": 45,
+    "days_overdue": -29,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005070",
+    "party_name": "Ishaan Components",
+    "days_outstanding": 18,
+    "credit_days": 45,
+    "days_overdue": -27,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005071",
+    "party_name": "Chirag Tech Works",
+    "days_outstanding": 12,
+    "credit_days": 45,
+    "days_overdue": -33,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005072",
+    "party_name": "Chirag Tech Works",
+    "days_outstanding": 29,
+    "credit_days": 45,
+    "days_overdue": -16,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005073",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 20,
+    "credit_days": 45,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005074",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 17,
+    "credit_days": 45,
+    "days_overdue": -28,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005075",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 17,
+    "credit_days": 45,
+    "days_overdue": -28,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005076",
+    "party_name": "Ishaan Auto Parts",
+    "days_outstanding": 5,
+    "credit_days": 45,
+    "days_overdue": -40,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005077",
+    "party_name": "Aditya Tech Works",
+    "days_outstanding": 25,
+    "credit_days": 45,
+    "days_overdue": -20,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005078",
+    "party_name": "Aditya Tech Works",
+    "days_outstanding": 18,
+    "credit_days": 45,
+    "days_overdue": -27,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005079",
+    "party_name": "Raghav Automotive",
+    "days_outstanding": 30,
+    "credit_days": 45,
+    "days_overdue": -15,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005080",
+    "party_name": "Raghav Automotive",
+    "days_outstanding": 10,
+    "credit_days": 45,
+    "days_overdue": -35,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005081",
+    "party_name": "Manoj Engineering",
+    "days_outstanding": 26,
+    "credit_days": 45,
+    "days_overdue": -19,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005082",
+    "party_name": "Manoj Engineering",
+    "days_outstanding": 15,
+    "credit_days": 45,
+    "days_overdue": -30,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005083",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 16,
+    "credit_days": 45,
+    "days_overdue": -29,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005084",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 22,
+    "credit_days": 45,
+    "days_overdue": -23,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005085",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 14,
+    "credit_days": 45,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005086",
+    "party_name": "Omkar Tech Works",
+    "days_outstanding": 23,
+    "credit_days": 45,
+    "days_overdue": -22,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005087",
+    "party_name": "Yash Engineering",
+    "days_outstanding": 27,
+    "credit_days": 45,
+    "days_overdue": -18,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005088",
+    "party_name": "Yash Engineering",
+    "days_outstanding": 20,
+    "credit_days": 45,
+    "days_overdue": -25,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005089",
+    "party_name": "Tarun Motors Pvt Ltd",
+    "days_outstanding": 14,
+    "credit_days": 45,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005090",
+    "party_name": "Tarun Motors Pvt Ltd",
+    "days_outstanding": 13,
+    "credit_days": 45,
+    "days_overdue": -32,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005091",
+    "party_name": "Tarun Motors Pvt Ltd",
+    "days_outstanding": 7,
+    "credit_days": 45,
+    "days_overdue": -38,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005092",
+    "party_name": "Yash Auto Parts",
+    "days_outstanding": 6,
+    "credit_days": 60,
+    "days_overdue": -54,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005093",
+    "party_name": "Yash Auto Parts",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005094",
+    "party_name": "Yash Auto Parts",
+    "days_outstanding": 28,
+    "credit_days": 60,
+    "days_overdue": -32,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005095",
+    "party_name": "Jagdish Components",
+    "days_outstanding": 23,
+    "credit_days": 60,
+    "days_overdue": -37,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005096",
+    "party_name": "Lalit Auto Parts",
+    "days_outstanding": 14,
+    "credit_days": 60,
+    "days_overdue": -46,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005097",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 14,
+    "credit_days": 60,
+    "days_overdue": -46,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005098",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 10,
+    "credit_days": 60,
+    "days_overdue": -50,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005099",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 25,
+    "credit_days": 60,
+    "days_overdue": -35,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005100",
+    "party_name": "Yash Mfg Co",
+    "days_outstanding": 20,
+    "credit_days": 60,
+    "days_overdue": -40,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005101",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 18,
+    "credit_days": 60,
+    "days_overdue": -42,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005102",
+    "party_name": "Ishaan Tech Works",
+    "days_outstanding": 27,
+    "credit_days": 60,
+    "days_overdue": -33,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005103",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 8,
+    "credit_days": 60,
+    "days_overdue": -52,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005104",
+    "party_name": "Umesh Auto Parts",
+    "days_outstanding": 22,
+    "credit_days": 60,
+    "days_overdue": -38,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005105",
+    "party_name": "Omkar Automotive",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005106",
+    "party_name": "Omkar Automotive",
+    "days_outstanding": 16,
+    "credit_days": 60,
+    "days_overdue": -44,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005107",
+    "party_name": "Suresh Components",
+    "days_outstanding": 3,
+    "credit_days": 60,
+    "days_overdue": -57,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005108",
+    "party_name": "Bharat Industries",
+    "days_outstanding": 17,
+    "credit_days": 60,
+    "days_overdue": -43,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005109",
+    "party_name": "Raghav Mfg Co",
+    "days_outstanding": 17,
+    "credit_days": 60,
+    "days_overdue": -43,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005110",
+    "party_name": "Raghav Mfg Co",
+    "days_outstanding": 23,
+    "credit_days": 60,
+    "days_overdue": -37,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005111",
+    "party_name": "Zafar Mfg Co",
+    "days_outstanding": 24,
+    "credit_days": 60,
+    "days_overdue": -36,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005112",
+    "party_name": "Zafar Mfg Co",
+    "days_outstanding": 6,
+    "credit_days": 60,
+    "days_overdue": -54,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005113",
+    "party_name": "Elan Industries",
+    "days_outstanding": 9,
+    "credit_days": 60,
+    "days_overdue": -51,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005114",
+    "party_name": "Elan Industries",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005115",
+    "party_name": "Farhan Components",
+    "days_outstanding": 24,
+    "credit_days": 60,
+    "days_overdue": -36,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005116",
+    "party_name": "Xavier Components",
+    "days_outstanding": 13,
+    "credit_days": 60,
+    "days_overdue": -47,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005117",
+    "party_name": "Xavier Components",
+    "days_outstanding": 21,
+    "credit_days": 60,
+    "days_overdue": -39,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005118",
+    "party_name": "Xavier Components",
+    "days_outstanding": 6,
+    "credit_days": 60,
+    "days_overdue": -54,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005119",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 18,
+    "credit_days": 60,
+    "days_overdue": -42,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005120",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 12,
+    "credit_days": 60,
+    "days_overdue": -48,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005121",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 4,
+    "credit_days": 60,
+    "days_overdue": -56,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005122",
+    "party_name": "Vijay Industries",
+    "days_outstanding": 20,
+    "credit_days": 60,
+    "days_overdue": -40,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005123",
+    "party_name": "Chirag Auto Parts",
+    "days_outstanding": 30,
+    "credit_days": 60,
+    "days_overdue": -30,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005124",
+    "party_name": "Naresh Components",
+    "days_outstanding": 28,
+    "credit_days": 60,
+    "days_overdue": -32,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005125",
+    "party_name": "Naresh Components",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005126",
+    "party_name": "Tarun Components",
+    "days_outstanding": 27,
+    "credit_days": 60,
+    "days_overdue": -33,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005127",
+    "party_name": "Tarun Components",
+    "days_outstanding": 19,
+    "credit_days": 60,
+    "days_overdue": -41,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005128",
+    "party_name": "Tarun Components",
+    "days_outstanding": 29,
+    "credit_days": 60,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005129",
+    "party_name": "Tarun Components",
+    "days_outstanding": 10,
+    "credit_days": 60,
+    "days_overdue": -50,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005130",
+    "party_name": "Deepak Mfg Co",
+    "days_outstanding": 8,
+    "credit_days": 60,
+    "days_overdue": -52,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005131",
+    "party_name": "Deepak Mfg Co",
+    "days_outstanding": 4,
+    "credit_days": 60,
+    "days_overdue": -56,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005132",
+    "party_name": "Deepak Mfg Co",
+    "days_outstanding": 4,
+    "credit_days": 60,
+    "days_overdue": -56,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005133",
+    "party_name": "Deepak Mfg Co",
+    "days_outstanding": 17,
+    "credit_days": 60,
+    "days_overdue": -43,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005134",
+    "party_name": "Omkar Components",
+    "days_outstanding": 26,
+    "credit_days": 60,
+    "days_overdue": -34,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005135",
+    "party_name": "Omkar Components",
+    "days_outstanding": 21,
+    "credit_days": 60,
+    "days_overdue": -39,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005136",
+    "party_name": "Omkar Components",
+    "days_outstanding": 27,
+    "credit_days": 60,
+    "days_overdue": -33,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005137",
+    "party_name": "Omkar Components",
+    "days_outstanding": 4,
+    "credit_days": 60,
+    "days_overdue": -56,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005138",
+    "party_name": "Arjun Industries",
+    "days_outstanding": 13,
+    "credit_days": 60,
+    "days_overdue": -47,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005139",
+    "party_name": "Suresh Industries",
+    "days_outstanding": 3,
+    "credit_days": 60,
+    "days_overdue": -57,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005140",
+    "party_name": "Suresh Industries",
+    "days_outstanding": 18,
+    "credit_days": 60,
+    "days_overdue": -42,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005141",
+    "party_name": "Umesh Components",
+    "days_outstanding": 25,
+    "credit_days": 60,
+    "days_overdue": -35,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005142",
+    "party_name": "Naresh Auto Parts",
+    "days_outstanding": 25,
+    "credit_days": 60,
+    "days_overdue": -35,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005143",
+    "party_name": "Naresh Auto Parts",
+    "days_outstanding": 8,
+    "credit_days": 60,
+    "days_overdue": -52,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005144",
+    "party_name": "Naresh Auto Parts",
+    "days_outstanding": 5,
+    "credit_days": 60,
+    "days_overdue": -55,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005145",
+    "party_name": "Naresh Auto Parts",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005146",
+    "party_name": "Naresh Engineering",
+    "days_outstanding": 14,
+    "credit_days": 60,
+    "days_overdue": -46,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005147",
+    "party_name": "Naresh Engineering",
+    "days_outstanding": 26,
+    "credit_days": 60,
+    "days_overdue": -34,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005148",
+    "party_name": "Naresh Engineering",
+    "days_outstanding": 17,
+    "credit_days": 60,
+    "days_overdue": -43,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005149",
+    "party_name": "Naresh Engineering",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005150",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 20,
+    "credit_days": 60,
+    "days_overdue": -40,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005151",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 26,
+    "credit_days": 60,
+    "days_overdue": -34,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005152",
+    "party_name": "Kiran Automotive",
+    "days_outstanding": 17,
+    "credit_days": 60,
+    "days_overdue": -43,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005153",
+    "party_name": "Manoj Mfg Co",
+    "days_outstanding": 10,
+    "credit_days": 60,
+    "days_overdue": -50,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005154",
+    "party_name": "Balram Components",
+    "days_outstanding": 7,
+    "credit_days": 60,
+    "days_overdue": -53,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  },
+  {
+    "voucher_number": "SAL005155",
+    "party_name": "Balram Components",
+    "days_outstanding": 29,
+    "credit_days": 60,
+    "days_overdue": -31,
+    "action": "no_action",
+    "reason": "not overdue",
+    "stage": null,
+    "messages": []
+  }
+]

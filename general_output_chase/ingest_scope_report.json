@@ -1,0 +1,90 @@
+{
+  "tool": "general_ingest",
+  "generated_at": "2026-07-03T06:15:38",
+  "max_severity": "DEGRADED",
+  "is_partial": true,
+  "warning_count": 11,
+  "warnings": [
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "sales_register: 1 summary/total row(s) dropped (no voucher/party/date \u2014 would double-count amounts).",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "sales_register: non-key field(s) ['cgst', 'dq_flag', 'gstin', 'guid', 'igst', 'sgst', 'sku_id', 'unit_price'] defaulted.",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "purchase_register: 1 summary/total row(s) dropped (no voucher/party/date \u2014 would double-count amounts).",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "DEGRADED",
+      "message": "purchase_register: no source mapped for key field(s) ['date', 'party_name', 'qty'] \u2014 defaults used; dependent ratios will be limited.",
+      "affected": [
+        "purchase_register.date",
+        "purchase_register.party_name",
+        "purchase_register.qty"
+      ]
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "ar_aging: 1 summary/total row(s) dropped (no voucher/party/date \u2014 would double-count amounts).",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "DEGRADED",
+      "message": "ar_aging: no source mapped for key field(s) ['date'] \u2014 defaults used; dependent ratios will be limited.",
+      "affected": [
+        "ar_aging.date"
+      ]
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "ap_aging: 4 summary/total row(s) dropped (no voucher/party/date \u2014 would double-count amounts).",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "DEGRADED",
+      "message": "ap_aging: no source mapped for key field(s) ['date', 'invoice_amount', 'party_name'] \u2014 defaults used; dependent ratios will be limited.",
+      "affected": [
+        "ap_aging.date",
+        "ap_aging.invoice_amount",
+        "ap_aging.party_name"
+      ]
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "DEGRADED",
+      "message": "inventory: no source mapped for key field(s) ['sku_id', 'standard_cost'] \u2014 defaults used; dependent ratios will be limited.",
+      "affected": [
+        "inventory.sku_id",
+        "inventory.standard_cost"
+      ]
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "INFO",
+      "message": "ledger: 10 summary/total row(s) dropped (no voucher/party/date \u2014 would double-count amounts).",
+      "affected": []
+    },
+    {
+      "code": "XLS_NO_STRUCTURE",
+      "severity": "DEGRADED",
+      "message": "ledger: no source mapped for key field(s) ['party_type'] \u2014 defaults used; dependent ratios will be limited.",
+      "affected": [
+        "ledger.party_type"
+      ]
+    }
+  ]
+}

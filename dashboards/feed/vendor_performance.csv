@@ -1,0 +1,56 @@
+vendor_id,total_spend,avg_price_dev_pct,txn_count,emergency_count,emergency_pct,annual_spend,name,is_gst_non_filer,is_top5,is_overcharge_vendor
+VEN001,49383109.07,0.27,61,8,13.1,16461036.0,Tata Steel,False,True,False
+VEN002,56675369.64,11.0,71,12,16.9,18891790.0,Rajasthan Alloys Pvt Ltd,False,True,True
+VEN003,56163680.49,0.3,70,10,14.3,18721227.0,Jindal Steel,False,True,False
+VEN004,54726963.64,-0.2,68,10,14.7,18242321.0,SAIL,False,True,False
+VEN005,65178848.09,0.36,78,11,14.1,21726283.0,Bhushan Power,False,True,False
+VEN006,2147103.81,-0.06,43,8,18.6,715701.0,Essar Steel,True,False,False
+VEN007,3895491.66,0.17,50,4,8.0,1298497.0,JSW Coils,True,False,False
+VEN008,3035422.39,-0.16,59,4,6.8,1011807.0,Hindalco Metals,True,False,False
+VEN009,970729.88,0.19,42,3,7.1,323577.0,Vedanta Copper,True,False,False
+VEN010,2631796.25,-0.33,52,6,11.5,877265.0,Kirloskar Bearings,False,False,False
+VEN011,3589159.85,0.34,53,5,9.4,1196387.0,Sundram Fasteners,False,False,False
+VEN012,1239092.47,0.18,46,3,6.5,413031.0,Minda Industries,False,False,False
+VEN013,1658902.82,0.27,61,9,14.8,552968.0,Bharat Forge,False,False,False
+VEN014,2086670.21,-0.29,40,5,12.5,695557.0,Lumax Auto,False,False,False
+VEN015,2469567.8,-0.12,45,8,17.8,823189.0,Motherson Sumi,False,False,False
+VEN016,4789347.96,0.11,50,8,16.0,1596449.0,Endurance Tech,False,False,False
+VEN017,1689501.86,0.11,51,8,15.7,563167.0,Sona BLW,False,False,False
+VEN018,3026686.12,0.04,51,8,15.7,1008895.0,Suprajit Engg,False,False,False
+VEN019,2183459.7,-0.48,55,7,12.7,727820.0,Wabco India,False,False,False
+VEN020,2942916.0100000002,-0.14,58,7,12.1,980972.0,Craftsman Auto,False,False,False
+VEN021,2646578.67,-0.16,49,4,8.2,882193.0,Hi-Tech Gears,False,False,False
+VEN022,1953170.93,0.11,47,7,14.9,651057.0,Pricol,False,False,False
+VEN023,2595651.19,0.23,54,7,13.0,865217.0,Bosch India,False,False,False
+VEN024,2810848.73,0.14,35,3,8.6,936950.0,Varroc Engg,False,False,False
+VEN025,1730221.63,-0.37,57,6,10.5,576741.0,Shriram Pistons,False,False,False
+VEN026,2108734.42,0.19,49,6,12.2,702911.0,Nrb Bearings,False,False,False
+VEN027,1384074.71,0.04,43,6,14.0,461358.0,Elgi Ultra,False,False,False
+VEN028,1928588.96,-0.66,33,1,3.0,642863.0,Perfect Circle,False,False,False
+VEN029,1823486.59,0.05,46,6,13.0,607829.0,Federal Mogul,False,False,False
+VEN030,1695475.3699999999,0.29,50,7,14.0,565158.0,GKN Driveline,False,False,False
+VEN031,3197470.9,-0.51,41,2,4.9,1065824.0,ZF Commercial,False,False,False
+VEN032,3689039.9699999997,-0.02,56,4,7.1,1229680.0,Continental Auto,False,False,False
+VEN033,1659654.51,-0.21,44,5,11.4,553218.0,Denso India,False,False,False
+VEN034,5625841.88,0.28,61,9,14.8,1875281.0,Aisin India,False,False,False
+VEN035,2055117.95,-0.24,55,7,12.7,685039.0,JTEKT India,False,False,False
+VEN036,2870080.71,-0.7,44,5,11.4,956694.0,Toyota Boshoku,False,False,False
+VEN037,4355765.51,0.13,40,2,5.0,1451922.0,Toyoda Gosei,False,False,False
+VEN038,5049898.85,-0.2,59,6,10.2,1683300.0,Akebono Brakes,False,False,False
+VEN039,1726002.26,0.12,46,8,17.4,575334.0,NSK India,False,False,False
+VEN040,2500023.1,-0.02,38,1,2.6,833341.0,Timken India,False,False,False
+VEN041,3130740.74,0.22,49,9,18.4,1043580.0,SKF India,False,False,False
+VEN042,2900741.45,-0.11,51,11,21.6,966914.0,FAG Bearings,False,False,False
+VEN043,3167470.01,-0.29,57,7,12.3,1055823.0,Finolex Cables,False,False,False
+VEN044,1091804.1,-0.1,53,5,9.4,363935.0,Havells India,False,False,False
+VEN045,2788694.89,-0.13,42,7,16.7,929565.0,Polycab India,False,False,False
+VEN046,3614743.42,0.12,40,3,7.5,1204914.0,Henkel India,False,False,False
+VEN047,1688310.02,-0.02,38,3,7.9,562770.0,3M Bonding,False,False,False
+VEN048,4454389.35,0.42,44,7,15.9,1484796.0,Pidilite Industries,False,False,False
+VEN049,1930116.15,-0.09,52,5,9.6,643372.0,Berger Paints Industrial,False,False,False
+VEN050,3127025.48,0.1,48,7,14.6,1042342.0,Asian Paints Industrial,False,False,False
+VEN051,1784052.59,0.01,40,6,15.0,594684.0,Ceat Tyres,False,False,False
+VEN052,1710347.77,0.17,51,6,11.8,570116.0,JK Tyre,False,False,False
+VEN053,2645388.0,-0.47,59,2,3.4,881796.0,Apollo Industries,False,False,False
+VEN054,3410469.45,0.22,53,7,13.2,1136823.0,Exide Battery,False,False,False
+VEN055,3326789.11,0.31,40,2,5.0,1108930.0,Amaron India,False,False,False

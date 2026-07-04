@@ -1,0 +1,125 @@
+INTERNSHIP ORIENTATION
+Alquimie Advisors — Profitability Acceleration Programme
+IT / CS Team — Role, Document Map & Sprint Plan
+Prepared for: Chandan
+Scope: Synthesis of all 28 documents in the mentor's folder. A standing reference for what the internship is, what you are building, and which document supports which build sprint.
+Contents
+1. Your Role in One Page
+You are on the IT / CS team of Alquimie Advisors' Profitability Acceleration Programme (PAP). Your job is to build the technology infrastructure that makes the programme deliverable at scale — a reusable, documented, client-deployable toolkit, not a startup product. The defining brief is PIP_IT_Team_Agenda.docx; every other document is either context (what the programme is), raw material (the data you build on), or a target (the output quality you are working toward).
+The programme exists to find the 2–5% of revenue that Indian SMEs lose to hidden “profit leakage” — money trapped in inventory, pricing, working capital, compliance, and process waste. You build the engine that diagnoses it.
+The mindset the agenda stresses
+Build for messy, real Tally data — duplicate vendor names, missing prices, inconsistent SKU codes — not the clean demo case.
+LLMs (Claude) generate narrative only. All numbers come from deterministic pandas formulae — never let an LLM calculate a ratio.
+The Financial Analyst (FA) team is your validation partner and internal client: they say what the tools must answer; you build; they verify outputs are correct.
+Friday demo standard: working code on the standard dataset, every week — not plans or mockups.
+The six-layer pipeline you are building
+Layer
+What you build
+1 — Data extraction
+Connectors for Tally Prime (XML/ODBC), Zoho Books, QuickBooks, Excel/CSV. Output: 6 clean tables (ledger, inventory, AR aging, AP aging, purchase register, sales register).
+2 — Ratio engine
+Python engine: normalised financials, 40+ ratios, RAG flags vs benchmarks, anomaly detection (>20% MoM).
+3 — Visualisation
+4 dashboards (Power BI / Zoho Analytics): Working Capital, DMC, Inventory Intelligence, Customer Value.
+4 — AI narrative
+Claude API: turns ratio output + benchmark deltas into a plain-English diagnostic report.
+5 — Agents
+AR Collections Agent and Smart Reorder Agent (Make.com / n8n, with human approval step).
+6 — Client products
+Diagnostic questionnaire and Digital Debt Calculator (public-facing, drive inbound enquiries).
+2. The Folder, Decoded
+All 28 mentor documents sort into seven groups. Each group answers a different question.
+A. Your role definition (the anchor)
+Document
+What it gives you
+PIP_IT_Team_Agenda.docx
+The job spec: role, 6-layer architecture, full tech stack, scope boundaries, the July–November sprint calendar, code/documentation standards, and how to work with the FA team.
+B. What the consulting programme is (the “why”)
+Document
+What it gives you
+Profitability Acceleration Program.pptx
+The core pitch: revenue = vanity, profit = sanity, cash = reality. 3-tier ratio analysis and the “True Economic View” (normalising EBITDA, owner salary, inventory, exceptionals).
+Profitability_Improvement_Programme_Handbook.pptx
+Methodology handbook: “Digital Debt” concept, 4-pillar framework, phased path (Single Source of Truth → Predictive → Autonomous → Scale to ₹100 Cr).
+AI_for_Small_Business_Manual.docx
+Client-facing manual: ERP vs “Agile AI Stack,” the 20-point diagnostic scorecard.
+AI system.docx
+Spec for the Diagnostic & Profit Leakage Engine: the Leakage = Standard − Actual principle across 4 detection layers.
+C. Your training dataset (the sandbox)
+Document
+What it gives you
+Clickright Sample Data.docx
+Spec for the fabricated SME dataset — ClickRight, a computer-mouse assembler (5 vendors, 10 distributors, ₹110 parts + ₹20 assembly, ₹210 sell price).
+mouse_diagnostic.xlsx
+The worked diagnostic dataset for that company — your test harness.
+D. Worked output examples (what “good” looks like)
+Document
+What it gives you
+Alquimie_PAP_CaseStudy.pptx
+The polished mouse-company case study (₹48.1L / 4.09% leakage found). The report format your narrative layer should produce.
+AquaTunnel decks (Deck + Review)
+Same methodology on a tunnelling/infrastructure firm (₹12.8L proven leakage, ₹1+ Cr recoverable, 42/100 management score). Shows the diagnostic generalising beyond manufacturing.
+E. Your prior research being repurposed (PILIE)
+Document
+What it gives you
+PILIE_V2_Doc0–Doc5 (6 docx)
+The Persistent Longitudinal Intelligence & Inference Engine: navigation, paint-industry dossier, architecture, case studies, implementation, governance.
+L&T PILIE.docx / LT_PILIE_Institutional_Synthesis.docx
+L&T longitudinal reconstruction (“National Capability Builder” archetype).
+Paint-industry decks + PILIE 60/58-slide decks + New.pptx + Doc1 + Master Index Handbook
+Paint-industry strategic intelligence — the benchmark + archetype data that seeds the programme's benchmark database.
+grasim-earnings-call-transcript-q3fy24.pdf
+A sample raw-source document (Birla Opus / paints) of the kind PILIE ingests.
+F. Reference material
+Document
+What it gives you
+Agentic_Design_Patterns.pdf
+Antonio Gulli's 482-page guide to building agentic systems — background for the agent-orchestration work (Layer 5).
+G. Your own outputs (elsewhere in the folder)
+Folder
+What it contains
+Claude_analysis/
+16 worked analysis files on the ClickRight data (sales, purchases, payroll, P&L, working capital, GST, etc.).
+mouse_diagnostic_claude_document/
+Diagnostic outputs: cash-flow snapshot, financial statements, margin & variance analysis, reconciliation, invoice-chase report.
+3. Which Document Supports Which Sprint
+The agenda runs five sprints, July–November 2026. Each row shows the deliverable and the documents to lean on while building it.
+July — Foundations
+Sprint / Deliverable
+Lean on
+Wk 1–2: data_extractor.py — messy Tally XML → 6 clean CSV tables
+Clickright Sample Data.docx (build the dataset first); PIP agenda §3 (planted data-quality issues).
+Wk 3–4: ratio_engine.py — 40+ ratios as JSON with RAG flags + anomaly detection
+AI system.docx (leakage logic); PAP deck (3-tier ratios, True Economic View).
+August — Dashboards & Agents
+Sprint / Deliverable
+Lean on
+Wk 5–6: 4 dashboard templates (Zoho Analytics / Power BI)
+Programme Handbook (4-pillar metrics: DMC, working capital, SLOB, customer value).
+Wk 7–8: AR Collections Agent (overdue → WhatsApp/email at 3/10/30 days)
+Agentic_Design_Patterns.pdf; PIP agenda Layer 5.
+Wk 9–10: Smart Reorder Agent (days-of-stock → draft PO → approval)
+Agentic_Design_Patterns.pdf; ClickRight inventory data.
+September — Diagnostic Products & Readiness Checkpoint
+Sprint / Deliverable
+Lean on
+Wk 11–12: Diagnostic report generator (Claude API → branded PDF)
+Alquimie_PAP_CaseStudy.pptx and AquaTunnel decks (target format & tone).
+Wk 13: Diagnostic questionnaire (30 Qs → Green/Amber/Red tier)
+AI_for_Small_Business_Manual.docx (20-point scorecard logic).
+Sep 30 checkpoint: all 7 components functional
+PIP_IT_Team_Agenda §4.3.
+October – November — Hardening & Go-Live
+Sprint / Deliverable
+Lean on
+Oct Wk 1–2: Digital Debt Calculator (8-field public estimator)
+Programme Handbook (Digital Debt figures).
+Oct Wk 3–4: Edge-case hardening (no SKU data, <12 mo history, Tally 9, messy Excel)
+PIP agenda §4.4.
+Nov Wk 1–2: Security & DPDP review
+PIP agenda §4.4 / §6 (data-privacy rules).
+Nov Wk 3–4: End-to-end simulation + Go-Live Kit v1
+All of the above; benchmark data from PILIE research.
+Reusing your PILIE work
+The agenda explicitly maps your existing 5-agent architecture onto this build: Ingestion Agent → Layer 1 extractor; Classification Agent → Layer 2 normalisation; Analysis Agent → Layer 4 narrative; Alerting Agent → Layer 5 agents; and your Paints/IT/L&T/Reliance ratio data → the industry benchmark database (to be restructured in August).
+Source: 28 documents in Internship/Documents_sent_by_mentor. Anchor brief: PIP_IT_Team_Agenda.docx.

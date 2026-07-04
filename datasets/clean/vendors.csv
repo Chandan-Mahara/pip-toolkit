@@ -1,0 +1,56 @@
+vendor_id,name,gstin,city,state,category,payment_terms_days,is_top5,is_overcharge_vendor,is_gst_non_filer
+VEN001,Tata Steel,19AABCWC0N0T5M7Z7,Kolkata,West Bengal,Cold-Rolled Steel Sheet,30,True,False,False
+VEN002,Rajasthan Alloys Pvt Ltd,03AABCT1Y4NSP6KZ5,Ludhiana,Punjab,Hot-Rolled Steel Bar,30,True,True,False
+VEN003,Jindal Steel,06AABCNMUR4TSDAZ4,Gurugram,Haryana,Aluminium Ingot,60,True,False,False
+VEN004,SAIL,27AABCWWOGAMLGJZ1,Nashik,Maharashtra,Copper Wire,45,True,False,False
+VEN005,Bhushan Power,27AABCYQPLFVUAOZ3,Nashik,Maharashtra,Stainless Steel Tube,30,True,False,False
+VEN006,Essar Steel,09AABCSWZ92W5R9Z7,Kanpur,Uttar Pradesh,Plastic Granules ABS,45,False,False,True
+VEN007,JSW Coils,27AABCSZK8W2Q5CZ1,Nashik,Maharashtra,Rubber Compound,45,False,False,True
+VEN008,Hindalco Metals,09AABC3PXT8XP8DZ8,Kanpur,Uttar Pradesh,Paint and Coating,30,False,False,True
+VEN009,Vedanta Copper,36AABC3080WMAEKZ1,Hyderabad,Telangana,Fasteners Hardware,45,False,False,True
+VEN010,Kirloskar Bearings,19AABC8R594QL9IZ4,Kolkata,West Bengal,Bearings Bushings,30,False,False,False
+VEN011,Sundram Fasteners,19AABCXDHTT2J7QZ7,Kolkata,West Bengal,Cold-Rolled Steel Sheet,30,False,False,False
+VEN012,Minda Industries,27AABCBN8BND7Y1Z6,Pune,Maharashtra,Hot-Rolled Steel Bar,45,False,False,False
+VEN013,Bharat Forge,19AABCA500O2NB6Z2,Kolkata,West Bengal,Aluminium Ingot,30,False,False,False
+VEN014,Lumax Auto,27AABCI4PA8SJYTZ1,Nagpur,Maharashtra,Copper Wire,60,False,False,False
+VEN015,Motherson Sumi,24AABCZ6VYJIO4SZ3,Rajkot,Gujarat,Stainless Steel Tube,60,False,False,False
+VEN016,Endurance Tech,06AABC6KZVQOEJTZ8,Gurugram,Haryana,Plastic Granules ABS,60,False,False,False
+VEN017,Sona BLW,07AABCYDYMQZP3TZ8,Delhi,Delhi,Rubber Compound,45,False,False,False
+VEN018,Suprajit Engg,36AABC1OTEEUG94Z6,Hyderabad,Telangana,Paint and Coating,60,False,False,False
+VEN019,Wabco India,23AABCCOR6HRMEDZ3,Indore,Madhya Pradesh,Fasteners Hardware,30,False,False,False
+VEN020,Craftsman Auto,27AABCMHTAKQ8W5Z3,Mumbai,Maharashtra,Bearings Bushings,45,False,False,False
+VEN021,Hi-Tech Gears,24AABC5881ST9KMZ8,Rajkot,Gujarat,Cold-Rolled Steel Sheet,45,False,False,False
+VEN022,Pricol,29AABCUL66LT90HZ5,Bengaluru,Karnataka,Hot-Rolled Steel Bar,45,False,False,False
+VEN023,Bosch India,33AABCAK4IKLGFMZ7,Coimbatore,Tamil Nadu,Aluminium Ingot,30,False,False,False
+VEN024,Varroc Engg,36AABCCUJ2V2WP4Z4,Hyderabad,Telangana,Copper Wire,60,False,False,False
+VEN025,Shriram Pistons,27AABCVYJ3Y6J2QZ2,Aurangabad,Maharashtra,Stainless Steel Tube,30,False,False,False
+VEN026,Nrb Bearings,23AABCLDPXL82S7Z4,Indore,Madhya Pradesh,Plastic Granules ABS,30,False,False,False
+VEN027,Elgi Ultra,27AABC780DKBBIUZ1,Pune,Maharashtra,Rubber Compound,60,False,False,False
+VEN028,Perfect Circle,03AABCJS2LBB4EWZ4,Ludhiana,Punjab,Paint and Coating,60,False,False,False
+VEN029,Federal Mogul,27AABC6ZQH9KROIZ4,Mumbai,Maharashtra,Fasteners Hardware,30,False,False,False
+VEN030,GKN Driveline,27AABCKEO5FADSJZ4,Pune,Maharashtra,Bearings Bushings,30,False,False,False
+VEN031,ZF Commercial,24AABCOPT2Q4TJIZ3,Ahmedabad,Gujarat,Cold-Rolled Steel Sheet,45,False,False,False
+VEN032,Continental Auto,29AABC6R5YMI0LIZ8,Bengaluru,Karnataka,Hot-Rolled Steel Bar,45,False,False,False
+VEN033,Denso India,27AABCRQ5ZGFVBLZ2,Pune,Maharashtra,Aluminium Ingot,30,False,False,False
+VEN034,Aisin India,27AABCDA7G3BFDZZ5,Nashik,Maharashtra,Copper Wire,45,False,False,False
+VEN035,JTEKT India,29AABCDUIVY4RAKZ7,Bengaluru,Karnataka,Stainless Steel Tube,45,False,False,False
+VEN036,Toyota Boshoku,27AABCQF6194KJIZ8,Nagpur,Maharashtra,Plastic Granules ABS,45,False,False,False
+VEN037,Toyoda Gosei,03AABC8V69CN03FZ3,Ludhiana,Punjab,Rubber Compound,45,False,False,False
+VEN038,Akebono Brakes,19AABCEVKHSOWL3Z1,Kolkata,West Bengal,Paint and Coating,60,False,False,False
+VEN039,NSK India,27AABC0MNAZFX04Z6,Pune,Maharashtra,Fasteners Hardware,30,False,False,False
+VEN040,Timken India,09AABC3LE6FVIE1Z2,Kanpur,Uttar Pradesh,Bearings Bushings,60,False,False,False
+VEN041,SKF India,33AABCCG2SE9JA7Z1,Coimbatore,Tamil Nadu,Cold-Rolled Steel Sheet,45,False,False,False
+VEN042,FAG Bearings,27AABCUVNEU6D5OZ5,Aurangabad,Maharashtra,Hot-Rolled Steel Bar,30,False,False,False
+VEN043,Finolex Cables,27AABCGJZBQVEKMZ6,Nagpur,Maharashtra,Aluminium Ingot,60,False,False,False
+VEN044,Havells India,06AABCGABVFI454Z3,Faridabad,Haryana,Copper Wire,45,False,False,False
+VEN045,Polycab India,27AABCGTSO1YT01Z5,Nagpur,Maharashtra,Stainless Steel Tube,30,False,False,False
+VEN046,Henkel India,19AABCZ9FP7S7ABZ7,Kolkata,West Bengal,Plastic Granules ABS,45,False,False,False
+VEN047,3M Bonding,08AABCPO7D16XOFZ6,Jaipur,Rajasthan,Rubber Compound,45,False,False,False
+VEN048,Pidilite Industries,33AABCM8JGYH749Z8,Chennai,Tamil Nadu,Paint and Coating,30,False,False,False
+VEN049,Berger Paints Industrial,29AABCMQ50X5XNOZ5,Bengaluru,Karnataka,Fasteners Hardware,30,False,False,False
+VEN050,Asian Paints Industrial,09AABCX0T28UPD2Z8,Kanpur,Uttar Pradesh,Bearings Bushings,60,False,False,False
+VEN051,Ceat Tyres,06AABC52SDAHP0QZ1,Gurugram,Haryana,Cold-Rolled Steel Sheet,30,False,False,False
+VEN052,JK Tyre,27AABC9N2Z75WOWZ3,Aurangabad,Maharashtra,Hot-Rolled Steel Bar,45,False,False,False
+VEN053,Apollo Industries,27AABCUUNOAVU7SZ4,Nagpur,Maharashtra,Aluminium Ingot,30,False,False,False
+VEN054,Exide Battery,07AABCMNNO1ELFLZ6,Delhi,Delhi,Copper Wire,30,False,False,False
+VEN055,Amaron India,24AABCA80IHDR1VZ8,Ahmedabad,Gujarat,Stainless Steel Tube,45,False,False,False

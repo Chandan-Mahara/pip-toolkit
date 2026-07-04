@@ -1,0 +1,86 @@
+customer_id,name,gstin,city,state,tier,credit_days
+CUST001,Wasim Automotive,27AABCPP4DZHDS9Z6,Mumbai,Maharashtra,A,30
+CUST002,Vijay Mfg Co,19AABCSE4QSNG72Z6,Kolkata,West Bengal,A,30
+CUST003,Yash Components,24AABCPQIDT5C43Z3,Rajkot,Gujarat,A,30
+CUST004,Elan Mfg Co,27AABCZMC8Q6Y21Z2,Nagpur,Maharashtra,A,30
+CUST005,Naresh Industries,24AABCBTF0Y70N8Z4,Surat,Gujarat,A,30
+CUST006,Arjun Motors Pvt Ltd,24AABCCQ2GQEYRLZ2,Ahmedabad,Gujarat,A,30
+CUST007,Tarun Tech Works,23AABCPF3WZDL13Z4,Indore,Madhya Pradesh,A,30
+CUST008,Yash Industries,06AABC6KIYWF3H2Z1,Faridabad,Haryana,A,30
+CUST009,Xavier Mfg Co,19AABCXQZJ2UQSUZ1,Kolkata,West Bengal,A,30
+CUST010,Ganesh Auto Parts,33AABCPYXQ4UC1UZ6,Chennai,Tamil Nadu,A,30
+CUST011,Prabhu Auto Parts,23AABCU2KVBMP9HZ3,Indore,Madhya Pradesh,B,45
+CUST012,Chirag Mfg Co,24AABCBI3C4K7KPZ6,Rajkot,Gujarat,B,45
+CUST013,Prabhu Components,33AABC29XOOP3LGZ3,Chennai,Tamil Nadu,B,45
+CUST014,Chandra Auto Parts,27AABC10ZQZF6S7Z2,Pune,Maharashtra,B,45
+CUST015,Umesh Industries,03AABCQFNIKYWVNZ8,Ludhiana,Punjab,B,45
+CUST016,Jagdish Auto Parts,27AABCM8N6RZQJ1Z8,Mumbai,Maharashtra,B,45
+CUST017,Wasim Motors Pvt Ltd,36AABCZ2Q0JCDQ6Z2,Hyderabad,Telangana,B,45
+CUST018,Umesh Engineering,03AABCZL3UTGQ4AZ7,Ludhiana,Punjab,B,45
+CUST019,Vijay Automotive,03AABCPLWFVDXWDZ7,Ludhiana,Punjab,B,45
+CUST020,Xavier Auto Parts,24AABCGRGLXFYDGZ5,Rajkot,Gujarat,B,45
+CUST021,Elan Motors Pvt Ltd,19AABC79UQMWVKAZ2,Kolkata,West Bengal,B,45
+CUST022,Lalit Industries,27AABCQ2CCJRYRPZ8,Aurangabad,Maharashtra,B,45
+CUST023,Raghav Components,07AABCR3J8LTS4PZ3,Delhi,Delhi,B,45
+CUST024,Kiran Mfg Co,27AABCA6TFKTLDXZ6,Pune,Maharashtra,B,45
+CUST025,Hari Engineering,33AABCX0071LDW6Z8,Chennai,Tamil Nadu,B,45
+CUST026,Deepak Components,29AABCTNL3Q38LHZ8,Bengaluru,Karnataka,B,45
+CUST027,Ishaan Components,27AABCS6J97GFTBZ3,Nagpur,Maharashtra,B,45
+CUST028,Chirag Tech Works,24AABCF6D046I6EZ5,Rajkot,Gujarat,B,45
+CUST029,Ishaan Auto Parts,03AABC1MXON5D00Z4,Ludhiana,Punjab,B,45
+CUST030,Aditya Tech Works,36AABC8IBEC36F0Z2,Hyderabad,Telangana,B,45
+CUST031,Raghav Automotive,24AABC5BHKL91L8Z4,Surat,Gujarat,B,45
+CUST032,Manoj Engineering,08AABC7AGIKEAY8Z1,Jaipur,Rajasthan,B,45
+CUST033,Omkar Tech Works,36AABCY1UPH52AZZ1,Hyderabad,Telangana,B,45
+CUST034,Yash Engineering,09AABCPEU7CO9KEZ4,Kanpur,Uttar Pradesh,B,45
+CUST035,Tarun Motors Pvt Ltd,08AABC8SK87RAVTZ2,Jaipur,Rajasthan,B,45
+CUST036,Yash Auto Parts,27AABC0F0PA8FVGZ8,Nagpur,Maharashtra,C,60
+CUST037,Xavier Industries,09AABCQW24AXDK3Z3,Kanpur,Uttar Pradesh,C,60
+CUST038,Jagdish Components,19AABC1V751VKOEZ3,Kolkata,West Bengal,C,60
+CUST039,Lalit Auto Parts,27AABCX85JQTIJIZ8,Nashik,Maharashtra,C,60
+CUST040,Yash Mfg Co,09AABC8D5CRVMFGZ7,Kanpur,Uttar Pradesh,C,60
+CUST041,Ishaan Tech Works,24AABCF67VFFKUFZ4,Ahmedabad,Gujarat,C,60
+CUST042,Umesh Auto Parts,33AABCHG3BPVSY2Z4,Chennai,Tamil Nadu,C,60
+CUST043,Omkar Automotive,06AABC524TBRG6IZ2,Faridabad,Haryana,C,60
+CUST044,Suresh Components,29AABC8OKBAN7S6Z1,Bengaluru,Karnataka,C,60
+CUST045,Bharat Industries,27AABC7YD4426I9Z3,Mumbai,Maharashtra,C,60
+CUST046,Raghav Mfg Co,06AABCWXW20E3TLZ5,Faridabad,Haryana,C,60
+CUST047,Zafar Mfg Co,27AABCQ2NYXIJCFZ4,Aurangabad,Maharashtra,C,60
+CUST048,Elan Industries,03AABCVIMNSN0LPZ4,Ludhiana,Punjab,C,60
+CUST049,Ishaan Mfg Co,07AABC8Y64R1LQTZ8,Delhi,Delhi,C,60
+CUST050,Naresh Automotive,06AABCH2TT1WCKGZ6,Faridabad,Haryana,C,60
+CUST051,Farhan Components,27AABCZS47E8WWDZ5,Pune,Maharashtra,C,60
+CUST052,Raghav Auto Parts,09AABCS70E88G2OZ5,Kanpur,Uttar Pradesh,C,60
+CUST053,Wasim Tech Works,24AABC278DJZVBDZ5,Rajkot,Gujarat,C,60
+CUST054,Elan Engineering,27AABCEUAURQYS0Z7,Nagpur,Maharashtra,C,60
+CUST055,Xavier Components,27AABCRIVF74E2EZ6,Nashik,Maharashtra,C,60
+CUST056,Vijay Industries,27AABC71HY0M063Z7,Mumbai,Maharashtra,C,60
+CUST057,Hari Mfg Co,27AABCNTLLF8FD7Z5,Nagpur,Maharashtra,C,60
+CUST058,Deepak Automotive,24AABCGT87M2WRFZ4,Rajkot,Gujarat,C,60
+CUST059,Chirag Auto Parts,33AABCZ48PEJ45WZ1,Coimbatore,Tamil Nadu,C,60
+CUST060,Naresh Components,33AABCBYTADQ03PZ3,Chennai,Tamil Nadu,C,60
+CUST061,Manoj Motors Pvt Ltd,27AABCPAKS702TDZ4,Aurangabad,Maharashtra,C,60
+CUST062,Bharat Tech Works,27AABCYK24BDX9AZ6,Aurangabad,Maharashtra,C,60
+CUST063,Tarun Components,33AABCDY65BIIQFZ7,Chennai,Tamil Nadu,C,60
+CUST064,Xavier Engineering,19AABCA6KX6BAAFZ1,Kolkata,West Bengal,C,60
+CUST065,Raghav Tech Works,06AABC28IK4ICY2Z8,Faridabad,Haryana,C,60
+CUST066,Deepak Mfg Co,27AABC4Z34QBQHEZ1,Nashik,Maharashtra,C,60
+CUST067,Omkar Components,33AABC0TWD4QF30Z1,Coimbatore,Tamil Nadu,C,60
+CUST068,Aditya Motors Pvt Ltd,07AABCDZS90WSBCZ5,Delhi,Delhi,C,60
+CUST069,Bharat Engineering,27AABC5QZOGND1GZ4,Pune,Maharashtra,C,60
+CUST070,Raghav Industries,27AABCT2JW5UQFIZ8,Aurangabad,Maharashtra,C,60
+CUST071,Ishaan Industries,08AABCUTZJXP7FFZ4,Jaipur,Rajasthan,C,60
+CUST072,Arjun Industries,08AABCEE9E8KDKWZ4,Jaipur,Rajasthan,C,60
+CUST073,Suresh Industries,19AABCW8OFO4H8VZ5,Kolkata,West Bengal,C,60
+CUST074,Arjun Auto Parts,24AABCKPRRFIDUMZ5,Ahmedabad,Gujarat,C,60
+CUST075,Umesh Components,23AABCXVXWLI2MTZ2,Indore,Madhya Pradesh,C,60
+CUST076,Omkar Motors Pvt Ltd,24AABC8S30U5E74Z5,Rajkot,Gujarat,C,60
+CUST077,Naresh Auto Parts,09AABCECC543CCKZ5,Kanpur,Uttar Pradesh,C,60
+CUST078,Naresh Engineering,24AABC0LC06AP3ZZ7,Ahmedabad,Gujarat,C,60
+CUST079,Kiran Automotive,24AABCFIVYESNS8Z1,Rajkot,Gujarat,C,60
+CUST080,Manoj Mfg Co,27AABCPL1YFZ1N7Z6,Aurangabad,Maharashtra,C,60
+CUST081,Aditya Automotive,24AABCH1SQFZFP4Z8,Ahmedabad,Gujarat,C,60
+CUST082,Balram Components,27AABCH429XFSQ4Z4,Aurangabad,Maharashtra,C,60
+CUST083,Chandra Mfg Co,24AABC1BPRQ7FLGZ2,Ahmedabad,Gujarat,C,60
+CUST084,Balram Auto Parts,27AABCWIGKGR9V0Z4,Nashik,Maharashtra,C,60
+CUST085,Chandra Motors Pvt Ltd,27AABCI444WUXOYZ7,Pune,Maharashtra,C,60

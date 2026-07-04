@@ -1,0 +1,234 @@
+{
+  "name": "PIP AR Collections Agent",
+  "description": "Daily AR collections reminder agent. Checks open invoices from Zoho Books, stages reminders at 3/10/30 days overdue, and sends after human approval.",
+  "scheduling": {
+    "type": "cron",
+    "cron": "0 9 * * 1-5",
+    "timezone": "Asia/Kolkata",
+    "description": "Runs Mon-Fri at 9:00 AM IST"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Trigger: Scheduled Daily",
+      "type": "builtin:BasicScheduler",
+      "config": {
+        "interval": "daily",
+        "time": "09:00",
+        "timezone": "Asia/Kolkata",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"]
+      },
+      "notes": "Runs every weekday morning before business hours."
+    },
+    {
+      "id": 2,
+      "name": "Fetch Open Invoices from Zoho Books",
+      "type": "zoho-books:ListInvoices",
+      "config": {
+        "organization_id": "{{ZOHO_ORG_ID}}",
+        "status": "overdue",
+        "sort_column": "due_date",
+        "sort_order": "ascending"
+      },
+      "notes": "Fetches all overdue invoices. In test mode, reads from ar_aging.csv instead.",
+      "connection": "zoho_books_connection"
+    },
+    {
+      "id": 3,
+      "name": "Fetch Customer Master",
+      "type": "zoho-books:ListContacts",
+      "config": {
+        "organization_id": "{{ZOHO_ORG_ID}}",
+        "contact_type": "customer"
+      },
+      "notes": "Gets customer details including credit terms and tier classification.",
+      "connection": "zoho_books_connection"
+    },
+    {
+      "id": 4,
+      "name": "Load Sent Log (Google Sheets)",
+      "type": "google-sheets:SearchRows",
+      "config": {
+        "spreadsheet_id": "{{SENT_LOG_SHEET_ID}}",
+        "sheet": "SentLog",
+        "filter": "all_rows"
+      },
+      "notes": "Tracks which invoice+stage combinations have already been sent. Prevents duplicate reminders."
+    },
+    {
+      "id": 5,
+      "name": "Iterator: Process Each Invoice",
+      "type": "builtin:BasicIterator",
+      "config": {
+        "array": "{{2.invoices}}"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Compute Overdue Stage + Tone",
+      "type": "builtin:SetVariable",
+      "config": {
+        "variables": [
+          {
+            "name": "days_overdue",
+            "value": "{{formatDate(now; 'X') - formatDate(5.due_date; 'X')}} / 86400"
+          },
+          {
+            "name": "stage",
+            "value": "{{if(days_overdue >= 30; 30; if(days_overdue >= 10; 10; if(days_overdue >= 3; 3; 0)))}}"
+          },
+          {
+            "name": "already_sent",
+            "value": "{{lookup(4.rows; 'invoice_id'; 5.invoice_id; 'stages_sent')}}"
+          },
+          {
+            "name": "payer_type",
+            "value": "{{lookup(3.contacts; 'contact_id'; 5.customer_id; 'cf_payer_classification')}}"
+          },
+          {
+            "name": "tone",
+            "value": "{{if(payer_type == 'repeat-late'; 'firm'; 'gentle')}}"
+          }
+        ]
+      },
+      "notes": "Deterministic logic — no ML/LLM. Stage thresholds: 3, 10, 30 days."
+    },
+    {
+      "id": 7,
+      "name": "Filter: Skip if Not Overdue or Already Sent",
+      "type": "builtin:BasicFilter",
+      "config": {
+        "condition": "{{stage > 0 AND NOT contains(already_sent; stage)}}"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Select Message Template",
+      "type": "builtin:SetVariable",
+      "config": {
+        "variables": [
+          {
+            "name": "email_subject",
+            "value": "{{lookup(templates; 'key'; concat(stage; '_'; tone; '_email'); 'subject')}}"
+          },
+          {
+            "name": "email_body",
+            "value": "{{lookup(templates; 'key'; concat(stage; '_'; tone; '_email'); 'body')}}"
+          },
+          {
+            "name": "whatsapp_body",
+            "value": "{{lookup(templates; 'key'; concat(stage; '_'; tone; '_whatsapp'); 'body')}}"
+          }
+        ]
+      },
+      "notes": "Templates stored in a separate data store for senior consultant review."
+    },
+    {
+      "id": 9,
+      "name": "HUMAN APPROVAL GATE",
+      "type": "builtin:ManualApproval",
+      "config": {
+        "approval_channel": "email",
+        "approver_email": "{{APPROVER_EMAIL}}",
+        "message": "AR Collection Reminder ready to send:\n\nCustomer: {{5.customer_name}}\nInvoice: {{5.invoice_id}}\nAmount: INR {{5.balance_due}}\nDays Overdue: {{days_overdue}}\nStage: {{stage}}-day reminder\nTone: {{tone}}\n\nApprove to send via Email + WhatsApp.",
+        "timeout_hours": 24,
+        "on_timeout": "skip"
+      },
+      "notes": "MANDATORY — No message is sent without explicit human approval. This is a hard scope boundary per CLAUDE.md. On timeout, the message is skipped (not sent)."
+    },
+    {
+      "id": 10,
+      "name": "Send Email Reminder",
+      "type": "email:SendEmail",
+      "config": {
+        "to": "{{5.customer_email}}",
+        "from": "ar@prakashengineering.com",
+        "subject": "{{email_subject}}",
+        "body": "{{email_body}}",
+        "reply_to": "ar@prakashengineering.com"
+      },
+      "notes": "Only executes after human approval in module 9."
+    },
+    {
+      "id": 11,
+      "name": "Send WhatsApp Reminder (WATI)",
+      "type": "http:ActionSendData",
+      "config": {
+        "url": "https://live-server-{{WATI_INSTANCE}}.wati.io/api/v1/sendSessionMessage/{{5.customer_phone}}",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{WATI_API_KEY}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "messageText": "{{whatsapp_body}}"
+        }
+      },
+      "notes": "WATI BSP for Indian WhatsApp numbers. In test mode, this is a mock HTTP call.",
+      "connection": "wati_connection"
+    },
+    {
+      "id": 12,
+      "name": "Log to Sent Log (Google Sheets)",
+      "type": "google-sheets:AddRow",
+      "config": {
+        "spreadsheet_id": "{{SENT_LOG_SHEET_ID}}",
+        "sheet": "SentLog",
+        "values": {
+          "invoice_id": "{{5.invoice_id}}",
+          "customer_name": "{{5.customer_name}}",
+          "stage": "{{stage}}",
+          "tone": "{{tone}}",
+          "sent_at": "{{now}}",
+          "approved_by": "{{9.approver}}",
+          "email_status": "{{10.status}}",
+          "whatsapp_status": "{{11.status}}"
+        }
+      },
+      "notes": "Audit trail — every action logged. No PII beyond customer name (required for AR)."
+    },
+    {
+      "id": 13,
+      "name": "Error Handler",
+      "type": "builtin:ErrorHandler",
+      "config": {
+        "on_error": "log_and_continue",
+        "notification_email": "{{APPROVER_EMAIL}}"
+      },
+      "notes": "Errors are logged and notified. Individual invoice failures don't halt the batch."
+    }
+  ],
+  "connections": {
+    "zoho_books_connection": {
+      "type": "zoho-books",
+      "note": "OAuth 2.0 — configured in Make.com connection settings"
+    },
+    "wati_connection": {
+      "type": "http",
+      "note": "WATI API key — stored in Make.com connection settings, never in code"
+    }
+  },
+  "data_stores": {
+    "templates": {
+      "description": "Message templates by stage+tone+channel. Editable by senior consultant without touching the scenario.",
+      "structure": "key (string) | subject (string) | body (text)"
+    },
+    "sent_log": {
+      "description": "Google Sheets log of all sent reminders for dedup and audit.",
+      "structure": "invoice_id | customer_name | stage | tone | sent_at | approved_by | email_status | whatsapp_status"
+    }
+  },
+  "flow": [
+    "1 (Scheduler) → 2 (Fetch Invoices) + 3 (Fetch Customers) + 4 (Load Sent Log)",
+    "→ 5 (Iterator) → 6 (Compute Stage/Tone) → 7 (Filter)",
+    "→ 8 (Select Template) → 9 (HUMAN APPROVAL) → 10 (Email) + 11 (WhatsApp)",
+    "→ 12 (Log) → 13 (Error Handler)"
+  ],
+  "security_notes": [
+    "API keys stored in Make.com connection settings — never in scenario JSON",
+    "WATI API key in environment variable, not hardcoded",
+    "No PII in error logs — only invoice IDs and customer names (required for AR)",
+    "Human approval gate (module 9) is MANDATORY and cannot be bypassed",
+    "Sent log provides full audit trail for DPDP compliance"
+  ]
+}

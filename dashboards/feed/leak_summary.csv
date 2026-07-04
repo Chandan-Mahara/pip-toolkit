@@ -1,0 +1,8 @@
+leak_id,name,value,metric,annual_impact_inr,rag_flag,benchmark,detected,dashboard
+PL1,WIP Excess Financing,43.0,WIP Days (avg),23463726.0,RED,14.0,True,Working Capital / Inventory
+PL2,Negative Contribution Margin SKUs,2.0,SKU count with CM < 0,,RED,0.0,True,Inventory
+PL3,Tier-C DSO Excess,77.9,DSO days (Tier C avg),313865.0,RED,45.0,True,Working Capital / Customer Value
+PL4,Vendor Overcharging,11.0,Price deviation % (VEN002),2078076.0,RED,5.0,True,DMC Analysis
+PL5,Blocked GST Input Tax Credit,602925.0,Annual blocked ITC (INR),,RED,200000.0,True,DMC Analysis
+PL6,Emergency Procurement Premium,12.0,Emergency PO %,1442737.0,RED,8.0,True,DMC Analysis
+PL7,Excess Production Scrap,3.11,Actual scrap rate %,1561311.0,AMBER,2.5,True,Inventory

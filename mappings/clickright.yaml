@@ -1,0 +1,84 @@
+# Mapping spec: ClickRight sample workbook → 6 standard tables.
+# Written and reviewed BY A HUMAN against the raw sheet grid (blank column 0,
+# headers in row 1). Validated by reproducing the hardcoded ClickRight adapter's
+# numbers: revenue ₹75,460,609.56 / purchases ₹4,774,544.92 (see tests).
+#
+# NOTE on AR_Receipts: its header row is misaligned with the data (headers name
+# 10 columns, data has 12) — so ar_aging maps by RAW COLUMN INDEX, not by name.
+# NOTE on purchase sku_id: the workbook has no per-PO SKU column (the hardcoded
+# adapter derived it via a Vendors_Master→Products_BOM join). Left unmapped here;
+# vendor-level analysis is unaffected.
+
+name: clickright
+approved: true
+reviewed_by: "IT team (mapping hand-written from raw grid inspection)"
+header_row: 1
+
+tables:
+  sales_register:
+    sheet: Sales_Orders
+    columns:
+      voucher_number: "SO ID"
+      date: {col: "Month", op: month_mid}
+      party_name: "Distributor Name"
+      qty: {col: "Qty", op: number}
+      unit_price: {col: "Unit Price", op: number}
+      base_amount: {col: "Invoice Value", op: number}
+      total_amount: {col: "Invoice Value", op: number}
+    constants:
+      sku_id: "FG-MSE-001"     # single finished good (Products_BOM)
+
+  purchase_register:
+    sheet: Purchase_Orders
+    columns:
+      voucher_number: "PO ID"
+      date: {col: "Month", op: month_mid}
+      party_name: "Vendor Name"
+      party_name_raw: "Vendor Name"
+      qty: {col: "Qty", op: number}
+      unit_price: {col: "Unit Rate", op: number}
+      base_amount: {col: "PO Value", op: number}
+      total_amount: {col: "PO Value", op: number}
+
+  ar_aging:                     # mapped by RAW INDEX — headers are misaligned
+    sheet: AR_Receipts
+    columns:
+      voucher_number: 1
+      date: {col: 2, op: month_mid}
+      party_name: 4
+      invoice_amount: {col: 8, op: number}
+      days_outstanding: {col: 9, op: number}
+      status: {col: 11, op: map_values,
+               mapping: {Full: Paid, Partial: Open, Pending: Open}}
+
+  ap_aging:
+    sheet: AP_Payments
+    columns:
+      voucher_number: "AP ID"
+      date: {col: "Month", op: month_mid}
+      party_name: "Vendor Name"
+      invoice_amount: {col: "Invoice Value", op: number}
+      paid_amount: {col: "Invoice Value", op: number}
+      days_outstanding: {col: "Payment Terms", op: number}
+    constants:
+      status: "Paid"
+
+  inventory:
+    sheet: Products_BOM
+    columns:
+      sku_id: "SKU"
+      name: "Description"
+      category: "Type"
+      standard_cost: {col: "Unit Cost", op: number}
+
+  ledger:
+    - sheet: Vendors_Master
+      columns:
+        party_name: "Vendor Name"
+      constants:
+        party_type: "Vendor"
+    - sheet: Distributors_Master
+      columns:
+        party_name: "Distributor Name"
+      constants:
+        party_type: "Customer"

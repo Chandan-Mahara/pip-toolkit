@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  Zero-build demo for the Digital Debt Calculator (Layer 6, Product 2).
+  React + Babel from CDN; no npm/build step. Same component the real app uses.
+
+  Run (one command, from this folder):
+      python -m http.server 8602
+  then open http://localhost:8602/index.html
+
+  Deterministic; no ML/LLM. No data stored or transmitted — React state only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Debt Calculator</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style> body { margin: 24px; background: #fff; } </style>
+</head>
+<body>
+  <div id="root">Loading…</div>
+  <script>
+    function showError(msg) {
+      document.getElementById("root").innerHTML =
+        '<p style="color:#B3261E;font-family:system-ui">' + msg +
+        " — serve this folder over http (python -m http.server).</p>";
+    }
+    fetch("DebtCalculator.jsx")
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then((code) => {
+        var compiled = Babel.transform(code, { presets: [["react", { runtime: "classic" }]] }).code;
+        var mod = { exports: {} };
+        var factory = new Function(
+          "React", "ReactDOM", "module", "window",
+          compiled + "\n; return (typeof DebtCalculator !== 'undefined') ? DebtCalculator : module.exports.DebtCalculator;"
+        );
+        var Comp = factory(React, ReactDOM, mod, window);
+        ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Comp));
+      })
+      .catch((err) => showError("Could not load the calculator (" + err.message + ")"));
+  </script>
+</body>
+</html>

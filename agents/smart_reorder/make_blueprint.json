@@ -1,0 +1,223 @@
+{
+  "name": "PIP Smart Reorder Agent",
+  "description": "Daily stock monitor. Checks RM stock levels against lead times, drafts POs when days_remaining < lead_time + 14-day buffer, and sends for approval via WhatsApp before raising.",
+  "scheduling": {
+    "type": "cron",
+    "cron": "0 8 * * 1-5",
+    "timezone": "Asia/Kolkata",
+    "description": "Runs Mon-Fri at 8:00 AM IST (before procurement team starts)"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Trigger: Scheduled Daily",
+      "type": "builtin:BasicScheduler",
+      "config": {
+        "interval": "daily",
+        "time": "08:00",
+        "timezone": "Asia/Kolkata",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Fetch Current RM Stock Levels",
+      "type": "http:ActionGetData",
+      "config": {
+        "url": "{{INVENTORY_API_URL}}/rm-stock",
+        "method": "GET",
+        "headers": {"Authorization": "Bearer {{API_KEY}}"}
+      },
+      "notes": "In production, pulls from Tally/Zoho inventory API. In test mode, reads from CSV."
+    },
+    {
+      "id": 3,
+      "name": "Fetch Purchase History (90 days)",
+      "type": "http:ActionGetData",
+      "config": {
+        "url": "{{INVENTORY_API_URL}}/purchases?days=90",
+        "method": "GET"
+      },
+      "notes": "Used to derive avg daily consumption per SKU."
+    },
+    {
+      "id": 4,
+      "name": "Fetch Vendor Master + Lead Times",
+      "type": "http:ActionGetData",
+      "config": {
+        "url": "{{INVENTORY_API_URL}}/vendors",
+        "method": "GET"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Load Pending PO Log (Google Sheets)",
+      "type": "google-sheets:SearchRows",
+      "config": {
+        "spreadsheet_id": "{{PENDING_PO_SHEET_ID}}",
+        "sheet": "PendingPOs",
+        "filter": "status = 'pending'"
+      },
+      "notes": "Idempotency check — skip SKUs that already have a pending PO."
+    },
+    {
+      "id": 6,
+      "name": "Iterator: Process Each RM SKU",
+      "type": "builtin:BasicIterator",
+      "config": {
+        "array": "{{2.rm_stock}}"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Compute Days Remaining + Reorder Flag",
+      "type": "builtin:SetVariable",
+      "config": {
+        "variables": [
+          {
+            "name": "avg_daily_consumption",
+            "value": "{{lookup(3.consumption; 'sku_id'; 6.sku_id; 'avg_daily')}}"
+          },
+          {
+            "name": "days_remaining",
+            "value": "{{if(avg_daily_consumption > 0; 6.stock_on_hand / avg_daily_consumption; 99999)}}"
+          },
+          {
+            "name": "lead_time",
+            "value": "{{lookup(4.vendors; 'vendor_id'; 6.primary_vendor_id; 'lead_time_days')}}"
+          },
+          {
+            "name": "threshold",
+            "value": "{{lead_time + 14}}"
+          },
+          {
+            "name": "needs_reorder",
+            "value": "{{days_remaining < threshold}}"
+          },
+          {
+            "name": "already_pending",
+            "value": "{{lookup(5.rows; 'sku_id'; 6.sku_id; 'status') == 'pending'}}"
+          },
+          {
+            "name": "suggested_qty",
+            "value": "{{max(ceil(avg_daily_consumption * threshold - 6.stock_on_hand); 6.min_order_qty)}}"
+          }
+        ]
+      },
+      "notes": "Deterministic logic — no ML/LLM. Threshold = lead_time + 14-day safety buffer."
+    },
+    {
+      "id": 8,
+      "name": "Filter: Skip if No Reorder or Already Pending",
+      "type": "builtin:BasicFilter",
+      "config": {
+        "condition": "{{needs_reorder AND NOT already_pending}}"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Draft Purchase Order",
+      "type": "builtin:SetVariable",
+      "config": {
+        "variables": [
+          {
+            "name": "draft_po",
+            "value": {
+              "sku_id": "{{6.sku_id}}",
+              "sku_name": "{{6.sku_name}}",
+              "vendor_id": "{{6.primary_vendor_id}}",
+              "vendor_name": "{{lookup(4.vendors; 'vendor_id'; 6.primary_vendor_id; 'name')}}",
+              "qty": "{{suggested_qty}}",
+              "unit_price": "{{6.benchmark_price}}",
+              "estimated_value": "{{suggested_qty * 6.benchmark_price}}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "HUMAN APPROVAL GATE (WhatsApp)",
+      "type": "http:ActionSendData",
+      "config": {
+        "url": "https://live-server-{{WATI_INSTANCE}}.wati.io/api/v1/sendSessionMessage/{{APPROVER_PHONE}}",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{WATI_API_KEY}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "messageText": "REORDER APPROVAL NEEDED:\n\nSKU: {{draft_po.sku_name}}\nVendor: {{draft_po.vendor_name}}\nQty: {{draft_po.qty}} units\nEst. Value: INR {{draft_po.estimated_value}}\nStock Left: {{6.stock_on_hand}} ({{days_remaining}} days)\nLead Time: {{lead_time}} days\n\nReply YES to approve, NO to skip."
+        }
+      },
+      "notes": "MANDATORY — No PO is raised without explicit human approval. This is a hard scope boundary per CLAUDE.md."
+    },
+    {
+      "id": 11,
+      "name": "Wait for Approval Response",
+      "type": "builtin:ManualApproval",
+      "config": {
+        "approval_channel": "whatsapp_reply",
+        "timeout_hours": 8,
+        "on_timeout": "skip"
+      },
+      "notes": "Waits for YES reply on WhatsApp. Timeout = skip (not approve). Working-hours timeout only."
+    },
+    {
+      "id": 12,
+      "name": "Log to Pending PO Sheet",
+      "type": "google-sheets:AddRow",
+      "config": {
+        "spreadsheet_id": "{{PENDING_PO_SHEET_ID}}",
+        "sheet": "PendingPOs",
+        "values": {
+          "sku_id": "{{draft_po.sku_id}}",
+          "sku_name": "{{draft_po.sku_name}}",
+          "vendor_id": "{{draft_po.vendor_id}}",
+          "vendor_name": "{{draft_po.vendor_name}}",
+          "qty": "{{draft_po.qty}}",
+          "estimated_value": "{{draft_po.estimated_value}}",
+          "status": "pending",
+          "drafted_at": "{{now}}",
+          "approved_by": "{{11.approver}}",
+          "days_remaining_at_draft": "{{days_remaining}}"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Error Handler",
+      "type": "builtin:ErrorHandler",
+      "config": {
+        "on_error": "log_and_continue",
+        "notification_email": "{{APPROVER_EMAIL}}"
+      }
+    }
+  ],
+  "connections": {
+    "wati_connection": {
+      "type": "http",
+      "note": "WATI API key — stored in Make.com connection settings, never in code"
+    }
+  },
+  "data_stores": {
+    "pending_pos": {
+      "description": "Google Sheets log of pending/approved/rejected POs. Used for idempotency (don't re-draft for SKUs with pending POs) and audit.",
+      "structure": "sku_id | sku_name | vendor_id | vendor_name | qty | estimated_value | status | drafted_at | approved_by | days_remaining_at_draft"
+    }
+  },
+  "flow": [
+    "1 (Scheduler) → 2 (Fetch Stock) + 3 (Fetch Purchases) + 4 (Fetch Vendors) + 5 (Load Pending POs)",
+    "→ 6 (Iterator) → 7 (Compute Days Remaining) → 8 (Filter)",
+    "→ 9 (Draft PO) → 10 (WhatsApp Approval Request) → 11 (Wait for Response)",
+    "→ 12 (Log) → 13 (Error Handler)"
+  ],
+  "security_notes": [
+    "API keys stored in Make.com connection settings — never in scenario JSON",
+    "WATI API key in environment variable, not hardcoded",
+    "No PII in logs — only SKU IDs and vendor names",
+    "Human approval gate (module 10+11) is MANDATORY and cannot be bypassed",
+    "Pending PO log provides full audit trail for DPDP compliance",
+    "Timeout on approval = skip (conservative), not auto-approve"
+  ]
+}

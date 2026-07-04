@@ -1,0 +1,4 @@
+voucher_number,date,guid,party_name_raw,party_name,sku_id,qty,unit_price,base_amount,cgst,sgst,igst,total_amount,itc_blocked,fiscal_year,dq_flag
+D004,,,,,,0,0.0,471068.0,0.0,0.0,0.0,471068.0,False,,
+D007,,,,,,0,0.0,425473.0,0.0,0.0,0.0,425473.0,False,,
+D009,,,,,,0,0.0,249039.0,0.0,0.0,0.0,249039.0,False,,

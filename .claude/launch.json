@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-harness",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["dashboards/serve.py"],
+      "autoPort": true,
+      "port": 8091
+    },
+    {
+      "name": "products",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8610", "--directory", "products"],
+      "port": 8610
+    }
+  ]
+}
