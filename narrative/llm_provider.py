@@ -1,5 +1,5 @@
 """
-narrative/llm_provider.py — Provider-agnostic LLM wrapper (text generation only).
+narrative/llm_provider.py - Claude-first LLM wrapper (text generation only).
 
 Resolves an LLM backend from the environment and returns NARRATIVE TEXT ONLY.
 The wrapper never computes, alters, or invents numbers — that is enforced by the
@@ -7,9 +7,9 @@ caller (report_generator) via a number-guard. This module just turns a
 system+user prompt into prose, or returns None so the caller uses its
 deterministic template fallback.
 
-Supported providers (auto-detected, preference order):
-  1. OpenAI   — OPENAI_API_KEY      (default model: gpt-4o,           OPENAI_MODEL)
-  2. Claude   — ANTHROPIC_API_KEY   (default model: claude-sonnet-4-6, ANTHROPIC_MODEL)
+Supported providers:
+  1. Claude   - ANTHROPIC_API_KEY   (default model: claude-sonnet-4-6, ANTHROPIC_MODEL)
+  2. OpenAI   - explicit deviation only: LLM_PROVIDER=openai plus ALLOW_OPENAI_LLM=true
 
 Override detection with LLM_PROVIDER = openai | claude | none | auto (default auto).
 
@@ -19,8 +19,8 @@ HARD RULES honoured here:
   - If no key/SDK is available, generate() returns None (caller falls back).
 
 Compliance note: CLAUDE.md names Claude API (claude-sonnet-4-6) as the ONLY
-approved provider. Defaulting to / enabling OpenAI is a deviation that requires
-IT Lead + senior consultant sign-off before client use. See narrative/README.md.
+approved provider. OpenAI is never auto-selected; enabling it requires the
+explicit ALLOW_OPENAI_LLM=true opt-in and documented sign-off.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ logger = logging.getLogger("llm_provider")
 
 DEFAULT_OPENAI_MODEL = "gpt-4o"
 DEFAULT_CLAUDE_MODEL = "claude-sonnet-4-6"
+OPENAI_OPT_IN_ENV = "ALLOW_OPENAI_LLM"
 
 
 @dataclass
@@ -47,8 +48,10 @@ def resolve_provider() -> ProviderConfig:
     """Decide which LLM backend to use, from env only. Never reads key values."""
     choice = os.environ.get("LLM_PROVIDER", "auto").strip().lower()
 
-    has_openai_key = bool(os.environ.get("OPENAI_API_KEY"))
     has_claude_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    openai_opted_in = os.environ.get(OPENAI_OPT_IN_ENV, "").strip().lower() in {
+        "1", "true", "yes", "y"
+    }
 
     def _openai_cfg(reason: str) -> ProviderConfig:
         model = os.environ.get("OPENAI_MODEL", DEFAULT_OPENAI_MODEL)
@@ -61,13 +64,19 @@ def resolve_provider() -> ProviderConfig:
     if choice == "none":
         return ProviderConfig("none", None, False, "LLM_PROVIDER=none (deterministic only)")
     if choice == "openai":
+        if not openai_opted_in:
+            return ProviderConfig(
+                "none",
+                None,
+                False,
+                f"LLM_PROVIDER=openai ignored: {OPENAI_OPT_IN_ENV}=true is required",
+            )
         return _openai_cfg("LLM_PROVIDER=openai")
     if choice == "claude":
         return _claude_cfg("LLM_PROVIDER=claude")
 
-    # auto: prefer OpenAI when its key is present, else Claude, else none.
-    if has_openai_key:
-        return _openai_cfg("auto: OPENAI_API_KEY present")
+    # auto: Claude is the only approved provider. OpenAI is never auto-selected,
+    # even when OPENAI_API_KEY is present.
     if has_claude_key:
         return _claude_cfg("auto: ANTHROPIC_API_KEY present")
     return ProviderConfig("none", None, False, "auto: no API key found in environment")
