@@ -17,6 +17,12 @@ lxml>=5.3
 # ── Reporting (Layer 4: diagnostic PDF + charts) ────────────────────────────────
 matplotlib>=3.9.2
 jinja2>=3.1.4
+reportlab>=4.2          # branded diagnostic PDF (hotel_report.py)
+
+# ── Predictive layer (Phase 2 — SEPARATE from the deterministic engine) ─────────
+# The ONLY place ML is permitted. Used by predictive/dso_risk; the ratio engine
+# and packs stay ML-free. Install only when running the predictive layer.
+scikit-learn>=1.3
 
 # ── LLM / AI (optional at runtime — deterministic fallback if no key/library) ────
 # Claude is the only CLAUDE.md-approved provider. OpenAI is supported by the

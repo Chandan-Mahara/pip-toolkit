@@ -43,10 +43,17 @@ def test_dso_model_trains_and_scores(tmp_path, capsys):
     wb = tmp_path / "hotel_dataset.xlsx"
     _make_workbook(str(wb))
 
-    main(str(wb))                      # should run to completion, no sys.exit
+    csv_path = tmp_path / "dso.csv"
+    main(str(wb), out=str(csv_path))   # should run to completion, no sys.exit
 
     out = capsys.readouterr().out
     assert "DSO RISK MODEL" in out
     assert "Trained on" in out
     assert "TOP OPEN INVOICES BY COLLECTION RISK" in out
     assert "HIGH" in out               # the slow customer's open invoices flag high
+
+    # the ranked collection-priority list is exported and consumable
+    ranked = pd.read_csv(csv_path)
+    assert len(ranked) == 4            # the 4 open invoices
+    assert {"invoice_no", "risk_pct", "tier", "action"}.issubset(ranked.columns)
+    assert (ranked["tier"] == "HIGH").any()

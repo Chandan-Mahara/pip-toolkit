@@ -25,6 +25,13 @@ def _tier(p: float) -> str:
     return "LOW"
 
 
+_ACTION = {
+    "HIGH": "call today; advance payment for new bookings",
+    "MEDIUM": "firm 7-day reminder; schedule follow-up",
+    "LOW": "standard billing cycle",
+}
+
+
 def _load(path: str) -> pd.DataFrame:
     sr = pd.read_excel(path, sheet_name="sales_register")
     sr.columns = [c.lower() for c in sr.columns]
@@ -48,7 +55,7 @@ def _build_X(df: pd.DataFrame, cust_late_vals) -> pd.DataFrame:
     })
 
 
-def main(path: str) -> None:
+def main(path: str, out: str = "dso_risk.csv") -> None:
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
     from sklearn.pipeline import make_pipeline
@@ -116,6 +123,13 @@ def main(path: str) -> None:
         print("-" * 74)
         print(f"Tier counts -> HIGH {(open_inv['tier']=='HIGH').sum()} | "
               f"MEDIUM {(open_inv['tier']=='MEDIUM').sum()} | LOW {(open_inv['tier']=='LOW').sum()}")
+        # Export the ranked collection-priority list (consumable by the team).
+        ranked = open_inv.sort_values("risk", ascending=False).copy()
+        ranked["risk_pct"] = (ranked["risk"] * 100).round(1)
+        ranked["action"] = ranked["tier"].map(_ACTION)
+        cols = ["invoice_no", "customer_id", "channel", "amount", "risk_pct", "tier", "action"]
+        ranked[cols].to_csv(out, index=False)
+        print(f"Ranked collection-priority list written: {out}")
     print("-" * 74)
     print("ACTION GUIDE:")
     print("  HIGH   -> call today; put customer on advance payment for new bookings")
@@ -130,4 +144,6 @@ def main(path: str) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Phase A DSO collection-risk model")
     ap.add_argument("--workbook", required=True)
-    main(ap.parse_args().workbook)
+    ap.add_argument("--out", default="dso_risk.csv")
+    args = ap.parse_args()
+    main(args.workbook, args.out)
