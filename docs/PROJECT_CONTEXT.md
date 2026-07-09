@@ -32,9 +32,9 @@ benchmarks, and quantifies each leak in rupees.
 | **1 — Extractor** | Messy Tally XML → 6 clean standardised tables | ✅ Built |
 | **2 — Ratio engine** | 6 tables → True Economic View + 40+ ratios + leak detection → JSON | ✅ Built |
 | **3 — Dashboards** | Engine JSON → reconciled feed → 4 dashboard templates | ✅ Feed/specs/harness built; production Zoho/Power BI build pending |
-| **4 — AI narrative** | Engine JSON → Claude API → branded PDF diagnostic report | ❌ Not built |
+| **4 — AI narrative** | Engine JSON → Claude API → branded PDF diagnostic report | ✅ Built (deterministic PDF + number-fidelity guard; live-key run pending) |
 | **5 — Agents** | AR Collections agent + Smart Reorder agent | ✅ Both built |
-| **6 — Client products** | Diagnostic questionnaire + Digital Debt Calculator | ❌ Not built |
+| **6 — Client products** | Diagnostic questionnaire + Digital Debt Calculator | ✅ Core built (questionnaire content + calculator rates pending FA sign-off) |
 
 The 6 standardised tables (Layer 1 output, Layer 2 input): **ledger, inventory,
 AR aging, AP aging, sales register, purchase register.**

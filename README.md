@@ -28,19 +28,24 @@ python datasets/generate_dataset.py --seed 42
 ## Repo layout
 
 ```
-extractor/          Parse Tally XML / CSV → normalised DataFrames
+extractor/          Parse Tally XML / CSV → 6 normalised tables (+ auto-map for any workbook)
 engine/             Deterministic ratio engine (pandas only, no ML)
-dashboards/
-  internal/         Streamlit dashboard (IT / FA team)
-  client/           React dashboard (client-facing)
-narrative/          Claude API narrative generation (summaries only)
+packs/              Domain-pack framework (deterministic checks; canonical hotel path)
+  shared/           Universal checks: duplicate invoice, vendor dedup, payroll, DSO
+  hotel/            Hotel checks: F&B cost, banquet cash, GRN cut-off, discount
+hotel/              Earlier standalone hotel detector + validator (superseded by packs/)
+narrative/          Claude-API narrative → branded PDF (numbers guarded; text only)
 agents/
-  ar_collections/   CrewAI AR-ageing agent
-  smart_reorder/    CrewAI inventory reorder agent
-products/           Packaged output artefacts
+  ar_collections/   AR-ageing collections agent (approval-gated)
+  smart_reorder/    Inventory reorder agent (approval-gated)
+orchestrator/       plan → execute → critique → gate → act state machine over the tools
+products/           Diagnostic questionnaire + Digital Debt Calculator
+dashboards/         Reconciled data feed + Zoho / Power BI specs (production build pending)
+common/             Shared utilities (safe IO, PII scrubbing, scope warnings)
+mappings/           Saved workbook → table mapping specs
 datasets/           Fabricated training data + generator
 tests/              pytest suite
-docs/               Architecture, runbooks, API specs
+docs/               Architecture, runbooks, status
 ```
 
 ## Hard rules (see CLAUDE.md for full list)

@@ -41,6 +41,57 @@ def _save(wb, tmp_path, name):
     return p
 
 
+# ── Aging tables keyed on an outstanding/open BALANCE, not an invoice amount ──
+
+class TestAgingBalanceAmount:
+    """Structural, not pattern-matched: an aging sheet whose amount is an
+    outstanding/open balance (any wording, any sheet name) must still map to
+    ar_aging / ap_aging and ingest non-empty — the balance is the authoritative
+    aging amount and lands in the standard `open_balance` column."""
+
+    def _book(self, tmp_path):
+        wb = Workbook()
+        # AR aging — deliberately UNUSUAL sheet name + balance wording.
+        ar = wb.create_sheet("Debtor Position 2024")
+        ar.append(["Ref", "Debtor", "Bill Date", "Amount Outstanding",
+                   "Ageing Days", "Status"])
+        for i in range(25):
+            ar.append([f"R{i}", f"Debtor {i % 5}", "2024-04-%02d" % ((i % 28) + 1),
+                       1000 + i, (i % 6) * 15, "Open"])
+        # AP aging — different wording again ("Balance Due").
+        ap = wb.create_sheet("Supplier Dues")
+        ap.append(["Ref", "Supplier", "Bill Date", "Balance Due", "Overdue Days"])
+        for i in range(18):
+            ap.append([f"P{i}", f"Supplier {i % 4}", "2024-04-%02d" % ((i % 28) + 1),
+                       500 + i, (i % 5) * 20])
+        # A real sales sheet so revenue exists (sales_register must still map).
+        sal = wb.create_sheet("Sales")
+        sal.append(["Inv No", "Inv Date", "Customer", "Amount"])
+        for i in range(30):
+            sal.append([f"S{i}", "2024-04-%02d" % ((i % 28) + 1), f"Cust {i % 6}", 100_000])
+        wb.remove(wb["Sheet"])
+        return _save(wb, tmp_path, "aging_book")
+
+    def test_balance_worded_aging_sheets_map_and_ingest(self, tmp_path):
+        book = self._book(tmp_path)
+        spec = infer_mapping(book, use_llm=False)
+        assert "ar_aging" not in spec["unmapped_tables"]
+        assert "ap_aging" not in spec["unmapped_tables"]
+        assert _cols(spec["tables"]["ar_aging"])["open_balance"] == "Amount Outstanding"
+        assert _cols(spec["tables"]["ap_aging"])["open_balance"] == "Balance Due"
+        tables = ingest_general(book, spec, tmp_path / "out")
+        assert len(tables["ar_aging"]) == 25
+        assert len(tables["ap_aging"]) == 18
+        assert tables["ar_aging"]["open_balance"].sum() > 0
+        assert tables["ap_aging"]["open_balance"].sum() > 0
+
+    def test_sales_register_still_maps_amount_not_balance(self, tmp_path):
+        # Regression guard: sales/purchase still use base_amount (no balance leak).
+        book = self._book(tmp_path)
+        spec = infer_mapping(book, use_llm=False)
+        assert _cols(spec["tables"]["sales_register"])["base_amount"] == "Amount"
+
+
 # ── Fixture A: findings/notes sheet must NOT become inventory (rule 1) ────────
 
 @pytest.fixture()

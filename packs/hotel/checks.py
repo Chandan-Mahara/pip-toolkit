@@ -1,0 +1,190 @@
+"""
+Hotel-specific deterministic leak checks.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import pandas as pd
+
+from packs.base import (
+    LeakResult,
+    evidence_join,
+    higher_is_worse_rag,
+    require_cols,
+    result_rag,
+    scope_warning,
+    table,
+)
+
+FNB_BENCHMARK = 0.30
+GST_RATE = 0.18
+
+
+@dataclass
+class FnbCostRatioCheck:
+    id: str = "H1"
+    name: str = "F&B Cost Ratio Excess"
+
+    def run(self, tables: dict[str, pd.DataFrame]) -> LeakResult | None:
+        ledger = table(tables, "ledger", "general_ledger")
+        cols = require_cols(self.id, ledger, ("account_code", "account"), ("debit",), ("credit",))
+        if cols is None:
+            return None
+        code_col, debit_col, credit_col = cols
+        code = ledger[code_col].astype(str).str.strip()
+        name = ledger["account_name"].astype(str).str.lower() if "account_name" in ledger.columns else pd.Series([""] * len(ledger))
+        debit = pd.to_numeric(ledger[debit_col], errors="coerce").fillna(0)
+        credit = pd.to_numeric(ledger[credit_col], errors="coerce").fillna(0)
+
+        cost_mask = (code == "5001") | name.str.contains("f&b cost|food cost", regex=True)
+        rev_mask = code.isin(["4002", "4003"]) | name.str.contains("restaurant rev|banquet rev", regex=True)
+        fnb_cost = float((debit[cost_mask] - credit[cost_mask]).sum())
+        fnb_rev_net = float((credit[rev_mask] - debit[rev_mask]).sum())
+        fnb_rev_gross = fnb_rev_net * (1 + GST_RATE)
+        if fnb_rev_gross <= 0 or fnb_cost <= 0:
+            scope_warning(self.id, "F&B cost or revenue is zero; ratio skipped")
+            return None
+
+        ratio = fnb_cost / fnb_rev_gross
+        excess = max(ratio - FNB_BENCHMARK, 0) * fnb_rev_gross
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=round(ratio * 100, 1),
+            metric="F&B cost as % of GST-inclusive F&B revenue",
+            benchmark=FNB_BENCHMARK * 100,
+            annual_impact_inr=round(excess, 0),
+            rag=higher_is_worse_rag(ratio * 100, 35, 40),
+            detected=ratio > 0.35,
+            extra={"note": "GST-inclusive F&B revenue convention; net-vs-gross is an FA choice."},
+        )
+
+
+@dataclass
+class BanquetCashShortfallCheck:
+    id: str = "H2"
+    name: str = "Banquet Cash Not Fully Recorded"
+
+    def run(self, tables: dict[str, pd.DataFrame]) -> LeakResult | None:
+        bq = table(tables, "banquet_events", "banquets")
+        cols = require_cols(
+            self.id,
+            bq,
+            ("event_id", "booking_id"),
+            ("billed_amount", "bill_amount"),
+            ("revenue_posted", "posted_revenue", "cash_recorded"),
+        )
+        if cols is None:
+            return None
+        event_col, billed_col, posted_col = cols
+        billed = pd.to_numeric(bq[billed_col], errors="coerce").fillna(0)
+        posted = pd.to_numeric(bq[posted_col], errors="coerce").fillna(0)
+        short = bq[billed > posted + 1].copy()
+        impact = float((billed.loc[short.index] - posted.loc[short.index]).sum())
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=len(short),
+            metric="Events billed above revenue posted",
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED" if len(short) else "GREEN"),
+            detected=len(short) > 0,
+            evidence=evidence_join(short[event_col].astype(str).tolist()),
+        )
+
+
+@dataclass
+class GrnCutoffCheck:
+    id: str = "H3"
+    name: str = "GRN Cutoff Mismatch"
+
+    def run(self, tables: dict[str, pd.DataFrame]) -> LeakResult | None:
+        grn = table(tables, "grn_register", "purchase_register", "goods_receipt")
+        cols = require_cols(
+            self.id,
+            grn,
+            ("bill_no", "invoice_no", "voucher_number", "grn_id"),
+            ("invoice_date", "bill_date", "voucher_date"),
+            ("grn_date", "receipt_date", "goods_received_date"),
+            ("amount", "base_amount", "invoice_amount"),
+        )
+        if cols is None:
+            return None
+        id_col, inv_date_col, grn_date_col, amount_col = cols
+        inv_date = pd.to_datetime(grn[inv_date_col], errors="coerce")
+        grn_date = pd.to_datetime(grn[grn_date_col], errors="coerce")
+        amount = pd.to_numeric(grn[amount_col], errors="coerce").fillna(0)
+        flagged = grn[inv_date < grn_date].copy()
+        impact = float(amount.loc[flagged.index].sum())
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=len(flagged),
+            metric="Invoices dated before goods receipt",
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED" if len(flagged) else "GREEN"),
+            detected=len(flagged) > 0,
+            evidence=evidence_join(flagged[id_col].astype(str).tolist()),
+        )
+
+
+@dataclass
+class UnauthorizedDiscountCheck:
+    id: str = "H4"
+    name: str = "Unauthorized Discount Leakage"
+
+    def run(self, tables: dict[str, pd.DataFrame]) -> LeakResult | None:
+        sales = table(tables, "sales_register", "folios", "room_sales")
+        cols = require_cols(
+            self.id,
+            sales,
+            ("invoice_id", "bill_no", "voucher_number", "folio_id"),
+            ("amount", "base_amount", "gross_amount", "room_revenue"),
+            ("discount_pct", "discount_percent", "discount_rate"),
+        )
+        if cols is None:
+            return None
+        id_col, amount_col, discount_col = cols
+        amount = pd.to_numeric(sales[amount_col], errors="coerce").fillna(0)
+        discount = pd.to_numeric(sales[discount_col], errors="coerce").fillna(0)
+
+        approved_col = next((c for c in ("approved_discount_pct", "authorized_discount_pct") if c in sales.columns), None)
+        status_col = next((c for c in ("approval_status", "approved", "authorization_status") if c in sales.columns), None)
+        if approved_col:
+            approved = pd.to_numeric(sales[approved_col], errors="coerce").fillna(0)
+            excess_pct = (discount - approved).clip(lower=0)
+            flagged = sales[excess_pct > 0].copy()
+            impact = float((amount.loc[flagged.index] * excess_pct.loc[flagged.index] / 100.0).sum())
+        elif status_col:
+            status = sales[status_col].astype(str).str.lower()
+            flagged = sales[(discount > 0) & ~status.isin(["approved", "yes", "true", "1"])].copy()
+            impact = float((amount.loc[flagged.index] * discount.loc[flagged.index] / 100.0).sum())
+        else:
+            scope_warning(self.id, "missing approved discount or approval status column")
+            return None
+
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=len(flagged),
+            metric="Bills with discounts above approval",
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED" if len(flagged) else "GREEN"),
+            detected=len(flagged) > 0,
+            evidence=evidence_join(flagged[id_col].astype(str).tolist()),
+        )
+
+
+def hotel_checks() -> list:
+    return [
+        FnbCostRatioCheck(),
+        BanquetCashShortfallCheck(),
+        GrnCutoffCheck(),
+        UnauthorizedDiscountCheck(),
+    ]
