@@ -114,6 +114,13 @@ _AMOUNT_SYNS = ["amount", "value", "total", "net value", "net amount", "revenue"
                 "po value", "order value", "amt", "turnover"]
 _AMOUNT_DENY = ["discount", "tax", "gst", "freight", "margin", "%", "rate", "per unit"]
 
+# The authoritative amount on an AGING report is the outstanding / open balance —
+# not an invoice amount. Domain-agnostic balance wording (no sheet/file names).
+_BALANCE_SYNS = ["open balance", "outstanding", "outstanding balance", "balance due",
+                 "amount outstanding", "balance", "open amount", "closing balance",
+                 "amount due", "due amount", "unpaid", "unpaid amount",
+                 "balance outstanding", "os amount", "outstanding amount"]
+
 _DATE_SYNS = ["date", "month", "period", "invoice date", "bill date", "txn date",
               "order date", "posting date", "billing month", "fy"]
 
@@ -179,6 +186,9 @@ FIELD_SYNONYMS: dict[str, dict[str, tuple[list[str], list[str]]]] = {
         "voucher_number": (_DOC_ID_SYNS, []),
         "date": (_DATE_SYNS, []),
         "party_name": (_COUNTERPARTY_SYNS, []),
+        # An aging report's authoritative amount is the outstanding balance; keep the
+        # invoice_amount path too (a report may carry both).
+        "open_balance": (_BALANCE_SYNS, _AMOUNT_DENY),
         "invoice_amount": (_AMOUNT_SYNS, _AMOUNT_DENY),
         "days_outstanding": (_DAYS_SYNS, []),
         "status": (_STATUS_SYNS, []),
@@ -187,6 +197,7 @@ FIELD_SYNONYMS: dict[str, dict[str, tuple[list[str], list[str]]]] = {
         "voucher_number": (_DOC_ID_SYNS, []),
         "date": (_DATE_SYNS, []),
         "party_name": (_COUNTERPARTY_SYNS, []),
+        "open_balance": (_BALANCE_SYNS, _AMOUNT_DENY),
         "invoice_amount": (_AMOUNT_SYNS, _AMOUNT_DENY),
         "days_outstanding": (_DAYS_SYNS, []),
         "status": (_STATUS_SYNS, []),
@@ -224,18 +235,22 @@ KEY_REQUIREMENTS: dict[str, list[list[str]]] = {
     # (symmetric with ap_aging). This stops a bare amount-bearing sheet (a GL
     # reconciliation, a totals tab) from being force-fitted into purchases.
     "purchase_register": [["counterparty"], ["amount"]],
-    "ar_aging": [["counterparty"], ["amount"]],
-    "ap_aging": [["counterparty"], ["amount"]],
+    # An aging report's amount is the outstanding balance, so amount OR balance
+    # satisfies the key requirement (in addition to a counterparty).
+    "ar_aging": [["counterparty"], ["amount", "balance"]],
+    "ap_aging": [["counterparty"], ["amount", "balance"]],
     "inventory": [["item"], ["cost", "qty"]],
     "ledger": [["counterparty"]],
 }
 
-# Fields whose absence, once a table is assigned, warrants a human-review flag.
-DESIRED_FIELDS: dict[str, list[str]] = {
+# Fields whose absence, once a table is assigned, warrants a human-review flag. An
+# entry may be a tuple of alternatives — flag only if NONE of them mapped (e.g. an
+# aging report's amount can be an open_balance OR an invoice_amount).
+DESIRED_FIELDS: dict[str, list] = {
     "sales_register": ["base_amount", "date", "party_name"],
     "purchase_register": ["base_amount", "date", "party_name"],
-    "ar_aging": ["party_name", "invoice_amount", "days_outstanding"],
-    "ap_aging": ["party_name", "invoice_amount", "days_outstanding"],
+    "ar_aging": ["party_name", ("open_balance", "invoice_amount"), "days_outstanding"],
+    "ap_aging": ["party_name", ("open_balance", "invoice_amount"), "days_outstanding"],
     "inventory": ["sku_id", "name", "standard_cost"],
     "ledger": ["party_name"],
 }
@@ -295,6 +310,8 @@ def _sheet_roles(headers: list[str]) -> dict[str, bool]:
     """Which key ROLES are structurally present among a sheet's headers."""
     return {
         "amount": any(_amount_conf(h) >= MIN_FIELD_CONFIDENCE for h in headers),
+        "balance": any(_score(h, _BALANCE_SYNS, _AMOUNT_DENY) >= MIN_FIELD_CONFIDENCE
+                       for h in headers),
         "counterparty": any(_is_counterparty(h) for h in headers),
         "date": any(_score(h, _DATE_SYNS, []) >= MIN_FIELD_CONFIDENCE for h in headers),
         "item": any(_score(h, _ITEM_SYNS, []) >= MIN_FIELD_CONFIDENCE for h in headers),
@@ -775,8 +792,10 @@ def infer_mapping(xlsx_path: str | Path, name: str | None = None,
         review += ambiguity
         review += [f"{table}.{f}" for f, m in fields.items()
                    if m["confidence"] < REVIEW_CONFIDENCE]
-        review += [f"{table}.{f} (unmapped)" for f in DESIRED_FIELDS[table]
-                   if f not in fields]
+        for desired in DESIRED_FIELDS[table]:
+            alts = desired if isinstance(desired, tuple) else (desired,)
+            if not any(a in fields for a in alts):
+                review.append(f"{table}.{' or '.join(alts)} (unmapped)")
 
     if ledger_extra and "ledger" in tables_spec:
         entries = [tables_spec["ledger"]]

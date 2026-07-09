@@ -358,7 +358,7 @@ pip install -r requirements.txt
 python datasets/generate_dataset.py --seed 42        # -> datasets/clean/ + messy/ + _ground_truth.md
 
 # 2. Extract 6 tables from the messy Tally XML
-python -m extractor.data_extractor --input-dir datasets/messy --output-dir extractor_output
+python -m extractor.data_extractor --input datasets/messy/ --output extractor_output/
 
 # 3. Run the ratio engine
 python -m engine.ratio_engine --extractor-dir extractor_output --clean-dir datasets/clean \

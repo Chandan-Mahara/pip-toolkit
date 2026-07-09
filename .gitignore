@@ -68,3 +68,5 @@ narrative/output/
 
 # ── Auto-inferred mappings (carry a client file's structure) — hand-written OK ─
 mappings/auto_*.yaml
+
+dso_priority.csv

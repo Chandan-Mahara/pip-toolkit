@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Benchmark — Ingestion & Contradiction Dashboard</title>
+<style>
+  :root{
+    --ink:#14140f; --muted:#6b6a63; --hint:#9a988f;
+    --surface:#ffffff; --panel:#f6f5f0; --page:#faf9f5;
+    --border:#e4e2d9; --danger:#a32d2d; --danger-bg:#fbeceb;
+    --warn:#854f0b; --warn-bg:#faeeda; --ok:#0f6e56; --ok-bg:#e1f5ee;
+    --blue:#3987e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--page); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; padding:28px 20px 48px;}
+  .wrap{max-width:920px; margin:0 auto;}
+  h1{font-size:22px; font-weight:600; margin:0 0 4px;}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 24px;}
+  .sub code{background:var(--panel); padding:1px 6px; border-radius:5px; font-size:13px;}
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:26px;}
+  .kpi{background:var(--panel); border-radius:10px; padding:14px 16px;}
+  .kpi .lbl{font-size:12.5px; color:var(--muted); margin-bottom:6px;}
+  .kpi .val{font-size:26px; font-weight:600;}
+  .kpi .val small{font-size:15px; color:var(--hint); font-weight:400;}
+  .kpi .note{font-size:12px; color:var(--hint); margin-top:4px;}
+  .val.danger{color:var(--danger)} .val.warn{color:var(--warn)}
+  .section-label{font-size:13px; color:var(--muted); margin:0 0 8px; font-weight:500;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:26px;}
+  .chart-box{position:relative; width:100%; height:300px;}
+  .rows{display:flex; flex-direction:column; gap:6px;}
+  .row{display:flex; align-items:center; justify-content:space-between; padding:9px 13px; background:var(--panel); border-radius:8px; font-size:14px;}
+  .row .meta{font-size:12.5px; color:var(--hint);}
+  .row.empty{background:var(--danger-bg);} .row.empty span,.row.empty .meta{color:var(--danger);}
+  .callout{border-left:3px solid var(--danger); background:var(--danger-bg); padding:12px 16px; border-radius:0 8px 8px 0; font-size:13.5px; color:#5a1a1a; margin-bottom:26px;}
+  .callout b{color:var(--danger);}
+  .foot{font-size:12px; color:var(--hint); border-top:1px solid var(--border); padding-top:14px; margin-top:8px;}
+  table.src{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:4px;}
+  table.src th,table.src td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--border);}
+  table.src th{color:var(--muted); font-weight:500;}
+  table.src td.num{text-align:right; font-variant-numeric:tabular-nums;}
+  .tag{display:inline-block; font-size:11px; padding:1px 7px; border-radius:20px;}
+  .tag.txn{background:#e6f1fb; color:#0c447c;} .tag.stated{background:var(--panel); color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hotel Benchmark — ingestion &amp; contradiction dashboard</h1>
+  <p class="sub">Case <code>HOTEL-01</code> · source <code>Hotel_Benchmark_April_1.xlsx</code> · auto-mapped, deterministic run (no LLM). This file is hospitality data run through a manufacturing-tuned engine, so the story here is data coverage and reconciliation — not a full diagnosis.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Tables mapped</div><div class="val">4 <small>/ 6</small></div><div class="note">ar_aging, ap_aging empty</div></div>
+    <div class="kpi"><div class="lbl">Revenue sources in conflict</div><div class="val danger">5</div><div class="note">4 contradictions flagged</div></div>
+    <div class="kpi"><div class="lbl">Months of dated data</div><div class="val warn">0</div><div class="note">no sales date mapped</div></div>
+    <div class="kpi"><div class="lbl">Applicable leak checks</div><div class="val">1 <small>/ 7</small></div><div class="note">0 detected</div></div>
+  </div>
+
+  <div class="callout">
+    <b>Why this matters.</b> Five sheets each report a different "revenue" total, spanning ₹0.74M to ₹23.1M. The tool refused to silently trust one — it flagged 4 contradictions (2 as possible unit mismatches). Most are actually <i>different metrics</i> (point-of-sale vs room revenue vs booking value vs P&amp;L total vs cumulative lifetime revenue), so a human must pick the authoritative source before any diagnosis is trustworthy.
+  </div>
+
+  <p class="section-label">Five sheets, five different "revenue" totals (₹) — they do not reconcile</p>
+  <div class="card">
+    <div class="chart-box">
+      <canvas id="revChart" role="img" aria-label="Bar chart of five conflicting revenue totals from the workbook."></canvas>
+    </div>
+    <table class="src">
+      <tr><th>Source sheet</th><th>Field</th><th>Type</th><th class="num">Total (₹)</th></tr>
+      <tr><td>POS_Details</td><td>Σ transactions</td><td><span class="tag txn">transactional</span></td><td class="num">740,939</td></tr>
+      <tr><td>P&amp;L</td><td>Total Revenue</td><td><span class="tag stated">stated</span></td><td class="num">2,880,763</td></tr>
+      <tr><td>Reservations</td><td>Total_Revenue</td><td><span class="tag stated">stated</span></td><td class="num">3,059,154</td></tr>
+      <tr><td>Guest_Folios</td><td>Room_Revenue</td><td><span class="tag stated">stated</span></td><td class="num">11,440,375</td></tr>
+      <tr><td>Guest_Master</td><td>Lifetime_Revenue</td><td><span class="tag stated">stated</span></td><td class="num">23,095,504</td></tr>
+    </table>
+  </div>
+
+  <p class="section-label">What the workbook could fill</p>
+  <div class="rows">
+    <div class="row"><span>sales_register</span><span class="meta">24,998 rows · no date / party mapped</span></div>
+    <div class="row"><span>ledger</span><span class="meta">24,663 rows</span></div>
+    <div class="row"><span>inventory</span><span class="meta">12,448 rows</span></div>
+    <div class="row"><span>purchase_register</span><span class="meta">3,267 rows</span></div>
+    <div class="row empty"><span>ar_aging</span><span class="meta">0 rows · empty stub</span></div>
+    <div class="row empty"><span>ap_aging</span><span class="meta">0 rows · empty stub</span></div>
+  </div>
+
+  <p class="foot">Generated from the <code>runs/HOTEL-01_…</code> output (ratios.json + ingest scope report). Deterministic — every figure traces to the engine output, no LLM-generated numbers.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: {
+    labels: ['POS_Details (Σ txns)','P&L Total Revenue','Reservations Total','Guest_Folios Room Rev','Guest_Master Lifetime'],
+    datasets: [{
+      label: 'Reported revenue (₹)',
+      data: [740939, 2880763, 3059154, 11440375, 23095504],
+      backgroundColor: ['#3987e5','#898781','#898781','#e66767','#d03b3b'],
+      borderRadius: 4, barThickness: 26
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: (c) => '₹' + c.raw.toLocaleString('en-IN') } }
+    },
+    scales: {
+      x: { ticks: { callback: (v) => '₹' + (v/1000000).toFixed(1) + 'M', color: '#6b6a63' }, grid: { color: 'rgba(137,135,129,0.18)' } },
+      y: { ticks: { color: '#14140f', font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

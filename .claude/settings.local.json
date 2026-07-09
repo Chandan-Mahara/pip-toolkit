@@ -65,7 +65,9 @@
       "Bash(rm -rf runs)",
       "Bash(PYTHONIOENCODING=utf-8 python -m orchestrator --case CLICKRIGHT --workbook \"C:/Users/Chandan Singh Mahara/Downloads/clickright_sample_dataset.xlsx\" --auto-map --no-llm)",
       "Bash(PYTHONIOENCODING=utf-8 python -m orchestrator --case ACME --ratios engine_output/ratios.json --no-llm)",
-      "Bash(PYTHONIOENCODING=utf-8 python -m orchestrator runs --list)"
+      "Bash(PYTHONIOENCODING=utf-8 python -m orchestrator runs --list)",
+      "Bash(cd \"C:\\\\Users\\\\Chandan Singh Mahara\\\\Desktop\\\\Claude_project\" && ls -la \"D:/Data/big_manufacturing_test.xlsx\" 2>&1 | head -2)",
+      "Bash(python -B -m pytest tests/test_auto_map.py::TestAgingBalanceAmount -q)"
     ]
   }
 }
