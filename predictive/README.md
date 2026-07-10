@@ -20,8 +20,18 @@ Run:
 Requires the dataset to carry `payment_date` + `days_to_pay` on sales_register
 (added by the generator). Needs scikit-learn:  pip install scikit-learn
 
-## Roadmap
-- Phase B: banquet-shortfall risk, F&B cost-ratio escalation (after adding
-  event_type/pax/advance_collected and daily cover counts to the data).
-- Phase C: demand/occupancy forecasting, cancellation/no-show (needs a booking-level
-  PMS feed and 24-36 months of history).
+## Phase B (built): demand_forecast
+Daily occupancy forecast. Explainable seasonal model (calendar features + linear
+trend, Ridge) trained on the `daily_occupancy` history; backtests on held-out months
+and exports a CSV (actual vs forecast + a 30-day forward forecast). A new anticipatory
+capability. Prophet / StatsForecast are the documented upgrade for probabilistic bands.
+
+Run:
+    python -m predictive.demand_forecast --workbook path/to/hotel_dataset.xlsx --out demand_forecast.csv
+
+Needs the `daily_occupancy` sheet (added by the generator) + scikit-learn.
+
+## Roadmap (remaining — all data-gated)
+- Banquet-shortfall risk, F&B cost-ratio escalation: need event_type/pax/
+  advance_collected + daily cover counts. Also very few rows -> likely rules, not models.
+- Cancellation / no-show: needs a booking-level PMS feed.
