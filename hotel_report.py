@@ -63,9 +63,12 @@ def _load(path):
     return pd.read_excel(path, sheet_name=None)
 
 
-def build(workbook: str, out: str) -> str:
-    tables = _load(workbook)
-    results = [r for r in run_checks("hotel", tables) if r.get("detected")]
+def build(workbook: str, out: str, domain: str = "hotel",
+          title: str = "Profitability Diagnostic",
+          subtitle: str = "AIAEI Hospitality Unit  -  30-room hotel  -  FY2026",
+          tables: dict | None = None) -> str:
+    tables = _load(workbook) if tables is None else tables
+    results = [r for r in run_checks(domain, tables) if r.get("detected")]
     results.sort(key=lambda r: (r.get("annual_impact_inr") or 0), reverse=True)
     total = sum((r.get("annual_impact_inr") or 0) for r in results)
 
@@ -84,10 +87,9 @@ def build(workbook: str, out: str) -> str:
         canvas.rect(0, A4[1] - 30 * mm, A4[0], 30 * mm, fill=1, stroke=0)
         canvas.setFillColor(colors.white)
         canvas.setFont("Helvetica-Bold", 16)
-        canvas.drawString(18 * mm, A4[1] - 15 * mm, "Profitability Diagnostic")
+        canvas.drawString(18 * mm, A4[1] - 15 * mm, title)
         canvas.setFont("Helvetica", 9.5)
-        canvas.drawString(18 * mm, A4[1] - 21 * mm,
-                          "AIAEI Hospitality Unit  -  30-room hotel  -  FY2026")
+        canvas.drawString(18 * mm, A4[1] - 21 * mm, subtitle)
         canvas.setFont("Helvetica", 8)
         canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 15 * mm, "Alquimie Advisors LLP")
         canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 21 * mm,
@@ -172,13 +174,20 @@ def build(workbook: str, out: str) -> str:
     # Forward look
     story.append(HRFlowable(width="100%", thickness=0.6, color=colors.HexColor("#D3DAE2")))
     story.append(Paragraph("Forward look - from detection to anticipation", h2))
-    story.append(Paragraph(
-        "Beyond the issues above (what is wrong now), a separate predictive layer "
-        "anticipates <b>collection-delay risk</b>: it learns each customer's payment "
-        "behaviour from settled invoices and scores every open Corporate/OTA invoice for "
-        "the likelihood of paying late, producing a ranked 'collect first' list with "
-        "actions. On a held-out time test it reached ~92% precision on its top-ranked "
-        "invoices. It is read-only and never alters the deterministic figures above.", body))
+    if domain == "hotel":
+        _fwd = (
+            "Beyond the issues above (what is wrong now), a separate predictive layer "
+            "anticipates <b>collection-delay risk</b>: it learns each customer's payment "
+            "behaviour from settled invoices and scores every open Corporate/OTA invoice for "
+            "the likelihood of paying late, producing a ranked 'collect first' list with "
+            "actions. On a held-out time test it reached ~92% precision on its top-ranked "
+            "invoices. It is read-only and never alters the deterministic figures above.")
+    else:
+        _fwd = (
+            "Beyond the issues above (what is wrong now), a separate, read-only predictive "
+            "layer can be added to anticipate emerging risk. It never alters the "
+            "deterministic figures above, which remain the source of truth.")
+    story.append(Paragraph(_fwd, body))
     story.append(Spacer(1, 4))
     story.append(Paragraph(
         "Note: this diagnostic runs on a synthetic 12-month digital-twin dataset; it "

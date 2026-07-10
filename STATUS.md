@@ -2,6 +2,23 @@
 
 Last updated: 2026-07-10
 
+## Latest session - unified `run` entry point
+
+New `run/__main__.py` is ONE domain-agnostic command:
+`python -m run --workbook <file-or-dir> [--out-dir runs] [--cockpit]`. It loads the
+tables (hotel = a single .xlsx; manufacturing = a CSV table directory via the
+engine's read-only loader), calls `packs.detect_domain`, then runs the matching
+pipeline - reusing detection (`run_checks`), the predictive models, the PDF
+(`hotel_report.build`) and the cockpit (`hotel_cockpit.build_cockpit`) by IMPORT,
+with domain-appropriate titles. Per-domain model map: hotel -> dso/demand/no_show;
+manufacturing -> none (recorded as a skip). Verified end to end: hotel -> 8/8 +
+3 models + PDF + cockpit; manufacturing -> 7 leaks (Rs 8,473,352), models skipped,
+PDF + cockpit with model panels 'not available'. Undetectable/garbage input ->
+clean exit 1. `hotel_report.build` and `hotel_cockpit.build_cockpit` gained optional,
+backward-compatible title/subtitle/domain/tables params; `hotel_run` is untouched
+and its tests still pass. Tests: tests/test_run.py (5) green; hotel_run + cockpit +
+parity green; broader suite 267 passed / 8 skipped. Engine and check logic untouched.
+
 ## Latest session - manufacturing pack parity
 
 The packs framework now generalises to the MANUFACTURING domain: PL1..PL7 are

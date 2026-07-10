@@ -100,7 +100,8 @@ def _unavailable(title: str, why: str = "not available in this run") -> str:
 
 # ---- panels ------------------------------------------------------------------
 
-def _header(manifest: dict) -> str:
+def _header(manifest: dict, title: str = "Profitability Cockpit",
+            unit: str = BRAND_UNIT) -> str:
     workbook = ""
     if isinstance(manifest, dict):
         workbook = Path(str(manifest.get("workbook", ""))).name
@@ -109,8 +110,8 @@ def _header(manifest: dict) -> str:
     return (
         '<header class="brand">'
         '<div class="hleft">'
-        '<div class="htitle">Profitability Cockpit</div>'
-        f'<div class="hsub">{_esc(BRAND_UNIT)}</div>'
+        f'<div class="htitle">{_esc(title)}</div>'
+        f'<div class="hsub">{_esc(unit)}</div>'
         f'{wb_line}'
         '</div>'
         '<div class="hright">'
@@ -350,7 +351,8 @@ footer{color:%(mute)s;font-size:11.5px;text-align:center;margin-top:18px;
 """ % {"navy": NAVY, "steel": STEEL, "ink": INK, "mute": MUTE}
 
 
-def build_cockpit(run_dir, out=None) -> Path:
+def build_cockpit(run_dir, out=None, title: str = "Profitability Cockpit",
+                  unit: str = BRAND_UNIT) -> Path:
     """Render a run folder into one standalone HTML file. Returns the output path.
     Never raises on missing panels; only a missing run_dir is an error."""
     run_dir = Path(run_dir)
@@ -367,7 +369,7 @@ def build_cockpit(run_dir, out=None) -> Path:
         except Exception as exc:                       # a panel must never break the page
             return _unavailable(title, f"panel error: {type(exc).__name__}")
 
-    header = safe(_header, "Header", manifest)
+    header = safe(_header, "Header", manifest, title, unit)
     kpis = safe(_kpis, "Summary", manifest, leaks)
     detection = safe(_detection_panel, "Detected leaks", leaks)
     collections = safe(
@@ -395,7 +397,7 @@ def build_cockpit(run_dir, out=None) -> Path:
     doc = (
         "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        f"<title>Profitability Cockpit - {_esc(BRAND_UNIT)}</title>"
+        f"<title>{_esc(title)} - {_esc(unit)}</title>"
         f"<style>{_CSS}</style></head><body><div class=\"wrap\">"
         + header + kpis + detection
         + '<div class="two-col">' + collections + no_show + '</div>'

@@ -44,6 +44,7 @@ dashboards/         Reconciled data feed + Zoho / Power BI specs (production bui
 common/             Shared utilities (safe IO, PII scrubbing, scope warnings)
 mappings/           Saved workbook → table mapping specs
 datasets/           Fabricated training data + generator
+run/                SINGLE entry point - auto-detects domain, runs the right pipeline
 hotel_run/          One-command hotel pipeline (detection + models + PDF + manifest.json)
 go_live/            Go-Live Kit: end-to-end self-check `python -m go_live.selfcheck`
 scripts/            Standalone dev utilities, run as `python -m scripts.<name>`:
@@ -64,5 +65,6 @@ hotel_report.py     (root) branded hotel diagnostic PDF - imported by hotel_run,
 - **`packs/`** — deterministic domain-pack detection (shared + hotel checks), validated.
 - **`predictive/dso_risk`** — Phase-2 collection-risk model (separate, read-only ML; exports a ranked CSV): `python -m predictive.dso_risk --workbook ..\Data\hotel_dataset.xlsx --out dso_priority.csv`
 - **`hotel_report.py`** — branded hotel diagnostic PDF: `python hotel_report.py --workbook ..\Data\hotel_dataset.xlsx`
+- **Single entry point:** `python -m run --workbook <file-or-dir> [--cockpit]` auto-detects the domain (hotel `.xlsx` vs manufacturing table dir) and runs the right detection + predictive + report + cockpit. `python -m hotel_run` still works (hotel-only).
 - **Go-Live:** deploy on a new client in <1h - run `python -m go_live.selfcheck`, then follow `docs/GO_LIVE.md`; sign `docs/SECURITY_DPDP.md` first.
 - Full context for a fresh reader/LLM: `PIP_Project_Context_Handoff.md`.
