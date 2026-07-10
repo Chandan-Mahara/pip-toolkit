@@ -2,6 +2,22 @@
 
 Last updated: 2026-07-10
 
+## Latest session - manufacturing pack parity
+
+The packs framework now generalises to the MANUFACTURING domain: PL1..PL7 are
+mirrored as pack checks (`packs/manufacturing/`) that read the SAME tables/columns
+the engine reads and reuse the engine's read-only `_rag`/`_compute_years`. A parity
+test (`tests/test_manufacturing_parity.py`) runs the validated
+`engine.ratio_engine._leak_detection` and `run_checks("manufacturing", tables)` on
+the same fabricated dataset and asserts value / annual_impact_inr / detected match
+for all 7 leaks - they match EXACTLY (total leakage Rs 8,473,352 both ways;
+13 parity tests green). The engine is the source of truth and was not touched.
+Registered the domain in `packs/registry.py` (+ a `detect_domain` helper) and
+extended `python -m packs --domain manufacturing` to load the manufacturing table
+layout (`--extractor-dir`/`--clean-dir` or a directory `--workbook`) and print the
+7 leaks. Full suite: 267 passed / 8 skipped in the spot-check subset; engine tests
+stay green.
+
 ## Latest session - Go-Live Kit
 
 Added a teammate-onboarding kit so the toolkit can be stood up on a new client

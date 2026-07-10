@@ -70,18 +70,38 @@ def print_validation(rows, uncovered) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PIP domain-pack leak checks")
     parser.add_argument("--domain", required=True, help="Domain name, e.g. hotel")
-    parser.add_argument("--workbook", type=Path, required=True, help="Workbook to inspect")
+    parser.add_argument("--workbook", type=Path, default=None,
+                        help="An .xlsx workbook, OR a directory of the standard CSV tables")
+    parser.add_argument("--extractor-dir", type=Path, default=None,
+                        help="Manufacturing: dir of the 6 extractor CSV tables")
+    parser.add_argument("--clean-dir", type=Path, default=None,
+                        help="Manufacturing: dir of the supplementary clean CSV tables")
     parser.add_argument("--validate", action="store_true", help="Validate against Hidden Answer Key sheet")
     parser.add_argument("--json", action="store_true", help="Print JSON instead of text report")
     args = parser.parse_args(argv)
 
-    tables = load_workbook_tables(args.workbook)
+    # Table source: an xlsx workbook (hotel/general), OR the manufacturing table
+    # layout loaded via the engine's read-only loader (a dir, or --extractor/--clean).
+    if args.extractor_dir and args.clean_dir:
+        from engine.ratio_engine import load_tables
+        tables = load_tables(args.extractor_dir, args.clean_dir)
+        source = f"{args.extractor_dir} + {args.clean_dir}"
+    elif args.workbook is not None and args.workbook.is_dir():
+        from engine.ratio_engine import load_tables
+        tables = load_tables(args.workbook, args.workbook)
+        source = str(args.workbook)
+    elif args.workbook is not None:
+        tables = load_workbook_tables(args.workbook)
+        source = str(args.workbook)
+    else:
+        parser.error("provide --workbook (xlsx or dir) or --extractor-dir + --clean-dir")
+
     results = run_checks(args.domain, tables)
 
     if args.json:
         print(json.dumps(results, indent=2, default=str))
     else:
-        print_report(args.domain, args.workbook, results)
+        print_report(args.domain, source, results)
 
     if args.validate:
         ok, rows, uncovered = validate_results(tables, results)
