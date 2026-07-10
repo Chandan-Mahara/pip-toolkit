@@ -1,15 +1,85 @@
 # PIP Toolkit Status
 
-Last updated: 2026-07-08
+Last updated: 2026-07-10
 
-## Current checkpoint
+## Latest session - hotel_cockpit (one-screen HTML view)
 
-Deliverable 1 is implemented and tested:
+New `hotel_cockpit/` renders a hotel_run output folder into ONE standalone,
+offline HTML file (inline CSS, tiny inline SVG chart, no CDN/JS frameworks):
+header + KPI strip (leakage Rs, leaks n/n, validation PASS/FAIL, models run),
+detection table with RAG chips, DSO collections panel, no-show panel, and an
+occupancy actual-vs-forecast SVG line. Every panel is independent - a missing
+CSV/section renders as 'not available in this run'; all data is HTML-escaped.
+  Run: `python -m hotel_cockpit --run-dir runs_hotel/hotel_<ts> [--out cockpit.html]`
+  Also: `python -m hotel_run --workbook <wb> --cockpit` writes cockpit.html into
+  the run folder (default off; existing behaviour/tests unchanged).
+  Tests: tests/test_hotel_cockpit.py (4) green; hotel_run (3) green; broader
+  suite unaffected (248 passed / 8 skipped in the spot-check subset).
 
-- `narrative/llm_provider.py` now auto-selects only Claude via `ANTHROPIC_API_KEY`.
-- OpenAI is never selected in `auto` mode, even when `OPENAI_API_KEY` is present.
-- Explicit OpenAI use requires both `LLM_PROVIDER=openai` and `ALLOW_OPENAI_LLM=true`.
-- Added `tests/test_llm_provider.py` for provider-resolution compliance.
+## Latest session - root tidy
+
+Moved the two loose, import-free dev scripts from the repo root into a new
+`scripts/` package (run as `python -m scripts.run_clickright` /
+`python -m scripts.scale_benchmark`); updated their usage lines, the
+test_report_generator skip-reason, and this file's reference. `hotel_report.py`
+stayed at root (it is imported by `hotel_run`). Package dirs were untouched.
+`demand_forecast.csv` added to .gitignore. README repo-layout refreshed.
+Note: the sandbox mount blocks unlink, so `git mv` could not finalise the index
+here - the files are physically relocated and show as del(root)+new(scripts/);
+commit on a normal machine records the rename.
+
+## Latest session - hotel_run edge-case hardening
+
+Proved `python -m hotel_run` degrades gracefully on genuinely messy, real-world-style
+data: useful partial output or a clean one-line error, never a stack trace. Additive;
+existing suites stay green; engine/ and check logic untouched.
+
+New:
+- `tests/messy/make_messy.py` - generates 8 messy variants from a clean workbook, each
+  injecting ONE isolable defect (has a `--slim` option that trims the row-heavy,
+  model-driving sheets for fast tests; ledger + sales_register stay full).
+- `tests/test_hotel_run_messy.py` - stress test (14 cases). Green.
+
+Two minimal defensive guards (both at the ingest/report boundary, not in any check):
+1. `_coerce_numeric_cells` - known-numeric columns that arrive as text with noise
+   ("Rs 1,200", "1,200.00", "12%") are stripped and coerced to numbers before
+   detection, so amounts are not silently fed in as zero. Idempotent on clean data.
+2. report stage now SKIPS with a clear reason when detection finds 0 findings, instead
+   of trying (and failing) to render an empty PDF.
+
+Everything else was already handled by the pipeline's gate + try/except design (missing
+sheet/column -> stage SKIP with reason; a model that raises/sys.exits -> caught as ERROR;
+the run always finishes and writes manifest.json).
+
+Variant outcomes (all run to completion + emit manifest, except the corrupt file which
+is the single intended hard-fail):
+
+| Variant | Injected defect | Outcome |
+|---|---|---|
+| V1 | missing sheets (ledger + sales only) | detection ok (2 leaks) + dso ok; demand & no_show SKIP (sheet absent); PDF ok |
+| V2 | renamed sheets (Sales / GL) | detection ok (6); dso SKIP (no sales_register); demand + no_show ok; PDF ok |
+| V3a | sales_register without `amount` | dso SKIP (missing amount); detection ok (6); demand + no_show ok; PDF ok |
+| V3b | sales_register without `payment_date` | dso SKIP (missing payment_date); rest ok |
+| V4 | wrong types (text dates, "Rs 1,200" amounts, text numerics) | detection ok (8, amounts parsed via guard - not zeroed); dso ERROR (caught, recorded); demand + no_show ok; PDF ok |
+| V5 | dirty rows (blank cells, blank rows, exact duplicates) | detection ok (8); dso ERROR (caught); demand + no_show ok; PDF ok |
+| V6 | junk structure (stray title row + unnamed column) | dso SKIP (headers shifted); detection ok (6); demand + no_show ok; PDF ok |
+| V7 | empty sheets (headers only) | all models SKIP; detection ok (0 leaks); PDF SKIP (no findings) |
+| V8 | corrupt / non-xlsx file | clean one-line error, exit 1, no traceback (HotelRunInputError) |
+
+Guards added: ingest numeric coercion (V4); report skip-on-no-findings (V7). No check
+logic or engine code changed.
+
+Verify:
+- `pytest tests/test_hotel_run_messy.py` -> 14 passed; `tests/test_hotel_run.py` -> 3 passed.
+- Broader suite unaffected: 235 passed / 1 skipped (non-hotel_run subset); packs +
+  predictive spot-check 16 passed.
+
+## Earlier this session
+
+- One-command hotel pipeline `hotel_run/` (detection + validation, 3 predictive models
+  gated on their sheets, branded PDF, manifest.json) + `tests/test_hotel_run.py`.
+- Fixed corrupt git index; predictive/no_show (Phase C) model + test; hotel detection
+  6/8 -> 8/8 (added grn_date H3 + discount columns H4 to the generator).
 
 ## Verification
 
@@ -21,7 +91,7 @@ Deliverable 1 is implemented and tested:
   `.\.venv\Scripts\python.exe -B -m pytest -q`.
   Result: 254 passed, 2 skipped, 7 failed. All 7 failures are in
   `tests/test_report_generator.py` for missing
-  `clickright_output/ratios.json`. The repo has `run_clickright.py`, but it
+  `clickright_output/ratios.json`. The repo has `scripts/run_clickright.py`, but it
   requires an external `clickright_sample_dataset.xlsx` path that is not present
   in the workspace, so I could not regenerate the fixture from tracked files.
 
