@@ -2,6 +2,22 @@
 
 Last updated: 2026-07-10
 
+## Latest session - Go-Live Kit
+
+Added a teammate-onboarding kit so the toolkit can be stood up on a new client
+in <1h without prior knowledge:
+- `go_live/selfcheck.py` - one-command doctor (`python -m go_live.selfcheck`):
+  checks the env (python + pandas/numpy/openpyxl/scikit-learn/reportlab), then in
+  a temp dir generates the synthetic dataset, runs the full pipeline + cockpit, and
+  asserts health (detection 8/8, validation PASS, all 3 models, non-empty PDF +
+  cockpit). Prints GREEN/RED and exits 0 only if healthy. No repo-root writes.
+- `docs/GO_LIVE.md` - operator runbook (setup, onboard-a-client workflow, outputs,
+  scope-warning/SKIP reading, troubleshooting table, <1h checklist).
+- `docs/SECURITY_DPDP.md` - engagement-lead sign-off checklist from CLAUDE.md rules.
+- `tests/test_selfcheck.py` (6) green - exercises the reusable `assess_run` health
+  function on slim synthetic folders (healthy=True; broken inputs=False); no full
+  pipeline in the test. `python -m go_live.selfcheck` -> GREEN, exit 0.
+
 ## Latest session - hotel_cockpit (one-screen HTML view)
 
 New `hotel_cockpit/` renders a hotel_run output folder into ONE standalone,
