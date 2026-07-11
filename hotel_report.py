@@ -11,6 +11,9 @@ Requires: reportlab, pandas, openpyxl.  Detection is deterministic (no ML).
 from __future__ import annotations
 import argparse
 import datetime as _dt
+import json
+import logging
+import re
 import pandas as pd
 
 from reportlab.lib import colors
@@ -63,10 +66,118 @@ def _load(path):
     return pd.read_excel(path, sheet_name=None)
 
 
+logger = logging.getLogger("hotel_report")
+
+# ── optional Claude narrative (prose only; numbers stay deterministic) ─────────
+
+_NARRATIVE_SYSTEM = (
+    "You are a senior management consultant writing the executive summary of a hotel "
+    "profitability diagnostic for the owner. Write ONE tight paragraph of 3 to 5 "
+    "sentences of flowing prose. CRITICAL RULES: (1) You may ONLY use numbers that "
+    "appear in the DATA block; never compute, round to new values, estimate, or invent "
+    "any figure - if a number is not in the data, do not state one. (2) Explain THIS "
+    "hotel's specific leaks, referring to findings by name and using qualitative framing "
+    "(e.g. 'the largest leak', 'materially above benchmark'). (3) No markdown, no "
+    "bullets, no headings - prose only. Board-ready and specific to this client."
+)
+
+
+def _hotel_findings(results: list[dict]) -> list[dict]:
+    """The aggregated findings JSON sent to the model - NO raw ledgers or PII, only the
+    already-detected leaks (name/metric/value/impact/benchmark/rag/evidence)."""
+    out = []
+    for r in results:
+        rag = r.get("rag") or {}
+        out.append({
+            "name": r.get("name"),
+            "metric": r.get("metric"),
+            "value": r.get("value"),
+            "annual_impact_inr": r.get("annual_impact_inr"),
+            "benchmark": (rag.get("benchmark") if isinstance(rag, dict) else None)
+                         or r.get("benchmark"),
+            "benchmark_delta": rag.get("delta") if isinstance(rag, dict) else None,
+            "rag": rag.get("flag") if isinstance(rag, dict) else rag,
+            "evidence": r.get("evidence"),
+        })
+    return out
+
+
+def _allowed_numbers(data: dict) -> set:
+    """Every numeric string traceable to the findings JSON, in formats the model might
+    emit (mirrors narrative.report_generator's whitelist logic)."""
+    allowed: set = set()
+
+    def add(v):
+        if v is None or isinstance(v, bool):
+            return
+        if isinstance(v, (int, float)):
+            f = float(v)
+            variants = {f"{abs(f):.0f}", f"{abs(f):.1f}", f"{abs(f):.2f}",
+                        f"{abs(f):,.0f}", f"{abs(f):,.1f}", f"{abs(f):,.2f}"}
+            if abs(f) >= 1e7:
+                variants |= {f"{abs(f)/1e7:.0f}", f"{abs(f)/1e7:.1f}", f"{abs(f)/1e7:.2f}"}
+            if abs(f) >= 1e5:
+                variants |= {f"{abs(f)/1e5:.0f}", f"{abs(f)/1e5:.1f}", f"{abs(f)/1e5:.2f}"}
+            allowed.update(x.replace(",", "") for x in variants)
+            allowed.update(variants)
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, val in o.items():
+                walk(k); walk(val)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, (int, float)):
+            add(o)
+        elif isinstance(o, str):
+            for m in re.findall(r"\d[\d,]*\.?\d*", o):
+                allowed.add(m); allowed.add(m.replace(",", ""))
+
+    walk(data)
+    allowed.update(str(n) for n in range(0, 13))
+    allowed.update(str(y) for y in range(2020, 2031))
+    return allowed
+
+
+def _llm_exec_summary(results: list[dict], total: float):
+    """Claude-written executive summary (prose only, number-guarded). Returns None on
+    no API key / provider error / guard failure - the caller then uses the deterministic
+    template. Only the aggregated findings JSON is sent; the API key comes from an env
+    var (handled inside llm_provider), never from code."""
+    if not results:
+        return None
+    try:
+        from narrative import llm_provider
+        from narrative.report_generator import guard_numbers
+    except Exception:
+        return None
+    data = {"unit": "AIAEI Hospitality Unit", "period": "FY2026", "currency": "INR",
+            "total_annual_impact_inr": total, "findings": _hotel_findings(results)}
+    user = ("DATA (the ONLY numbers you may cite):\n"
+            + json.dumps(data, default=str)
+            + "\n\nWrite the executive summary now: 3 to 5 sentences, prose only.")
+    try:
+        out = llm_provider.generate(_NARRATIVE_SYSTEM, user)
+    except Exception as exc:                       # never let the LLM break the report
+        logger.warning("hotel narrative LLM call failed (%s); using template",
+                       type(exc).__name__)
+        return None
+    if not out or not out.strip():
+        return None
+    ok, offenders = guard_numbers(out, _allowed_numbers(data))
+    if not ok:
+        logger.warning("hotel narrative rejected by number-guard (%s); using template",
+                       offenders[:5])
+        return None
+    return out.strip()
+
+
 def build(workbook: str, out: str, domain: str = "hotel",
           title: str = "Profitability Diagnostic",
           subtitle: str = "AIAEI Hospitality Unit  -  30-room hotel  -  FY2026",
-          tables: dict | None = None, benchmarks=None) -> str:
+          tables: dict | None = None, benchmarks=None,
+          llm_narrative: bool = True) -> str:
     tables = _load(workbook) if tables is None else tables
     results = [r for r in run_checks(domain, tables, benchmarks) if r.get("detected")]
     results.sort(key=lambda r: (r.get("annual_impact_inr") or 0), reverse=True)
@@ -106,14 +217,22 @@ def build(workbook: str, out: str, domain: str = "hotel",
                             leftMargin=18 * mm, rightMargin=18 * mm)
     story = []
 
-    # Executive summary band
-    story.append(Paragraph("Executive summary", h2))
-    story.append(Paragraph(
+    # Executive summary band. Deterministic template by default; optionally upgraded
+    # to a Claude-written narrative (prose only - numbers stay deterministic and are
+    # number-guarded). No API key -> template fallback -> byte-identical output.
+    template_summary = (
         f"A deterministic review of twelve months of transaction data identified "
         f"<b>{len(results)} profitability leaks</b> with a combined quantified impact / "
         f"exposure of <b>{_rupees(total)}</b> per year. The largest levers are "
         f"structural (F&amp;B cost and receivables ageing); the remainder are "
-        f"correctable control gaps. Each figure below traces to the source ledger.", body))
+        f"correctable control gaps. Each figure below traces to the source ledger.")
+    narrative = _llm_exec_summary(results, total) if llm_narrative else None
+    story.append(Paragraph("Executive summary", h2))
+    story.append(Paragraph(_esc(narrative) if narrative else template_summary, body))
+    if narrative:
+        story.append(Paragraph(
+            "AI-assisted narrative (Claude). Every figure in this report is deterministic "
+            "and traceable to the source ledgers.", small))
     story.append(Spacer(1, 4))
 
     tot = Table([[Paragraph("Identified annual impact / exposure", cellW),

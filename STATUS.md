@@ -2,6 +2,50 @@
 
 Last updated: 2026-07-10
 
+## Latest session - optional Claude narrative in the hotel PDF
+
+Wired an OPTIONAL Claude-generated executive-summary narrative into `hotel_report.py`.
+Reuses the existing provider `narrative.llm_provider.generate(system, user)` (Claude
+only, `claude-sonnet-4-6`, key from `ANTHROPIC_API_KEY` env var; already returns None
+with no key and catches all provider errors) and the existing number-guard
+`narrative.report_generator.guard_numbers`. Claude writes PROSE ONLY (3-5 sentences);
+the input is the aggregated findings JSON (name, metric, value, annual_impact_inr,
+rag, benchmark delta, evidence) - never raw ledgers or PII. Its output is
+number-guarded against the findings' numbers; any untraceable figure -> rejected ->
+deterministic template. No key / provider error / guard failure / `llm_narrative=False`
+all fall back to today's templated exec-summary, so the no-key PDF is byte-identical
+(the fallback story is unchanged; the 'AI-assisted' note appears only on the LLM path).
+
+Verified (no real key in this env, so via a mocked provider): a guard-valid narrative
+is inserted with an 'AI-assisted (Claude)' note and the deterministic findings table
+intact; a fabricated 'Rs 9,99,99,999' is rejected by the guard and the template is
+used. Every rupee/RAG figure still comes from packs.run_checks. Locked contracts
+byte-identical: synthetic 8/8 = Rs 3,132,402, manufacturing 7 = Rs 8,473,352; existing
+hotel_report/hotel_run tests pass WITHOUT a key. tests/test_hotel_narrative.py (6)
+green; full suite green. engine/ untouched; no new LLM dependency.
+
+## Latest session - readiness report (predictive data-readiness)
+
+New `readiness/` (`python -m readiness --workbook <file> [--out readiness.json]`):
+a deterministic, read-only report of what the predictive layer needs. Pandas only -
+no ML, no LLM, no business numbers; it inspects presence/shape (sheet + column names,
+row counts) only. Requirements are copied verbatim from each model's own gate:
+dso_risk (sales_register: payment_date, days_to_pay, channel, customer_id, amount,
+invoice_date, invoice_no; >=30 settled), demand_forecast (daily_occupancy: date,
+occupancy_pct; >=120 rows), no_show (bookings: 9 cols incl status; >=30 non-walk-in).
+Loads via the ingestion front-end (normalize_workbook) exactly like `run`, and reads
+packs.run_checks results for which detection checks fired vs skipped (never recomputes
+a number). Emits JSON + a one-page summary: 'Detection: live today (N findings).
+Prediction: X/3 models can run now; to unlock the rest, capture: ...'. Client-safe:
+only column names + counts, no PII/raw values.
+
+Synthetic hotel -> 3/3 models ready (detection 8). Messy book -> 0/3, each blocked
+with exact missing + a plain-English to_enable (dso: start recording payment dates;
+demand: capture DAILY occupancy >=120 rows, has 12; no_show: add a bookings sheet with
+a status column). Additive only; no existing file touched; synthetic 8/8 = Rs
+3,132,402 and manufacturing 7 = Rs 8,473,352 byte-identical. tests/test_readiness.py
+(5) green; full suite green.
+
 ## Latest session - per-client benchmark override (H5)
 
 Added an opt-in, per-engagement benchmark overlay so a real client can run H5 at its
