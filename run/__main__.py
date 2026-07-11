@@ -157,6 +157,23 @@ def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
     Raises HotelRunInputError only for a bad input or an undetectable domain."""
     tables = _load_tables(workbook)                       # hard-fail point
     domain = detect_domain(tables)
+
+    # If the raw sheets do not map to a known domain (a real, messy workbook), run
+    # them through the ingestion front-end and re-detect. This branch is NEVER taken
+    # for already-canonical synthetic data (hotel .xlsx / manufacturing dir), so it
+    # is a strict no-op there.
+    ingest_report = None
+    p = Path(workbook)
+    if domain not in DOMAIN_BRAND and p.is_file() and p.suffix.lower() in (".xlsx", ".xlsm"):
+        try:
+            from ingest.__main__ import normalize_workbook_with_report, read_raw
+            norm, ingest_report = normalize_workbook_with_report(read_raw(str(p)))
+            d2 = detect_domain(norm)
+            if d2 in DOMAIN_BRAND:
+                tables, domain = norm, d2
+        except Exception as exc:                          # ingestion must never crash the run
+            ingest_report = [f"[error] ingestion failed: {type(exc).__name__}: {exc}"]
+
     if domain not in DOMAIN_BRAND:
         raise HotelRunInputError(
             "could not detect domain (no hotel or manufacturing tables found)")
@@ -165,9 +182,18 @@ def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
     started = datetime.now()
     pdf_title, pdf_sub, cp_title, cp_unit = DOMAIN_BRAND[domain]
 
+    stages = []
+    if ingest_report is not None:
+        (run_dir / "ingest_report.txt").write_text("\n".join(ingest_report),
+                                                    encoding="utf-8")
+        mapped = sum(1 for line in ingest_report if line.startswith("[ok]"))
+        stages.append({"stage": "ingestion", "status": "ok",
+                       "reason": f"normalised messy workbook: {mapped} sheet(s) mapped",
+                       "outputs": ["ingest_report.txt"]})
+
     detection = _stage_detection(domain, tables, run_dir)
     num_detected = detection.get("detail", {}).get("detected")
-    stages = [detection]
+    stages.append(detection)
 
     sheets_lc = _lc(tables)
     models = DOMAIN_MODELS[domain]

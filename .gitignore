@@ -70,3 +70,11 @@ narrative/output/
 mappings/auto_*.yaml
 
 dso_priority.csv
+no_show_priority.csv
+demand_forecast.csv
+
+# hotel_run pipeline output folders
+runs_hotel/
+
+# Acceptance fixture (fabricated messy hotel workbook - a TEST asset, not client data)
+!tests/fixtures/messy_hotel_books.xlsx

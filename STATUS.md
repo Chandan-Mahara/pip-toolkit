@@ -2,6 +2,53 @@
 
 Last updated: 2026-07-10
 
+## Latest session - messy-workbook ingestion front-end
+
+New `ingest/` (`normalize_workbook`) reads a real, independently-structured messy
+hotel workbook (Hotel Blue Orchid, `tests/fixtures/messy_hotel_books.xlsx`) and turns
+it into the canonical tables the packs expect: per-sheet header-row detection (skips
+title/subtitle/blank rows and re-pasted headers), fuzzy sheet-name mapping, alias
+column mapping (Amont typo -> amount, Voucher No -> voucher_number, Bank Acct No ->
+bank_account, Guest / Party Name -> party_name, Days Outstanding -> days_outstanding,
+Ledger Acct -> account, ...), and type coercion (Rs/rupee/comma text -> numbers,
+four+ date formats -> datetime). It is wired into `run` ONLY when the raw sheet names
+don't map to a known domain, so it is a strict no-op on the synthetic pipeline (all
+existing tests stay green). `python -m run --workbook messy_hotel_books.xlsx --cockpit`
+now detects domain=hotel and finds real anomalies (was: 'could not detect domain', 0
+checks), producing a report + cockpit with no crash.
+
+### Honest anomaly scorecard (6 planted; 0 -> 2 caught, the ingestion win)
+
+| # | Planted anomaly | Status | Detail |
+|---|---|---|---|
+| 1 | Duplicate vendor payments (3 exact dup rows) | CAUGHT | S1 Duplicate Invoice - the dup rows share voucher nos (PV501/PV519/PV639); flagged, ~Rs 19,000 |
+| 2 | Near-identical vendor names (Shree/Shri Balaji) | GAP | Different bank accounts + GSTINs, so S2 (shared-bank dedup) cannot see it; needs a fuzzy-NAME vendor-dedup check |
+| 3 | Zenith chronic late payer (90+ days) | CAUGHT (aggregate) | S4 Receivables DSO = 141.9 days, ~Rs 984k trapped, RED; catches the excess. Per-customer attribution to Zenith would need a new check |
+| 4 | F&B cost spike Dec-Jan | GAP | H1 keys on ledger account codes 5001/4002-3; this GL has no codes and names are 'Purchases - F&B'. Needs a Purchases-category-vs-Sales-F&B ratio check |
+| 5 | Suresh Pillai ghost attendance / full pay | GAP | S3 needs separate employees + attendance tables; this is one combined 'Payroll Summary' sheet. Needs a payroll-attendance check reading the combined sheet |
+| 6 | 2-3 outsized discounts (45-65%) | GAP | Discount is an absolute-Rs column with no discount_pct / approval cap; H4 needs a pct + cap. Needs a discount-vs-room-charge ratio check (the opt-in H4 cap could fire if ingestion derived discount_pct) |
+
+Ingestion itself is complete and correct for all 7 sheets (real columns, numeric
+amounts, parsed dates); the 4 gaps are genuine CHECK-side work, not ingestion or
+coverage fakery. Going from 0 anomalies to 2 with correct ingestion is the win.
+tests/test_messy_ingest.py (5) green; full suite 279 passed / 8 skipped in the
+spot-check subset; synthetic hotel 8/8 and manufacturing parity unaffected.
+
+## Latest session - FA-tunable benchmarks (config)
+
+Hotel + shared detection benchmarks/thresholds are now externalised to
+`config/benchmarks.yaml` (FA-owned) via a `packs/config.py` loader. Each entry
+carries value/unit/RAG/status/source. `load_benchmarks()` overlays the file on
+baked-in defaults; a missing file, missing key, malformed YAML, or non-numeric
+value falls back to the default and never crashes. The hotel + shared checks now
+read F&B benchmark/detect/RAG bands, GST rate, banquet tolerance, DSO
+benchmark/bands/detect, cost-of-capital and the attendance threshold from config
+(defaults = the exact prior constants). Verified identical-by-default: hotel still
+8/8, total Rs 3,132,402, every leak value/impact/RAG unchanged; overrides flip
+detection/RAG as expected. The MANUFACTURING pack and engine are UNTOUCHED - the
+parity test still passes exactly. tests/test_benchmarks_config.py (7) green; full
+suite 274 passed / 8 skipped in the spot-check subset.
+
 ## Latest session - unified `run` entry point
 
 New `run/__main__.py` is ONE domain-agnostic command:
