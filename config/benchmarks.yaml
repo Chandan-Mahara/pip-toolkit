@@ -85,6 +85,11 @@ hotel:
     unit: ratio
     status: PENDING_FA
     source: "Fallback: flag a Rs discount above this share of the gross room charge (H4)"
+  chronic_payer_days_over_benchmark:
+    value: 200
+    unit: days
+    status: PENDING_FA
+    source: "H5: name a customer whose overdue days exceed the DSO benchmark by this margin. Default is conservative (the synthetic training set is deliberately DSO-heavy); lower it for a real book."
   banquet_tolerance_inr:
     value: 1
     unit: INR

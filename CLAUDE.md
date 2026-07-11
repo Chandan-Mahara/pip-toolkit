@@ -201,3 +201,17 @@ not yet fully read. Do not build these components until the source documents are
 - **True Economic View normalisation logic (4 adjustments)** → `Profitability_Acceleration_Program.pptx`
 - **Diagnostic questionnaire 30-question content** → `AI_for_Small_Business_Manual.docx`
 - **Industry benchmark database values** → PILIE documents + Paints/IT/L&T/Reliance research
+
+---
+
+## 10. Current status addendum (latest session)
+
+Additions since the sections above were written (all additive; the ratio engine is untouched):
+
+- **`packs/`** — deterministic domain-pack detection (shared universal checks + hotel checks), validated against the hotel answer key.
+- **`predictive/dso_risk`** — the sanctioned Phase-2 layer: a validated collection-delay (DSO) model. Separate, READ-ONLY, may use scikit-learn (the only place ML is allowed); exports a ranked CSV; never feeds the deterministic numbers.
+- **`hotel_report.py`** — branded hotel diagnostic PDF (deterministic detection output only).
+- **Hotel dataset generator** (`Desktop\Data\hotel.py`) — added `payment_date`/`days_to_pay` labels for the predictive model; all planted issues unchanged.
+- **LLM provider** — `narrative/llm_provider.py` is now Claude-first, OpenAI opt-in only. This file (`CLAUDE.md`) is authoritative over `AGENTS.md`.
+
+For the full current picture and next steps, see `PIP_Project_Context_Handoff.md`.

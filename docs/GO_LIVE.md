@@ -135,6 +135,15 @@ skipped panels (e.g. "share a bookings export to enable no-show scoring").
 
 ---
 
+## 4b. Tuning detection benchmarks (FA-owned)
+
+To change a hotel or shared benchmark/threshold (e.g. the F&B cost benchmark, the
+DSO target/RAG bands, the discount approval cap), **edit `config/benchmarks.yaml`
+- no code change is needed.** Each entry has a `value:` plus a `status:`
+(FA_VALIDATED / PENDING_FA) and a `source:` note. A missing/edited file falls back
+to the built-in defaults, so a typo can never crash a run. The manufacturing pack
+is not configured here (it stays byte-parity with the validated engine).
+
 ## 5. Under-1-hour deployment checklist
 
 - [ ] Python 3.12/3.13 available (`python --version`).

@@ -7,6 +7,7 @@ from __future__ import annotations
 import pandas as pd
 
 from packs.base import Check, normalize_tables
+from packs.config import benchmarks_override
 from packs.hotel import hotel_checks
 from packs.manufacturing import manufacturing_checks
 from packs.shared import shared_checks
@@ -24,13 +25,17 @@ def checks_for(domain: str) -> list[Check]:
     raise ValueError(f"Unknown domain {domain!r}. Available domains: shared, hotel, manufacturing")
 
 
-def run_checks(domain: str, tables: dict[str, pd.DataFrame]) -> list[dict]:
+def run_checks(domain: str, tables: dict[str, pd.DataFrame],
+               benchmarks=None) -> list[dict]:
+    """Run the domain's checks. `benchmarks` (optional path or dict) overlays per-client
+    benchmark overrides on top of the defaults for THIS call only; None = global default."""
     normalized = normalize_tables(tables)
     results = []
-    for check in checks_for(domain):
-        result = check.run(normalized)
-        if result is not None:
-            results.append(result.to_dict())
+    with benchmarks_override(benchmarks):
+        for check in checks_for(domain):
+            result = check.run(normalized)
+            if result is not None:
+                results.append(result.to_dict())
     return results
 
 

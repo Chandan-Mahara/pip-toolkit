@@ -76,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="Manufacturing: dir of the 6 extractor CSV tables")
     parser.add_argument("--clean-dir", type=Path, default=None,
                         help="Manufacturing: dir of the supplementary clean CSV tables")
+    parser.add_argument("--benchmarks", type=Path, default=None,
+                        help="Optional per-client benchmarks YAML overlaid on the defaults")
     parser.add_argument("--validate", action="store_true", help="Validate against Hidden Answer Key sheet")
     parser.add_argument("--json", action="store_true", help="Print JSON instead of text report")
     args = parser.parse_args(argv)
@@ -96,7 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         parser.error("provide --workbook (xlsx or dir) or --extractor-dir + --clean-dir")
 
-    results = run_checks(args.domain, tables)
+    results = run_checks(args.domain, tables,
+                         str(args.benchmarks) if args.benchmarks else None)
 
     if args.json:
         print(json.dumps(results, indent=2, default=str))

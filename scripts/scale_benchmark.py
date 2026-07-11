@@ -8,7 +8,7 @@ correctness test.
 
 Usage:
     pip install psutil        # one-time, for the memory numbers
-    python scale_benchmark.py "D:\\Data\\big_manufacturing_test.xlsx"
+    python -m scripts.scale_benchmark "D:\\Data\\big_manufacturing_test.xlsx"
 
 What it does:
     stage 0  open workbook read-only, list sheet dimensions        (cheap)
@@ -42,7 +42,7 @@ def _fmt(sec: float) -> str:
 
 def main() -> None:
     if len(sys.argv) < 2:
-        print("usage: python scale_benchmark.py <workbook.xlsx>")
+        print("usage: python -m scripts.scale_benchmark <workbook.xlsx>")
         sys.exit(1)
     wb = Path(sys.argv[1])
     if not wb.exists():

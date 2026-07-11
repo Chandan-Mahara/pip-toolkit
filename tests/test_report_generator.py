@@ -22,7 +22,22 @@ ROOT = Path(__file__).resolve().parent.parent
 FAB = ROOT / "engine_output" / "ratios.json"
 CR = ROOT / "clickright_output" / "ratios.json"
 
-DATASETS = [pytest.param(FAB, id="fabricated"), pytest.param(CR, id="clickright")]
+# The clickright fixture is derived from an external client workbook
+# (clickright_sample_dataset.xlsx) that is intentionally NOT tracked in the repo.
+# Run the clickright cases only when that fixture has been regenerated locally;
+# otherwise skip cleanly instead of failing in a fresh checkout.
+DATASETS = [
+    pytest.param(FAB, id="fabricated"),
+    pytest.param(
+        CR,
+        id="clickright",
+        marks=pytest.mark.skipif(
+            not CR.exists(),
+            reason="clickright_output/ratios.json not present "
+            "(regenerate via python -m scripts.run_clickright with the external clickright dataset)",
+        ),
+    ),
+]
 
 
 def _raw(path):

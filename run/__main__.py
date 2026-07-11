@@ -93,9 +93,10 @@ def _load_tables(workbook: str) -> dict:
 
 # ── stages (domain-aware glue over imported logic) ────────────────────────────
 
-def _stage_detection(domain: str, tables: dict, run_dir: Path) -> dict:
+def _stage_detection(domain: str, tables: dict, run_dir: Path,
+                     benchmarks=None) -> dict:
     try:
-        results = run_checks(domain, tables)
+        results = run_checks(domain, tables, benchmarks)
     except Exception as exc:
         return {"stage": "detection", "status": "error",
                 "reason": f"{type(exc).__name__}: {exc}", "outputs": []}
@@ -132,7 +133,7 @@ def _stage_detection(domain: str, tables: dict, run_dir: Path) -> dict:
 
 
 def _stage_report(domain: str, workbook: str, tables: dict, run_dir: Path,
-                  title: str, subtitle: str, num_detected) -> dict:
+                  title: str, subtitle: str, num_detected, benchmarks=None) -> dict:
     pdf_path = run_dir / "diagnostic.pdf"
     if num_detected == 0:
         return {"stage": "report_pdf", "status": "skipped",
@@ -140,7 +141,8 @@ def _stage_report(domain: str, workbook: str, tables: dict, run_dir: Path,
                 "outputs": []}
     try:
         build_report(str(workbook), str(pdf_path), domain=domain,
-                     title=title, subtitle=subtitle, tables=tables)
+                     title=title, subtitle=subtitle, tables=tables,
+                     benchmarks=benchmarks)
     except Exception as exc:
         return {"stage": "report_pdf", "status": "error",
                 "reason": f"{type(exc).__name__}: {exc}", "outputs": []}
@@ -152,7 +154,8 @@ def _stage_report(domain: str, workbook: str, tables: dict, run_dir: Path,
 
 # ── orchestration ─────────────────────────────────────────────────────────────
 
-def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
+def run(workbook: str, out_dir: str = "runs", cockpit: bool = False,
+        benchmarks=None) -> dict:
     """Detect the domain and run the right pipeline. Returns the manifest dict.
     Raises HotelRunInputError only for a bad input or an undetectable domain."""
     tables = _load_tables(workbook)                       # hard-fail point
@@ -191,7 +194,7 @@ def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
                        "reason": f"normalised messy workbook: {mapped} sheet(s) mapped",
                        "outputs": ["ingest_report.txt"]})
 
-    detection = _stage_detection(domain, tables, run_dir)
+    detection = _stage_detection(domain, tables, run_dir, benchmarks)
     num_detected = detection.get("detail", {}).get("detected")
     stages.append(detection)
 
@@ -207,7 +210,7 @@ def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
                                  f"'{domain}'", "outputs": []})
 
     stages.append(_stage_report(domain, workbook, tables, run_dir,
-                                pdf_title, pdf_sub, num_detected))
+                                pdf_title, pdf_sub, num_detected, benchmarks))
 
     if cockpit:
         try:
@@ -229,6 +232,7 @@ def run(workbook: str, out_dir: str = "runs", cockpit: bool = False) -> dict:
     manifest = {
         "domain": domain,
         "workbook": str(workbook),
+        "benchmarks": str(benchmarks) if benchmarks else None,
         "run_dir": str(run_dir),
         "started_at": started.isoformat(timespec="seconds"),
         "finished_at": datetime.now().isoformat(timespec="seconds"),
@@ -284,9 +288,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", default="runs", help="Root folder for run dirs (default: runs)")
     ap.add_argument("--cockpit", action="store_true",
                     help="Also render a one-screen cockpit.html into the run folder")
+    ap.add_argument("--benchmarks", default=None,
+                    help="Optional per-client benchmarks YAML overlaid on the defaults")
     args = ap.parse_args(argv)
     try:
-        manifest = run(args.workbook, args.out_dir, cockpit=args.cockpit)
+        manifest = run(args.workbook, args.out_dir, cockpit=args.cockpit,
+                       benchmarks=args.benchmarks)
     except HotelRunInputError as exc:
         print(f"ERROR: {exc}")
         return 1

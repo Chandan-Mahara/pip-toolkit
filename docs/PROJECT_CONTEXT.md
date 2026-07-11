@@ -4,6 +4,12 @@
 > Describes what the project is, what has been built, how it works, key decisions,
 > known issues, and what remains. Pairs with `CLAUDE.md` (the spec/plan); this file
 > captures **current state and rationale**.
+
+> **LATEST STATUS (newer than the body below):** added a deterministic `packs/`
+> detection framework (shared + hotel checks, validated), a Phase-2
+> `predictive/dso_risk` collection-risk model (separate/read-only, exports a ranked
+> CSV), a branded `hotel_report.py` PDF, and `payment_date` labels in the hotel
+> generator. LLM provider is now Claude-first. See `PIP_Project_Context_Handoff.md`.
 > Last updated: 2026-06-25.
 
 ---

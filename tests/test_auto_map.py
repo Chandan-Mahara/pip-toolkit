@@ -491,7 +491,14 @@ class TestOrchestratorAutoMap:
         assert Path(r.report_path).exists()
         auto_yaml = ROOT / "mappings" / f"auto_{workbook_with_notes.stem}.yaml"
         assert auto_yaml.exists()
-        auto_yaml.unlink()
+        # Best-effort cleanup: the mapping was created (asserted above), which is
+        # what this test verifies. Removing the throw-away artifact must not fail
+        # the test if the filesystem forbids unlink (read-only/locked mounts);
+        # auto_*.yaml is gitignored, so a lingering file cannot pollute the repo.
+        try:
+            auto_yaml.unlink()
+        except OSError:
+            pass
 
     def test_missing_revenue_stops_gracefully(self, tmp_path):
         from orchestrator import DiagnosticOrchestrator, CaseContext, Status

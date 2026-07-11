@@ -31,7 +31,20 @@ Run:
 
 Needs the `daily_occupancy` sheet (added by the generator) + scikit-learn.
 
+## Phase C (built): no_show
+Booking cancellation / no-show risk. A fully-labelled logistic classifier trained on
+historical `bookings` (label: status != Checked-in). Uses only booking-time features
+(channel, lead time, deposit, room nights, arrival month/day) so there is no
+post-arrival leakage; walk-ins are excluded (they always check in). Time-based 80/20
+validation reports Precision@top-20% vs the base rate, then refits on all history to
+score every booking into HIGH / MEDIUM / LOW deposit-action tiers and exports a ranked
+CSV. Lets the hotel require deposits on risky bookings and overbook safely.
+
+Run:
+    python -m predictive.no_show --workbook path/to/hotel_dataset.xlsx --out no_show_priority.csv
+
+Needs the `bookings` sheet (added by the generator) + scikit-learn.
+
 ## Roadmap (remaining — all data-gated)
 - Banquet-shortfall risk, F&B cost-ratio escalation: need event_type/pax/
   advance_collected + daily cover counts. Also very few rows -> likely rules, not models.
-- Cancellation / no-show: needs a booking-level PMS feed.

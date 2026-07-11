@@ -6,7 +6,7 @@ run_clickright.py — End-to-end runner for ClickRight Excel workbook.
 3. Runs the dashboard feed builder → clickright_output/feed/ (13 CSVs)
 
 Usage:
-    python run_clickright.py --xlsx path/to/clickright_sample_dataset.xlsx
+    python -m scripts.run_clickright --xlsx path/to/clickright_sample_dataset.xlsx
 """
 
 import argparse

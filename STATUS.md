@@ -2,6 +2,56 @@
 
 Last updated: 2026-07-10
 
+## Latest session - per-client benchmark override (H5)
+
+Added an opt-in, per-engagement benchmark overlay so a real client can run H5 at its
+own margin without touching the shipped global default (which stays conservative to
+keep the synthetic hotel at 8/8). `packs.config.benchmarks_override(source)` is a
+scoped context manager that overlays a client YAML (or dict) on the baked-in defaults
+for one run only, then restores - so an override never leaks between runs.
+`run_checks(domain, tables, benchmarks=None)` threads it; `hotel_report.build`, the
+`run` CLI (`--benchmarks`), and the `packs` CLI (`--benchmarks`) all pass it through.
+None = today's global behaviour; malformed/missing client file -> defaults, no crash.
+
+Sample overlay `config/clients/blue_orchid.yaml` sets
+`hotel.chronic_payer_days_over_benchmark: 30` (-> 121-day threshold). Demo:
+  python -m run --workbook tests/fixtures/messy_hotel_books.xlsx \
+                --benchmarks config/clients/blue_orchid.yaml --cockpit
+-> messy findings go 6 -> 7; H5 names 'Zenith Corporate Travels: Rs 190,883 @ 152d',
+impact Rs 20,997, RED, appearing in leaks.json, cockpit.html AND the PDF.
+
+No-override runs byte-identical: synthetic hotel 8/8 = Rs 3,132,402, manufacturing
+7 = Rs 8,473,352, global default and config/benchmarks.yaml unchanged.
+tests/test_client_override.py (6) green; full suite green.
+
+## Latest session - H5 chronic-late-payer (per-customer attribution)
+
+Added `ChronicLatePayerCheck` (H5) to the HOTEL pack only (never shared), so it can
+never run on manufacturing - the 7-leak parity contract is safe by construction, not
+by threshold tuning. H5 attributes S4's aggregate DSO: it names the individual
+chronically-overdue customers (ar_aging: resolves both `days_overdue` and
+`days_outstanding` + name variants + amount; sales_register avg days-to-pay fallback;
+SCOPE_WARNING + skip otherwise). Per customer it computes mean overdue days and
+trapped rupees, flags those over (DSO benchmark + margin) with a material balance,
+ranks by rupees, and returns ONE LeakResult naming the top offenders; impact =
+cost-of-capital (0.11, same as S4) on the trapped balances. Returns None when zero
+flagged - that is what preserves the synthetic 8/8.
+
+Step 0 (measured before coding): synthetic hotel ar_aging max days_overdue = 312
+(worst per-customer mean 243, TCS); messy Zenith days_outstanding mean 152 / max 164.
+**No gap** - the synthetic training set is deliberately more DSO-extreme than this
+real book, so any threshold low enough to flag Zenith would also flag synthetic
+customers. Per the hard rule, the shipped default is conservative:
+`hotel.chronic_payer_days_over_benchmark = 200` (threshold = 91 + 200 = 291d), which
+flags ZERO synthetic customers (H5 -> None -> hotel stays 8/8). On the messy book an
+FA-realistic margin of 30 (threshold 121d) names Zenith:
+  'Zenith Corporate Travels: Rs 190,883 @ 152d', impact Rs 20,997, RED.
+
+Locked outputs confirmed byte-identical: synthetic hotel 8/8 = Rs 3,132,402 (H5
+absent), manufacturing parity 7 leaks = Rs 8,473,352, test_run manufacturing
+detected == 7. New config key added to config/benchmarks.yaml (FA-owned).
+tests/test_chronic_payer.py (8) green; full suite green.
+
 ## Latest session - closing the messy-workbook check gaps (2 -> 6)
 
 Generalised the detection checks with STRICT FALLBACKS that activate ONLY when the

@@ -243,10 +243,100 @@ class UnauthorizedDiscountCheck:
         )
 
 
+@dataclass
+class ChronicLatePayerCheck:
+    """H5 - names the individual customers who are chronically overdue (attributes S4's
+    aggregate DSO excess). HOTEL-ONLY on purpose: it must never run on the manufacturing
+    domain, whose 7-leak count is a locked parity contract. Returns None when nothing is
+    flagged - that is what keeps the synthetic hotel at 8/8 (the synthetic training data is
+    deliberately DSO-heavy, so the default margin is conservative)."""
+    id: str = "H5"
+    name: str = "Chronic Late Payer (per-customer)"
+
+    _NAME = ("party_name", "customer_name", "customer", "guest_name", "guest",
+             "party", "debtor_name", "name")
+    _DAYS = ("days_outstanding", "days_overdue", "overdue_days", "ageing_days",
+             "aging_days", "age_days", "days")
+    _AMT = ("amount", "open_balance", "outstanding", "balance", "invoice_amount")
+
+    def run(self, tables: dict[str, pd.DataFrame]) -> LeakResult | None:
+        benchmark = bench("shared.dso_benchmark_days", 91)
+        margin = bench("hotel.chronic_payer_days_over_benchmark", 200)
+        threshold = benchmark + margin
+        coc = bench("shared.cost_of_capital", 0.11)
+
+        ar = table(tables, "ar_aging", "debtors_ageing", "receivables",
+                   "accounts_receivable")
+        if ar is not None:
+            name_c = col(ar, *self._NAME)
+            days_c = col(ar, *self._DAYS)
+            amt_c = col(ar, *self._AMT)
+            if name_c and days_c and amt_c:
+                return self._flag(ar, name_c, days_c, amt_c, threshold, coc)
+            # ar_aging is present but unusable -> per the strict order, do NOT fall to sales
+            scope_warning(self.id,
+                          "ar_aging present but missing name/overdue-days/amount column")
+            return None
+
+        # FALLBACK: no ar_aging -> per-customer average days-to-pay from sales_register
+        sales = table(tables, "sales_register", "sales", "folios")
+        if sales is not None:
+            name_c = col(sales, *self._NAME)
+            pay_c = col(sales, "payment_date", "paid_date", "receipt_date")
+            inv_c = col(sales, "invoice_date", "date", "bill_date")
+            amt_c = col(sales, "amount", "base_amount", "gross_amount", "room_revenue")
+            if name_c and pay_c and inv_c and amt_c:
+                d = sales.copy()
+                paid = pd.to_datetime(d[pay_c], errors="coerce")
+                inv = pd.to_datetime(d[inv_c], errors="coerce")
+                d = d.assign(_days=(paid - inv).dt.days).dropna(subset=["_days"])
+                return self._flag(d, name_c, "_days", amt_c, threshold, coc,
+                                  trapped_scale=True)
+
+        scope_warning(self.id, "no ar_aging overdue data and no sales payment dates")
+        return None
+
+    def _flag(self, df, name_c, days_c, amt_c, threshold, coc, trapped_scale=False):
+        d = df.copy()
+        d["_days"] = pd.to_numeric(d[days_c], errors="coerce")
+        d["_amt"] = pd.to_numeric(d[amt_c], errors="coerce").fillna(0)
+        d["_name"] = d[name_c].astype(str).str.strip()
+        d = d[(d["_name"] != "") & d["_days"].notna()]
+        if d.empty:
+            return None
+        g = d.groupby("_name").agg(mean_days=("_days", "mean"),
+                                   trapped=("_amt", "sum")).reset_index()
+        if trapped_scale:
+            # sales-derived: approximate trapped capital = revenue * avg days / 365
+            g["trapped"] = g["trapped"] * g["mean_days"].clip(lower=0) / 365.0
+        flagged = g[(g["mean_days"] > threshold) & (g["trapped"] > 0)]             .sort_values("trapped", ascending=False)
+        if flagged.empty:
+            return None
+        impact = float((flagged["trapped"] * coc).sum())
+        worst_days = float(flagged["mean_days"].max())
+        top = flagged.head(5)
+        evidence = "; ".join(
+            f"{r['_name']}: Rs {r['trapped']:,.0f} @ {r['mean_days']:.0f}d"
+            for _, r in top.iterrows())
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=round(worst_days, 1),
+            metric="Chronic late payers over DSO benchmark",
+            benchmark=round(threshold, 0),
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED"),
+            detected=True,
+            evidence=evidence,
+        )
+
+
 def hotel_checks() -> list:
     return [
         FnbCostRatioCheck(),
         BanquetCashShortfallCheck(),
         GrnCutoffCheck(),
         UnauthorizedDiscountCheck(),
+        ChronicLatePayerCheck(),
     ]

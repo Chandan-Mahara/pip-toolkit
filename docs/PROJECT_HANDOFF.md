@@ -1,5 +1,13 @@
 # PIP Toolkit — Full Project Handoff
 
+> **LATEST STATUS (newer than the body below):** the project has since added a
+> deterministic `packs/` detection framework (shared + hotel checks, validated
+> against the hotel answer key), a Phase-2 `predictive/dso_risk` collection-risk
+> model (separate, read-only, may use scikit-learn; exports a ranked CSV), a branded
+> `hotel_report.py` PDF, and `payment_date`/`days_to_pay` labels in the hotel dataset
+> generator (`Desktop\Data\hotel.py`). The LLM provider is now Claude-first (OpenAI
+> opt-in only). For the full current picture see `PIP_Project_Context_Handoff.md`.
+
 > **Purpose of this document.** Read this top-to-bottom and you will understand the
 > entire project without needing any other file. It is written for a fresh LLM (or
 > engineer) who has never seen this codebase. It states what the project is, why it

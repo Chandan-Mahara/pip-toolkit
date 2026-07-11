@@ -66,9 +66,9 @@ def _load(path):
 def build(workbook: str, out: str, domain: str = "hotel",
           title: str = "Profitability Diagnostic",
           subtitle: str = "AIAEI Hospitality Unit  -  30-room hotel  -  FY2026",
-          tables: dict | None = None) -> str:
+          tables: dict | None = None, benchmarks=None) -> str:
     tables = _load(workbook) if tables is None else tables
-    results = [r for r in run_checks(domain, tables) if r.get("detected")]
+    results = [r for r in run_checks(domain, tables, benchmarks) if r.get("detected")]
     results.sort(key=lambda r: (r.get("annual_impact_inr") or 0), reverse=True)
     total = sum((r.get("annual_impact_inr") or 0) for r in results)
 

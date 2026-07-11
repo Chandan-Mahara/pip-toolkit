@@ -1,0 +1,5 @@
+# Per-client benchmark overlay. Margins are FA-set per engagement; the repo default is deliberately conservative for the synthetic training set.
+# Hotel Blue Orchid (Coimbatore) - only the keys that differ from the repo defaults.
+hotel:
+  chronic_payer_days_over_benchmark:
+    value: 30          # -> 91 + 30 = 121-day threshold; names chronic payers like Zenith
