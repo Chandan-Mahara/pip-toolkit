@@ -2,6 +2,33 @@
 
 Last updated: 2026-07-10
 
+## Latest session - closing the messy-workbook check gaps (2 -> 6)
+
+Generalised the detection checks with STRICT FALLBACKS that activate ONLY when the
+canonical (synthetic) columns/tables are absent, so synthetic behaviour is untouched
+(hotel still 8/8 = Rs 3,132,402, every leak value/impact identical; manufacturing
+parity still exact). On tests/fixtures/messy_hotel_books.xlsx the anomaly checks now
+fire 6/6 (was 2):
+
+| # | Anomaly | Status | How |
+|---|---|---|---|
+| 1 | Duplicate vendor payments | CAUGHT | S1 - duplicate voucher nos (PV501/519/639), ~Rs 19k |
+| 2 | Shree/Shri Balaji split-name vendor | CAUGHT (new) | S2 fuzzy-name fallback (token-sort ratio >= 0.90, runs only when no shared bank account); flags both spellings, ~Rs 77k spend split |
+| 3 | Zenith chronic late payer | CAUGHT (aggregate) | S4 - DSO 141.9d, ~Rs 984k trapped, RED. Detects the receivables excess; per-customer attribution to Zenith would still need a new check |
+| 4 | F&B cost spike Dec-Jan | CAUGHT (new) | H1 name-based fallback (this GL has no account codes) - F&B ratio from 'Purchases - F&B' vs 'F&B Sales' = 36.8% > 35%, ~Rs 62k |
+| 5 | Suresh Pillai ghost attendance / full pay | CAUGHT (new) | S3 combined-payroll fallback (runs only when separate employees+attendance tables are absent) - days_present <= 3 with pay > 0; Suresh Pillai, ~Rs 228k/yr |
+| 6 | Outsized discount(s) | CAUGHT (new) | H4 absolute-Rs fallback (runs only when no discount_pct column) - discount > 30% of gross room charge; 1 booking (BQ1372, 62%). Threshold kept conservative; the data as ingested has one clearly-outsized discount |
+
+Honesty notes: S4 catches the aggregate DSO excess, not Zenith by name; H4 flags the
+single clearly-outsized discount present (BQ1372) - the conservative 30% threshold is
+deliberate to avoid false positives, not tuned to hit a target count. All four new
+paths are strict fallbacks: S2 only when no shared bank account, S3 only when the
+two-table path is unavailable, H1 only when account codes are absent, H4 only when
+discount_pct is absent - so no synthetic false positive is possible. Two new tunables
+(shared.vendor_name_similarity=0.90, hotel.discount_share_threshold=0.30) added to
+config/benchmarks.yaml (FA-owned). tests/test_messy_ingest.py extended (5 green); full
+suite green - hotel 8/8 + manufacturing parity unaffected.
+
 ## Latest session - messy-workbook ingestion front-end
 
 New `ingest/` (`normalize_workbook`) reads a real, independently-structured messy

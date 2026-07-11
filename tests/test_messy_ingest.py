@@ -71,7 +71,7 @@ def test_run_detects_hotel_and_finds_anomalies(tmp_path):
     # detection went from 0 to > 0
     det = next(s for s in manifest["stages"] if s["stage"] == "detection")
     assert det["status"] == "ok"
-    assert det["detail"]["detected"] > 0
+    assert det["detail"]["detected"] >= 5      # was 0 before ingestion+fallbacks
     # artifacts produced, no crash
     assert (run_dir / "leaks.json").exists()
     assert (run_dir / "ingest_report.txt").exists()
@@ -88,3 +88,12 @@ def test_specific_anomalies_caught(tmp_path):
     assert res["S1"]["detected"] is True          # anomaly 1: duplicate vendor payments
     assert res["S1"]["value"] >= 1
     assert res["S4"]["detected"] is True          # anomaly 3: chronic late payer -> high DSO
+    # newly closed gaps (strict fallbacks; synthetic paths untouched):
+    assert res["S2"]["detected"] is True          # anomaly 2: split-name vendor
+    assert "Balaji" in (res["S2"].get("evidence") or "")
+    assert res["S3"]["detected"] is True          # anomaly 5: ghost attendance / full pay
+    assert "Suresh" in (res["S3"].get("evidence") or "")
+    assert res["H1"]["detected"] is True          # anomaly 4: F&B cost ratio high (by name)
+    assert res["H4"]["detected"] is True          # anomaly 6: outsized absolute-Rs discount
+    # a clean count: all six anomaly checks now fire
+    assert sum(1 for r in res.values() if r.get("detected")) >= 6

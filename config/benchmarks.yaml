@@ -1,0 +1,99 @@
+# =============================================================================
+# PIP Toolkit - Detection benchmarks & thresholds  (FA-OWNED)
+# -----------------------------------------------------------------------------
+# To change a benchmark, edit the `value:` below and re-run - NO code change is
+# needed. These drive the HOTEL and SHARED deterministic checks only.
+#
+# The MANUFACTURING pack is NOT configured here: it stays byte-parity with the
+# validated ratio engine and reads the engine's own benchmarks. Do not add
+# manufacturing values to this file.
+#
+# Every value equals the value previously hardcoded in the checks, so the
+# defaults reproduce today's numbers exactly. status: FA_VALIDATED once signed
+# off by the FA team; PENDING_FA until then.
+# =============================================================================
+
+shared:
+  cost_of_capital:
+    value: 0.11
+    unit: ratio
+    status: FA_VALIDATED
+    source: "Working-capital financing cost used for the DSO leak (S4)"
+  dso_benchmark_days:
+    value: 91
+    unit: days
+    status: FA_VALIDATED
+    source: "Receivables DSO benchmark shown on the finding (S4)"
+  dso_rag_warn_days:
+    value: 60
+    unit: days
+    rag: amber
+    status: FA_VALIDATED
+    source: "DSO RAG amber cut-off"
+  dso_rag_bad_days:
+    value: 90
+    unit: days
+    rag: red
+    status: FA_VALIDATED
+    source: "DSO RAG red cut-off"
+  dso_detect_days:
+    value: 75
+    unit: days
+    status: FA_VALIDATED
+    source: "Flag the DSO leak when DSO exceeds this"
+  attendance_near_zero_days:
+    value: 3
+    unit: days
+    status: FA_VALIDATED
+    source: "Attendance-vs-payroll: paid despite this many present days or fewer (S3)"
+  vendor_name_similarity:
+    value: 0.90
+    unit: ratio
+    status: PENDING_FA
+    source: "Fallback: token-sort name similarity above which two vendors are near-identical (S2)"
+
+hotel:
+  fnb_benchmark_ratio:
+    value: 0.30
+    unit: ratio
+    status: FA_VALIDATED
+    source: "F&B cost benchmark as a fraction of GST-inclusive F&B revenue (H1)"
+  fnb_detect_ratio:
+    value: 0.35
+    unit: ratio
+    status: FA_VALIDATED
+    source: "Flag the F&B cost leak when the ratio exceeds this"
+  fnb_rag_warn_pct:
+    value: 35
+    unit: percent
+    rag: amber
+    status: FA_VALIDATED
+    source: "F&B ratio RAG amber cut-off"
+  fnb_rag_bad_pct:
+    value: 40
+    unit: percent
+    rag: red
+    status: FA_VALIDATED
+    source: "F&B ratio RAG red cut-off"
+  gst_rate:
+    value: 0.18
+    unit: ratio
+    status: FA_VALIDATED
+    source: "GST rate used to gross up net F&B revenue (H1)"
+  discount_share_threshold:
+    value: 0.30
+    unit: ratio
+    status: PENDING_FA
+    source: "Fallback: flag a Rs discount above this share of the gross room charge (H4)"
+  banquet_tolerance_inr:
+    value: 1
+    unit: INR
+    status: FA_VALIDATED
+    source: "Billed-vs-posted rupee tolerance before flagging a banquet shortfall (H2)"
+  # value: null means OFF (today's behaviour). Set a percent to enable the fallback
+  # approval cap only when a workbook has no approved-discount column.
+  discount_approval_cap_pct:
+    value: null
+    unit: percent
+    status: PENDING_FA
+    source: "Optional fallback room-discount approval cap; used only when data has no approved-discount column (H4)"

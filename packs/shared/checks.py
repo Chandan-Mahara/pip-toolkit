@@ -4,12 +4,16 @@ Shared deterministic leak checks reusable across domain packs.
 
 from __future__ import annotations
 
+import difflib
+import re
 from dataclasses import dataclass
 
 import pandas as pd
 
+from packs.config import bench
 from packs.base import (
     LeakResult,
+    col,
     evidence_join,
     higher_is_worse_rag,
     require_cols,
@@ -17,6 +21,11 @@ from packs.base import (
     scope_warning,
     table,
 )
+
+
+def _norm_vendor(s) -> str:
+    s = re.sub(r"[^a-z0-9 ]", "", str(s).lower())
+    return " ".join(sorted(s.split()))
 
 COST_OF_CAPITAL = 0.11
 DSO_BENCHMARK = 91
@@ -81,16 +90,60 @@ class DuplicateVendorCheck:
                     errors="coerce",
                 ).fillna(0).sum())
 
+        if dup_accts:
+            return LeakResult(
+                id=self.id,
+                name=self.name,
+                category="Shared Leak",
+                value=len(dup_accts),
+                metric="Bank accounts used by more than one vendor",
+                annual_impact_inr=round(at_risk, 0),
+                rag=result_rag("RED" if dup_accts else "GREEN"),
+                detected=bool(dup_accts),
+                evidence=evidence_join(dup_vids),
+            )
+
+        # FALLBACK (no shared bank accounts): flag near-identical vendor NAMES - one
+        # vendor entered under two spellings (e.g. "Shree Balaji Traders" /
+        # "Shri Balaji Trader's"). Runs ONLY when the shared-bank path found nothing,
+        # so the synthetic/tested shared-bank result is never altered.
+        return self._fuzzy_name_fallback(vm, vendor_col, tables)
+
+    def _fuzzy_name_fallback(self, vm, vendor_col, tables) -> LeakResult:
+        name_col = col(vm, "vendor_name") or vendor_col
+        names = [str(v).strip() for v in vm[name_col].dropna().tolist() if str(v).strip()]
+        uniq = list(dict.fromkeys(names))
+        thresh = bench("shared.vendor_name_similarity", 0.90)
+        pairs, flagged = [], set()
+        for i in range(len(uniq)):
+            for j in range(i + 1, len(uniq)):
+                a, b = uniq[i], uniq[j]
+                if a == b:
+                    continue
+                ratio = difflib.SequenceMatcher(None, _norm_vendor(a), _norm_vendor(b)).ratio()
+                if ratio >= thresh:
+                    pairs.append((a, b))
+                    flagged.add(a)
+                    flagged.add(b)
+        at_risk = 0.0
+        pr = table(tables, "purchase_register", "purchases", "ap_register")
+        if pr is not None and flagged:
+            vname = next((c for c in ("vendor_name", "vendor_id", "party_name") if c in pr.columns), None)
+            amt = next((c for c in ("amount", "base_amount", "invoice_amount") if c in pr.columns), None)
+            if vname and amt:
+                at_risk = float(pd.to_numeric(
+                    pr[pr[vname].astype(str).str.strip().isin(flagged)][amt],
+                    errors="coerce").fillna(0).sum())
         return LeakResult(
             id=self.id,
             name=self.name,
             category="Shared Leak",
-            value=len(dup_accts),
-            metric="Bank accounts used by more than one vendor",
+            value=len(pairs),
+            metric="Near-identical vendor names (possible split vendor)",
             annual_impact_inr=round(at_risk, 0),
-            rag=result_rag("RED" if dup_accts else "GREEN"),
-            detected=bool(dup_accts),
-            evidence=evidence_join(dup_vids),
+            rag=result_rag("RED" if pairs else "GREEN"),
+            detected=bool(pairs),
+            evidence=evidence_join(sorted(flagged)),
         )
 
 
@@ -105,12 +158,12 @@ class AttendancePayrollMismatchCheck:
         emp_cols = require_cols(self.id, emp, ("employee_id", "emp_id"), ("monthly_salary", "salary", "gross_salary"))
         att_cols = require_cols(self.id, att, ("employee_id", "emp_id"), ("days_present", "present_days", "attendance_days"))
         if emp_cols is None or att_cols is None:
-            return None
+            return self._combined_payroll_fallback(tables)
         emp_id, salary_col = emp_cols
         att_id, days_col = att_cols
         merged = att.merge(emp[[emp_id, salary_col]], left_on=att_id, right_on=emp_id, how="left")
         days = pd.to_numeric(merged[days_col], errors="coerce").fillna(0)
-        flagged = merged[days <= 3].copy()
+        flagged = merged[days <= bench("shared.attendance_near_zero_days", 3)].copy()
         impact = float(pd.to_numeric(flagged[salary_col], errors="coerce").fillna(0).sum())
         ids = flagged[att_id].astype(str).tolist()
         return LeakResult(
@@ -119,6 +172,39 @@ class AttendancePayrollMismatchCheck:
             category="Shared Leak",
             value=len(flagged),
             metric="Employee-months paid vs near-zero attendance",
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED" if len(flagged) else "GREEN"),
+            detected=len(flagged) > 0,
+            evidence=evidence_join(ids),
+        )
+
+
+    def _combined_payroll_fallback(self, tables):
+        """FALLBACK for a single combined payroll sheet (days_present + pay in one row),
+        used only when separate employees + attendance tables are absent. Flags rows
+        paid while attendance is near-zero. The two-table synthetic path is unchanged."""
+        pay = table(tables, "payroll", "payroll_summary", "salary_register")
+        if pay is None:
+            return None
+        id_c = col(pay, "employee_id", "emp_id", "employee_name", "name")
+        days_c = col(pay, "days_present", "present_days", "attendance_days")
+        pay_c = col(pay, "net_paid", "net_pay", "gross", "gross_salary", "salary")
+        if not (id_c and days_c and pay_c):
+            scope_warning(self.id,
+                          "no employees+attendance and no usable combined payroll sheet")
+            return None
+        days = pd.to_numeric(pay[days_c], errors="coerce").fillna(0)
+        paid = pd.to_numeric(pay[pay_c], errors="coerce").fillna(0)
+        near = bench("shared.attendance_near_zero_days", 3)
+        flagged = pay[(days <= near) & (paid > 0)].copy()
+        impact = float(pd.to_numeric(flagged[pay_c], errors="coerce").fillna(0).sum())
+        ids = flagged[id_c].astype(str).tolist()
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Shared Leak",
+            value=len(flagged),
+            metric="Payroll rows: near-zero attendance but paid",
             annual_impact_inr=round(impact, 0),
             rag=result_rag("RED" if len(flagged) else "GREEN"),
             detected=len(flagged) > 0,
@@ -168,17 +254,17 @@ class ReceivablesDsoCheck:
             scope_warning(self.id, "sales revenue is zero; DSO skipped")
             return None
         dso = trapped / revenue * 365
-        financing = trapped * self.cost_of_capital
+        financing = trapped * bench("shared.cost_of_capital", self.cost_of_capital)
         return LeakResult(
             id=self.id,
             name=self.name,
             category="Shared Leak",
             value=round(dso, 1),
             metric="DSO days",
-            benchmark=self.benchmark_days,
+            benchmark=int(bench("shared.dso_benchmark_days", self.benchmark_days)),
             annual_impact_inr=round(financing, 0),
-            rag=higher_is_worse_rag(dso, 60, 90),
-            detected=dso > 75,
+            rag=higher_is_worse_rag(dso, bench("shared.dso_rag_warn_days", 60), bench("shared.dso_rag_bad_days", 90)),
+            detected=dso > bench("shared.dso_detect_days", 75),
             evidence=f"Rs {trapped:,.0f} trapped",
         )
 

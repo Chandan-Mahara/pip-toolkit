@@ -8,8 +8,10 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from packs.config import bench
 from packs.base import (
     LeakResult,
+    col,
     evidence_join,
     higher_is_worse_rag,
     require_cols,
@@ -34,31 +36,49 @@ class FnbCostRatioCheck:
             return None
         code_col, debit_col, credit_col = cols
         code = ledger[code_col].astype(str).str.strip()
-        name = ledger["account_name"].astype(str).str.lower() if "account_name" in ledger.columns else pd.Series([""] * len(ledger))
+        if "account_name" in ledger.columns:
+            name = ledger["account_name"].astype(str).str.lower()
+        else:
+            name = ledger[code_col].astype(str).str.lower()
         debit = pd.to_numeric(ledger[debit_col], errors="coerce").fillna(0)
         credit = pd.to_numeric(ledger[credit_col], errors="coerce").fillna(0)
 
-        cost_mask = (code == "5001") | name.str.contains("f&b cost|food cost", regex=True)
-        rev_mask = code.isin(["4002", "4003"]) | name.str.contains("restaurant rev|banquet rev", regex=True)
+        if "account_code" in ledger.columns:
+            # canonical: match F&B by account code (synthetic path - unchanged)
+            cost_mask = (code == "5001") | name.str.contains("f&b cost|food cost", regex=True)
+            rev_mask = code.isin(["4002", "4003"]) | name.str.contains("restaurant rev|banquet rev", regex=True)
+        else:
+            # FALLBACK: no account codes -> match F&B by account NAME (e.g. a real GL with
+            # "Purchases - F&B" / "F&B Sales"). Fires only when codes are absent.
+            fnb = name.str.contains("f&b", regex=False) | name.str.contains("food", regex=False)
+            cost_mask = fnb & (name.str.contains("purchase", regex=False)
+                               | name.str.contains("cost", regex=False)
+                               | name.str.contains("expense", regex=False))
+            revkw = (fnb | name.str.contains("restaurant", regex=False)
+                     | name.str.contains("banquet", regex=False))
+            rev_mask = revkw & (name.str.contains("sale", regex=False)
+                                | name.str.contains("revenue", regex=False)
+                                | name.str.contains("income", regex=False))
         fnb_cost = float((debit[cost_mask] - credit[cost_mask]).sum())
         fnb_rev_net = float((credit[rev_mask] - debit[rev_mask]).sum())
-        fnb_rev_gross = fnb_rev_net * (1 + GST_RATE)
+        fnb_rev_gross = fnb_rev_net * (1 + bench("hotel.gst_rate", GST_RATE))
         if fnb_rev_gross <= 0 or fnb_cost <= 0:
             scope_warning(self.id, "F&B cost or revenue is zero; ratio skipped")
             return None
 
         ratio = fnb_cost / fnb_rev_gross
-        excess = max(ratio - FNB_BENCHMARK, 0) * fnb_rev_gross
+        fnb_benchmark = bench("hotel.fnb_benchmark_ratio", FNB_BENCHMARK)
+        excess = max(ratio - fnb_benchmark, 0) * fnb_rev_gross
         return LeakResult(
             id=self.id,
             name=self.name,
             category="Hotel Leak",
             value=round(ratio * 100, 1),
             metric="F&B cost as % of GST-inclusive F&B revenue",
-            benchmark=FNB_BENCHMARK * 100,
+            benchmark=fnb_benchmark * 100,
             annual_impact_inr=round(excess, 0),
-            rag=higher_is_worse_rag(ratio * 100, 35, 40),
-            detected=ratio > 0.35,
+            rag=higher_is_worse_rag(ratio * 100, bench("hotel.fnb_rag_warn_pct", 35), bench("hotel.fnb_rag_bad_pct", 40)),
+            detected=ratio > bench("hotel.fnb_detect_ratio", 0.35),
             extra={"note": "GST-inclusive F&B revenue convention; net-vs-gross is an FA choice."},
         )
 
@@ -82,7 +102,7 @@ class BanquetCashShortfallCheck:
         event_col, billed_col, posted_col = cols
         billed = pd.to_numeric(bq[billed_col], errors="coerce").fillna(0)
         posted = pd.to_numeric(bq[posted_col], errors="coerce").fillna(0)
-        short = bq[billed > posted + 1].copy()
+        short = bq[billed > posted + bench("hotel.banquet_tolerance_inr", 1)].copy()
         impact = float((billed.loc[short.index] - posted.loc[short.index]).sum())
         return LeakResult(
             id=self.id,
@@ -148,7 +168,7 @@ class UnauthorizedDiscountCheck:
             ("discount_pct", "discount_percent", "discount_rate"),
         )
         if cols is None:
-            return None
+            return self._absolute_discount_fallback(sales)
         id_col, amount_col, discount_col = cols
         amount = pd.to_numeric(sales[amount_col], errors="coerce").fillna(0)
         discount = pd.to_numeric(sales[discount_col], errors="coerce").fillna(0)
@@ -165,8 +185,13 @@ class UnauthorizedDiscountCheck:
             flagged = sales[(discount > 0) & ~status.isin(["approved", "yes", "true", "1"])].copy()
             impact = float((amount.loc[flagged.index] * discount.loc[flagged.index] / 100.0).sum())
         else:
-            scope_warning(self.id, "missing approved discount or approval status column")
-            return None
+            cap = bench("hotel.discount_approval_cap_pct", None)
+            if cap is None:
+                scope_warning(self.id, "missing approved discount or approval status column")
+                return None
+            excess_pct = (discount - cap).clip(lower=0)
+            flagged = sales[excess_pct > 0].copy()
+            impact = float((amount.loc[flagged.index] * excess_pct.loc[flagged.index] / 100.0).sum())
 
         return LeakResult(
             id=self.id,
@@ -178,6 +203,43 @@ class UnauthorizedDiscountCheck:
             rag=result_rag("RED" if len(flagged) else "GREEN"),
             detected=len(flagged) > 0,
             evidence=evidence_join(flagged[id_col].astype(str).tolist()),
+        )
+
+
+
+    def _absolute_discount_fallback(self, sales):
+        """FALLBACK when there is no discount_pct column: flag outsized ABSOLUTE-Rs
+        discounts (a large share of the gross room charge) with no approval reference.
+        Runs only when the canonical discount_pct path is unavailable, so the synthetic
+        pct+approval result is untouched."""
+        if sales is None:
+            return None
+        id_c = col(sales, "invoice_id", "bill_no", "voucher_number", "folio_id")
+        disc_c = col(sales, "discount_amount", "discount", "discount_rs")
+        gross_c = col(sales, "room_charge", "rate", "gross_amount", "amount", "room_revenue")
+        if not (id_c and disc_c and gross_c):
+            scope_warning(self.id, "no discount_pct and no absolute-discount columns")
+            return None
+        disc = pd.to_numeric(sales[disc_c], errors="coerce").fillna(0)
+        gross = pd.to_numeric(sales[gross_c], errors="coerce").fillna(0)
+        nights_c = col(sales, "room_nights", "nights")
+        if nights_c is not None:
+            nights = pd.to_numeric(sales[nights_c], errors="coerce").fillna(1)
+            gross = gross * nights.where(nights > 0, 1)
+        share = disc / gross.where(gross > 0)
+        thresh = bench("hotel.discount_share_threshold", 0.30)
+        flagged = sales[(share > thresh) & (disc > 0)].copy()
+        impact = float(disc.loc[flagged.index].sum())
+        return LeakResult(
+            id=self.id,
+            name=self.name,
+            category="Hotel Leak",
+            value=len(flagged),
+            metric="Bills with outsized unapproved discount (share of room charge)",
+            annual_impact_inr=round(impact, 0),
+            rag=result_rag("RED" if len(flagged) else "GREEN"),
+            detected=len(flagged) > 0,
+            evidence=evidence_join(flagged[id_c].astype(str).tolist()),
         )
 
 
